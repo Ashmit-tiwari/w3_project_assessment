@@ -1,0 +1,192 @@
+:root {
+  --app-bg: #0B101E;
+  --app-surface: #151B2B;
+  --app-surface-elevated: #1C2335;
+  --app-input-bg: #101624;
+  --app-border: #252D40;
+  --app-primary: #1683E8;
+  --app-primary-strong: #2563EB;
+  --app-text: #FFFFFF;
+  --app-text-secondary: #9098AB;
+  --app-text-muted: #778196;
+  --app-success: #10B981;
+  --app-warning: #FFB800;
+  --app-error: #EF4444;
+  --bottom-nav-height: 68px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+[data-theme='light'] {
+  --app-bg: #F3F6FB;
+  --app-surface: #FFFFFF;
+  --app-surface-elevated: #EEF2F8;
+  --app-input-bg: #F8FAFD;
+  --app-border: #E2E8F0;
+  --app-primary: #2563EB;
+  --app-primary-strong: #1D4ED8;
+  --app-text: #0F172A;
+  --app-text-secondary: #475569;
+  --app-text-muted: #64748B;
+  --app-success: #059669;
+  --app-warning: #D97706;
+  --app-error: #DC2626;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--app-border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--app-text-muted);
+}
+
+/* Hide horizontal scrollbar on filter pill rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* App Shell Layout */
+.app-shell {
+  min-height: 100vh;
+  background-color: var(--app-bg);
+  display: flex;
+  justify-content: center;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  gap: 24px;
+  padding: 0 16px;
+  align-items: flex-start;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + 32px);
+}
+
+@media (min-width: 900px) {
+  .app-container {
+    padding: 0 24px;
+  }
+  .app-main {
+    padding-top: 20px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (max-width: 899px) {
+  .app-container {
+    padding: 0;
+    gap: 0;
+  }
+  .app-main {
+    max-width: 100%;
+  }
+}
+
+/* Smooth focus visibility */
+:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: 2px;
+}
+
+/* Like pulse animation */
+@keyframes like-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.28);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.like-pop {
+  animation: like-pop 280ms ease;
+}
+
+/* Dropzone active ring */
+.composer-dropzone-active {
+  border-color: var(--app-primary) !important;
+  box-shadow: 0 0 0 2px rgba(22, 131, 232, 0.25);
+}
+
+/* Post card text wrapping */
+.post-text-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
