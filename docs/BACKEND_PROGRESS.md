@@ -5,3 +5,5 @@ Frontend REST consumers inspected. Contract agreed with existing field names. No
 Atlas initialized with exactly users and posts. Mongoose verified three user indexes and five post indexes, including default IDs.
 
 Auth routes implemented. Vercel owner notified through frontend integration notes. Production origin pending GitHub linking.
+
+Express ready against Atlas. Isolated MongoDB tests passed including concurrency and multipart validation. Storage adapter tested with a test double. Live Cloudinary credentials pending.
