@@ -5,7 +5,7 @@
   - Design tokens & typography aligned (`#F8FAFC`, `#9CA5B8`, `#7D879C`, `#35405A`, `#3482FF`), spacing/radii/z-index CSS variables, inline FOUC theme guard in `index.html`, and `100dvh` dynamic viewport CSS.
   - Mobile-first polish: `42–44px` touch targets in `SocialHeader`, `"Search users and posts..."` placeholder, active top indicator bar in `MobileBottomNav`, and `overflowY: auto` + `100dvh` in `DesktopSidebar`.
   - Composer & Card polish: clipboard image paste + replace image button in `CreatePostCard`, `decoding="async"` & inline engagement counts in `PostCard`, bottom-sheet drag handles + safe-area padding in `CommentsPanel` & `LikesModal`, and gradient header band in `ProfilePage`.
-- Vercel project `3w-social` (`prj_8FOWEAPPGhFArMJcK6uOGdvmejkM`) created with `rootDirectory: frontend`, `vite`, `npm ci`, `npm run build`, `dist`. See `frontend/DEPLOYMENT_STATUS.md` for the 1-click GitHub integration step required to trigger live auto-deployments.
+- Vercel project `3w-social` (`prj_8FOWEAPPGhFArMJcK6uOGdvmejkM`) is **LIVE (`READY`)** at **https://3w-social-chi.vercel.app** (`dpl_AZ9hQJ9qehSAQ2DJGk28wzhtcYpH`). See `frontend/DEPLOYMENT_STATUS.md` for full details and Codex CORS origins.
 - All checks green: ESLint `0` errors/`0` warnings, Vitest **8/8 files (14/14 tests)**, Vite production build succeeded (`dist/`).
 
 ## Completed Features

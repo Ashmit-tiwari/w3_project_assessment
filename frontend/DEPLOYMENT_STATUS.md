@@ -1,5 +1,14 @@
 # 3W Social — Frontend Deployment Status
 
+## Live Vercel Deployment
+- **Primary Production URL:** https://3w-social-chi.vercel.app
+- **Team Alias:** https://3w-social-true19.vercel.app
+- **Branch Alias:** https://3w-social-git-main-true19.vercel.app
+- **Latest Deployment URL:** https://3w-social-fgcx5ahuy-true19.vercel.app
+- **Deployment ID:** `dpl_AZ9hQJ9qehSAQ2DJGk28wzhtcYpH`
+- **Status:** **`READY`** (`aliasError: null`, built in ~27s)
+- **Deployed Commit:** `268c99b8521f9eb652c72ad2f14b809ed4fab714` (`main`)
+
 ## Vercel Project Details
 - **Project Name:** `3w-social`
 - **Project ID:** `prj_8FOWEAPPGhFArMJcK6uOGdvmejkM`
@@ -14,14 +23,6 @@
 - **GitHub Repository:** `https://github.com/Ashmit-tiwari/w3_project_assessment`
 - **SPA Routing:** Configured in `frontend/vercel.json` (`/(.*) -> /index.html`).
 
-## Current Deployment Status
-- **Project Created:** Yes (`3w-social` exists on Vercel).
-- **Live URL:** Pending first deployment — GitHub auto-linking returned `400 bad_request`: *"To link a GitHub repository, you need to install the GitHub integration first."*
-- **Action Needed (1-click in Vercel Dashboard):**
-  1. Open Vercel Dashboard → **Projects → `3w-social` → Settings → Git**.
-  2. Install/connect the **Vercel GitHub App** and select `Ashmit-tiwari/w3_project_assessment`.
-  3. Trigger the first deployment on branch `main` (Root Directory is already `frontend`).
-
 ## Required Public Environment Variables (Set in Vercel)
 > Never add backend secrets to Vercel frontend env vars.
 
@@ -32,7 +33,7 @@
 | `VITE_APP_NAME` | `3W Social` | Optional centralized brand name override. |
 
 ## Backend Integration Status
-- **Backend API:** Pending Codex deployment on Render (`backend/` not yet in repository).
-- **API Proxy Rules:** None configured yet; frontend uses `VITE_API_BASE_URL` with `withCredentials: true`.
-- **Mock Services:** Active only in local gitignored `frontend/.env` (`VITE_USE_MOCKS=true`). Never silently activates on production errors.
-- **Note for Codex:** Once Vercel deploys the first build, add its production `https://*.vercel.app` origin to backend CORS `credentials: true` trusted origins.
+- **Backend API:** Codex is actively implementing `backend/` (`auth`, `models`, `app.js`, `server.js`).
+- **Mock Services:** Disabled in production builds (only enabled locally inside gitignored `frontend/.env`).
+- **Note for Codex:** Add `https://3w-social-chi.vercel.app` (and `https://3w-social-true19.vercel.app`) to backend CORS trusted origins with `credentials: true`.
+- **Automatic Deployments Note:** This deployment built directly from GitHub via Vercel MCP `gitSource`. To enable automatic push-to-deploy triggers on future `git push`, install the Vercel GitHub App in **Vercel Dashboard → `3w-social` → Settings → Git** for `Ashmit-tiwari/w3_project_assessment`.
