@@ -43,7 +43,7 @@ export function createAppTheme(mode = 'dark') {
         mode: 'dark',
         primary: {
           main: '#1683E8',
-          light: '#45A0F5',
+          light: '#3482FF',
           dark: '#2563EB',
           contrastText: '#FFFFFF',
         },
@@ -61,9 +61,9 @@ export function createAppTheme(mode = 'dark') {
           hover: '#1E273B',
         },
         text: {
-          primary: '#FFFFFF',
-          secondary: '#9098AB',
-          disabled: '#778196',
+          primary: '#F8FAFC',
+          secondary: '#9CA5B8',
+          disabled: '#7D879C',
         },
         divider: '#252D40',
         success: {

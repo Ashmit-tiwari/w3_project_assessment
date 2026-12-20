@@ -12,6 +12,16 @@
       rel="stylesheet"
     />
     <title>3W Social</title>
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('3w-social-theme');
+          var theme = mode === 'light' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.backgroundColor = theme === 'light' ? '#F3F6FB' : '#0B101E';
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
