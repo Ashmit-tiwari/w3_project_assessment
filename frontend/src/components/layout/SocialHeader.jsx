@@ -1,0 +1,236 @@
+import { useState } from 'react';
+import {
+  Box,
+  Button,
+  Divider,
+  IconButton,
+  InputBase,
+  ListItemIcon,
+  ListItemText,
+  Menu,
+  MenuItem,
+  Tooltip,
+  Typography,
+} from '@mui/material';
+import {
+  FileText,
+  LogOut,
+  Moon,
+  Search,
+  Settings,
+  Sun,
+  User,
+  X,
+} from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '../../config/constants';
+import { useAuth } from '../../providers/AuthContext';
+import { useAppTheme } from '../../providers/ThemeContext';
+import { UserAvatar } from '../common/UserAvatar';
+
+export function SocialHeader({
+  title = 'Social',
+  showSearch = true,
+  searchValue = '',
+  onSearchChange,
+  onSearchSubmit,
+}) {
+  const navigate = useNavigate();
+  const { user, isAuthenticated, logout } = useAuth();
+  const { isDark, toggleTheme } = useAppTheme();
+  const [anchorEl, setAnchorEl] = useState(null);
+
+  const handleMenuOpen = (event) => setAnchorEl(event.currentTarget);
+  const handleMenuClose = () => setAnchorEl(null);
+
+  const handleNavigate = (path) => {
+    handleMenuClose();
+    navigate(path);
+  };
+
+  const handleLogout = async () => {
+    handleMenuClose();
+    await logout();
+  };
+
+  return (
+    <Box
+      component="header"
+      sx={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 1000,
+        bgcolor: 'background.default',
+        px: { xs: 2, md: 0 },
+        pt: { xs: 1.5, md: 0 },
+        pb: 1.5,
+        borderBottom: { xs: '1px solid', md: 'none' },
+        borderColor: 'divider',
+      }}
+    >
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 1.5,
+          mb: showSearch ? 1.5 : 0,
+        }}
+      >
+        <Typography
+          variant="h5"
+          component="h1"
+          sx={{
+            fontWeight: 800,
+            letterSpacing: '-0.02em',
+            color: 'text.primary',
+          }}
+        >
+          {title}
+        </Typography>
+
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <Tooltip title={`Switch to ${isDark ? 'light' : 'dark'} mode`}>
+            <IconButton
+              onClick={toggleTheme}
+              aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+              sx={{
+                color: isDark ? 'warning.main' : 'primary.main',
+                width: 38,
+                height: 38,
+              }}
+            >
+              {isDark ? <Moon size={20} /> : <Sun size={20} />}
+            </IconButton>
+          </Tooltip>
+
+          {isAuthenticated ? (
+            <>
+              <IconButton
+                onClick={handleMenuOpen}
+                aria-label="Open user menu"
+                aria-haspopup="menu"
+                aria-expanded={Boolean(anchorEl)}
+                sx={{ p: 0.25 }}
+              >
+                <UserAvatar username={user.username} src={user.avatarUrl} size={36} />
+              </IconButton>
+              <Menu
+                anchorEl={anchorEl}
+                open={Boolean(anchorEl)}
+                onClose={handleMenuClose}
+                anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                slotProps={{ paper: { sx: { minWidth: 190, mt: 0.75 } } }}
+              >
+                <Box sx={{ px: 2, py: 1.25 }}>
+                  <Typography variant="subtitle2" noWrap sx={{ fontWeight: 700 }}>
+                    {user.username}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    Signed in
+                  </Typography>
+                </Box>
+                <Divider />
+                <MenuItem onClick={() => handleNavigate(ROUTES.profile)}>
+                  <ListItemIcon><User size={16} /></ListItemIcon>
+                  <ListItemText>View Profile</ListItemText>
+                </MenuItem>
+                <MenuItem onClick={() => handleNavigate(ROUTES.myPosts)}>
+                  <ListItemIcon><FileText size={16} /></ListItemIcon>
+                  <ListItemText>My Posts</ListItemText>
+                </MenuItem>
+                <MenuItem onClick={() => handleNavigate(ROUTES.settings)}>
+                  <ListItemIcon><Settings size={16} /></ListItemIcon>
+                  <ListItemText>Settings</ListItemText>
+                </MenuItem>
+                <Divider />
+                <MenuItem onClick={handleLogout} sx={{ color: 'error.main' }}>
+                  <ListItemIcon sx={{ color: 'error.main' }}><LogOut size={16} /></ListItemIcon>
+                  <ListItemText>Logout</ListItemText>
+                </MenuItem>
+              </Menu>
+            </>
+          ) : (
+            <Button
+              variant="contained"
+              size="small"
+              onClick={() => navigate(ROUTES.login)}
+              sx={{ px: 2, py: 0.7 }}
+            >
+              Log in
+            </Button>
+          )}
+        </Box>
+      </Box>
+
+      {showSearch && (
+        <Box
+          component="form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (onSearchSubmit) onSearchSubmit(searchValue);
+          }}
+          sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}
+        >
+          <Box
+            sx={{
+              flex: 1,
+              minWidth: 0,
+              display: 'flex',
+              alignItems: 'center',
+              bgcolor: isDark ? '#101624' : '#FFFFFF',
+              border: '1px solid',
+              borderColor: 'divider',
+              borderRadius: 999,
+              px: 2,
+              height: 44,
+              transition: 'border-color 180ms ease',
+              '&:focus-within': {
+                borderColor: 'primary.main',
+              },
+            }}
+          >
+            <InputBase
+              fullWidth
+              placeholder="Search users, posts..."
+              value={searchValue}
+              onChange={(e) => onSearchChange?.(e.target.value)}
+              inputProps={{ 'aria-label': 'Search users or posts' }}
+              sx={{ fontSize: '0.92rem', color: 'text.primary' }}
+            />
+            {searchValue && (
+              <IconButton
+                size="small"
+                onClick={() => onSearchChange?.('')}
+                aria-label="Clear search"
+                sx={{ color: 'text.secondary', mr: -0.5 }}
+              >
+                <X size={16} />
+              </IconButton>
+            )}
+          </Box>
+          <IconButton
+            type="submit"
+            aria-label="Search"
+            sx={{
+              width: 44,
+              height: 44,
+              flexShrink: 0,
+              border: '1.5px solid',
+              borderColor: 'primary.main',
+              bgcolor: 'rgba(22, 131, 232, 0.1)',
+              color: 'primary.main',
+              '&:hover': {
+                bgcolor: 'primary.main',
+                color: '#FFFFFF',
+              },
+            }}
+          >
+            <Search size={19} />
+          </IconButton>
+        </Box>
+      )}
+    </Box>
+  );
+}
