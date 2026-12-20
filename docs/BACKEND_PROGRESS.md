@@ -7,3 +7,5 @@ Atlas initialized with exactly users and posts. Mongoose verified three user ind
 Auth routes implemented. Vercel owner notified through frontend integration notes. Production origin pending GitHub linking.
 
 Express ready against Atlas. Isolated MongoDB tests passed including concurrency and multipart validation. Storage adapter tested with a test double. Live Cloudinary credentials pending.
+
+Local desktop and mobile Atlas browser round trip passed with two fictional accounts. Render created in Singapore on free plan. Gemini owns Vercel rewrites.

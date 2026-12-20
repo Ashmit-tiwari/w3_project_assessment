@@ -1,7 +1,6 @@
 import { APP_CONFIG } from '../config/constants';
 import { apiClient } from './apiClient';
 import { API_ENDPOINTS } from './apiEndpoints';
-import { mockService } from '../mocks/mockService';
 
 function unwrapFeed(payload) {
   const inner = payload?.data ?? payload ?? {};
@@ -14,7 +13,8 @@ function unwrapFeed(payload) {
 
 export const postService = {
   async getPosts({ cursor = null, limit = APP_CONFIG.feedPageSize, sort = 'latest', search = '' } = {}, signal) {
-    if (APP_CONFIG.useMocks) {
+    if (import.meta.env.DEV && APP_CONFIG.useMocks) {
+      const { mockService } = await import('../mocks/mockService');
       return mockService.getPosts({ cursor, limit, sort, search });
     }
     const params = { limit, sort };
@@ -25,7 +25,8 @@ export const postService = {
   },
 
   async getPostById(postId, signal) {
-    if (APP_CONFIG.useMocks) {
+    if (import.meta.env.DEV && APP_CONFIG.useMocks) {
+      const { mockService } = await import('../mocks/mockService');
       return mockService.getPostById(postId);
     }
     const { data } = await apiClient.get(API_ENDPOINTS.posts.byId(postId), { signal });
@@ -33,7 +34,8 @@ export const postService = {
   },
 
   async createPost({ text = '', imageFile = null, onUploadProgress } = {}) {
-    if (APP_CONFIG.useMocks) {
+    if (import.meta.env.DEV && APP_CONFIG.useMocks) {
+      const { mockService } = await import('../mocks/mockService');
       if (onUploadProgress) {
         onUploadProgress(35);
         await new Promise((r) => setTimeout(r, 120));
@@ -60,7 +62,8 @@ export const postService = {
   },
 
   async deletePost(postId) {
-    if (APP_CONFIG.useMocks) {
+    if (import.meta.env.DEV && APP_CONFIG.useMocks) {
+      const { mockService } = await import('../mocks/mockService');
       return mockService.deletePost(postId);
     }
     const { data } = await apiClient.delete(API_ENDPOINTS.posts.delete(postId));
@@ -68,7 +71,8 @@ export const postService = {
   },
 
   async likePost(postId) {
-    if (APP_CONFIG.useMocks) {
+    if (import.meta.env.DEV && APP_CONFIG.useMocks) {
+      const { mockService } = await import('../mocks/mockService');
       return mockService.likePost(postId);
     }
     const { data } = await apiClient.put(API_ENDPOINTS.posts.like(postId));
@@ -76,7 +80,8 @@ export const postService = {
   },
 
   async unlikePost(postId) {
-    if (APP_CONFIG.useMocks) {
+    if (import.meta.env.DEV && APP_CONFIG.useMocks) {
+      const { mockService } = await import('../mocks/mockService');
       return mockService.unlikePost(postId);
     }
     const { data } = await apiClient.delete(API_ENDPOINTS.posts.like(postId));
@@ -84,7 +89,8 @@ export const postService = {
   },
 
   async getPostLikes(postId, signal) {
-    if (APP_CONFIG.useMocks) {
+    if (import.meta.env.DEV && APP_CONFIG.useMocks) {
+      const { mockService } = await import('../mocks/mockService');
       return mockService.getPostLikes(postId);
     }
     const { data } = await apiClient.get(API_ENDPOINTS.posts.likes(postId), { signal });
@@ -92,7 +98,8 @@ export const postService = {
   },
 
   async getComments(postId, signal) {
-    if (APP_CONFIG.useMocks) {
+    if (import.meta.env.DEV && APP_CONFIG.useMocks) {
+      const { mockService } = await import('../mocks/mockService');
       return mockService.getComments(postId);
     }
     const { data } = await apiClient.get(API_ENDPOINTS.posts.comments(postId), { signal });
@@ -100,7 +107,8 @@ export const postService = {
   },
 
   async createComment(postId, text) {
-    if (APP_CONFIG.useMocks) {
+    if (import.meta.env.DEV && APP_CONFIG.useMocks) {
+      const { mockService } = await import('../mocks/mockService');
       return mockService.createComment(postId, text);
     }
     const { data } = await apiClient.post(API_ENDPOINTS.posts.comments(postId), {

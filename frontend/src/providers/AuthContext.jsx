@@ -18,6 +18,12 @@ const AuthContext = createContext({
   authPrompt: { open: false, reason: '' },
 });
 
+function refreshAccountQueries(queryClient) {
+  queryClient.removeQueries({ queryKey: ['posts', 'feed', { sort: 'mine' }] });
+  queryClient.invalidateQueries({ queryKey: ['posts'] });
+  queryClient.invalidateQueries({ queryKey: ['users'] });
+}
+
 export function AuthProvider({ children }) {
   const queryClient = useQueryClient();
   const [user, setUser] = useState(null);
@@ -44,20 +50,21 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     setUnauthorizedHandler(() => {
       setUser(null);
+      queryClient.removeQueries({ queryKey: ['posts', 'feed', { sort: 'mine' }] });
       setAuthPrompt({
         open: true,
         reason: 'Your session expired. Please sign in to continue.',
       });
     });
     return () => setUnauthorizedHandler(null);
-  }, []);
+  }, [queryClient]);
 
   const login = useCallback(
     async (credentials) => {
       const loggedIn = await authService.login(credentials);
       setUser(loggedIn);
       setAuthPrompt({ open: false, reason: '' });
-      queryClient.invalidateQueries({ queryKey: ['posts'] });
+      refreshAccountQueries(queryClient);
       toast.success(`Welcome back, ${loggedIn.username}!`);
       return loggedIn;
     },
@@ -69,7 +76,7 @@ export function AuthProvider({ children }) {
       const created = await authService.register(payload);
       setUser(created);
       setAuthPrompt({ open: false, reason: '' });
-      queryClient.invalidateQueries({ queryKey: ['posts'] });
+      refreshAccountQueries(queryClient);
       toast.success(`Account created! Welcome, ${created.username}.`);
       return created;
     },
@@ -80,7 +87,7 @@ export function AuthProvider({ children }) {
     try {
       await authService.logout();
       setUser(null);
-      queryClient.invalidateQueries({ queryKey: ['posts'] });
+      refreshAccountQueries(queryClient);
       toast.success('Signed out successfully.');
     } catch (error) {
       toast.error(extractErrorMessage(error, 'Failed to sign out.'));

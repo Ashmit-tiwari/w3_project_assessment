@@ -7,8 +7,8 @@ export const APP_CONFIG = {
   allowedImageTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
   feedPageSize: 10,
   searchDebounceMs: 350,
-  apiBaseUrl: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api',
-  useMocks: import.meta.env.VITE_USE_MOCKS === 'true',
+  apiBaseUrl: import.meta.env.PROD ? '/api' : import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api',
+  useMocks: import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS === 'true',
 };
 
 export const ROUTES = {

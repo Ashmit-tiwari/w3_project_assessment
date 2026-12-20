@@ -32,7 +32,7 @@ export function useCreatePostMutation() {
   return useMutation({
     mutationFn: postService.createPost,
     onSuccess: (newPost) => {
-      queryClient.setQueriesData({ queryKey: ['posts', 'feed'] }, (oldData) => {
+      queryClient.setQueriesData({ queryKey: ['posts', 'feed', { sort: 'latest', search: '' }] }, (oldData) => {
         if (!oldData?.pages?.length) return oldData;
         const [first, ...rest] = oldData.pages;
         const alreadyExists = first.posts.some((p) => p.id === newPost.id);
@@ -43,6 +43,7 @@ export function useCreatePostMutation() {
         };
       });
       queryClient.invalidateQueries({ queryKey: ['users'] });
+      queryClient.invalidateQueries({ queryKey: ['posts', 'feed'] });
       toast.success('Post published!');
     },
     onError: (error) => {
@@ -121,8 +122,13 @@ export function useToggleLikeMutation() {
         queryClient.setQueriesData({ queryKey: ['posts', 'feed'] }, (oldData) =>
           updatePostInPages(oldData, postId, sync)
         );
+        queryClient.setQueriesData({ queryKey: ['users', 'posts'] }, (oldData) =>
+          updatePostInPages(oldData, postId, sync)
+        );
       }
       queryClient.invalidateQueries({ queryKey: ['postLikes', postId] });
+      queryClient.invalidateQueries({ queryKey: ['users', 'profile'] });
+      queryClient.invalidateQueries({ queryKey: ['posts', 'feed', { sort: 'most_liked' }] });
     },
   });
 }
@@ -153,6 +159,8 @@ export function useCreateCommentMutation(postId) {
     onSuccess: ({ comment, commentsCount }) => {
       queryClient.setQueryData(['comments', postId], (old = []) => [...old, comment]);
 
+      queryClient.invalidateQueries({ queryKey: ['users', 'profile'] });
+      queryClient.invalidateQueries({ queryKey: ['posts', 'feed', { sort: 'most_commented' }] });
       const syncCount = (post) => ({
         ...post,
         commentsCount: typeof commentsCount === 'number' ? commentsCount : post.commentsCount + 1,

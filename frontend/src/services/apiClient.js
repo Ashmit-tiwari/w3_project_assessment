@@ -10,7 +10,7 @@ export function setUnauthorizedHandler(handler) {
 export const apiClient = axios.create({
   baseURL: APP_CONFIG.apiBaseUrl,
   withCredentials: true,
-  timeout: 15000,
+  timeout: 65000,
   headers: {
     Accept: 'application/json',
   },

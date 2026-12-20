@@ -1,7 +1,6 @@
 import { APP_CONFIG } from '../config/constants';
 import { apiClient } from './apiClient';
 import { API_ENDPOINTS } from './apiEndpoints';
-import { mockService } from '../mocks/mockService';
 
 function unwrapUser(payload) {
   return payload?.data?.user ?? payload?.user ?? payload?.data ?? payload ?? null;
@@ -9,7 +8,8 @@ function unwrapUser(payload) {
 
 export const authService = {
   async getMe() {
-    if (APP_CONFIG.useMocks) {
+    if (import.meta.env.DEV && APP_CONFIG.useMocks) {
+      const { mockService } = await import('../mocks/mockService');
       return mockService.getMe();
     }
     const { data } = await apiClient.get(API_ENDPOINTS.auth.me);
@@ -17,7 +17,8 @@ export const authService = {
   },
 
   async login(credentials) {
-    if (APP_CONFIG.useMocks) {
+    if (import.meta.env.DEV && APP_CONFIG.useMocks) {
+      const { mockService } = await import('../mocks/mockService');
       return mockService.login(credentials);
     }
     const { data } = await apiClient.post(API_ENDPOINTS.auth.login, credentials);
@@ -25,7 +26,8 @@ export const authService = {
   },
 
   async register(payload) {
-    if (APP_CONFIG.useMocks) {
+    if (import.meta.env.DEV && APP_CONFIG.useMocks) {
+      const { mockService } = await import('../mocks/mockService');
       return mockService.register(payload);
     }
     const { data } = await apiClient.post(API_ENDPOINTS.auth.register, payload);
@@ -33,7 +35,8 @@ export const authService = {
   },
 
   async logout() {
-    if (APP_CONFIG.useMocks) {
+    if (import.meta.env.DEV && APP_CONFIG.useMocks) {
+      const { mockService } = await import('../mocks/mockService');
       return mockService.logout();
     }
     const { data } = await apiClient.post(API_ENDPOINTS.auth.logout);
