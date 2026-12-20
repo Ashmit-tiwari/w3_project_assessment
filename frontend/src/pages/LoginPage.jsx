@@ -15,7 +15,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Eye, EyeOff } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
-import { APP_CONFIG, ROUTES } from '../../config/constants';
+import { APP_CONFIG, ROUTES } from '../config/constants';
 import { AuthLayout } from '../features/auth/AuthLayout';
 import { loginSchema } from '../features/auth/authSchemas';
 import { useAuth } from '../providers/AuthContext';
