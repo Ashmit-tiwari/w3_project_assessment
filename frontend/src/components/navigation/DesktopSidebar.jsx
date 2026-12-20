@@ -55,9 +55,10 @@ export function DesktopSidebar({ onCreateClick }) {
         flexShrink: 0,
         position: 'sticky',
         top: 0,
-        height: '100vh',
-        py: 2.5,
+        height: '100dvh',
+        py: { md: 2, lg: 2.5 },
         pr: 1,
+        overflowY: 'auto',
       }}
     >
       <Box

@@ -100,8 +100,8 @@ export function SocialHeader({
               aria-label="Take a guided tour"
               sx={{
                 color: 'text.secondary',
-                width: 38,
-                height: 38,
+                width: { xs: 42, sm: 40 },
+                height: { xs: 42, sm: 40 },
                 '&:hover': { color: 'primary.main', bgcolor: 'rgba(22, 131, 232, 0.1)' },
               }}
             >
@@ -115,8 +115,8 @@ export function SocialHeader({
               aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
               sx={{
                 color: isDark ? 'warning.main' : 'primary.main',
-                width: 38,
-                height: 38,
+                width: { xs: 42, sm: 40 },
+                height: { xs: 42, sm: 40 },
               }}
             >
               {isDark ? <Moon size={20} /> : <Sun size={20} />}
@@ -212,10 +212,10 @@ export function SocialHeader({
           >
             <InputBase
               fullWidth
-              placeholder="Search users, posts..."
+              placeholder="Search users and posts..."
               value={searchValue}
               onChange={(e) => onSearchChange?.(e.target.value)}
-              inputProps={{ 'aria-label': 'Search users or posts' }}
+              inputProps={{ 'aria-label': 'Search users and posts' }}
               sx={{ fontSize: '0.92rem', color: 'text.primary' }}
             />
             {searchValue && (

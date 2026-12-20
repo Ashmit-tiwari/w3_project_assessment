@@ -93,6 +93,7 @@ export function MobileBottomNav({ onCreateClick, showFab = true }) {
               aria-label={item.label}
               aria-current={active ? 'page' : undefined}
               sx={{
+                position: 'relative',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -100,6 +101,18 @@ export function MobileBottomNav({ onCreateClick, showFab = true }) {
                 gap: 0.4,
                 color: active ? 'primary.main' : 'text.secondary',
                 transition: 'color 180ms ease',
+                '&::before': active
+                  ? {
+                      content: '""',
+                      position: 'absolute',
+                      top: 0,
+                      width: 28,
+                      height: 3,
+                      borderBottomLeftRadius: 4,
+                      borderBottomRightRadius: 4,
+                      bgcolor: 'primary.main',
+                    }
+                  : {},
               }}
             >
               <Icon size={21} strokeWidth={active ? 2.4 : 1.8} />
