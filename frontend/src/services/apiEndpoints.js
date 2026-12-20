@@ -1,7 +1,4 @@
-/**
- * Centralized REST API endpoints matching the provisional contract.
- * Update paths here if docs/API_CONTRACT.md introduces adjustments.
- */
+// REST endpoints documented in docs/API_CONTRACT.md.
 export const API_ENDPOINTS = {
   auth: {
     register: '/auth/register',

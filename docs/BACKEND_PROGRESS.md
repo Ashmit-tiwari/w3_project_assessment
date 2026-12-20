@@ -11,3 +11,5 @@ Express ready against Atlas. Isolated MongoDB tests passed including concurrency
 Local desktop and mobile Atlas browser round trip passed with two fictional accounts. Render created in Singapore on free plan. Gemini owns Vercel rewrites.
 
 Render health and readiness passed. Two-user live API flow passed with real Cloudinary storage. MongoDB MCP confirmed only posts and users. Vercel needs the documented proxy before production UI tests.
+
+Local browser image-only and combined composer checks passed. API response guard and cookie tests passed. Frontend build and lint passed.
