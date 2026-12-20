@@ -329,7 +329,6 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
           type="submit"
           variant={canSubmit ? 'contained' : 'outlined'}
           disabled={!canSubmit}
-          className={canSubmit ? 'btn-liquid' : undefined}
           startIcon={
             createPostMutation.isPending ? (
               <CircularProgress size={15} color="inherit" />
@@ -342,9 +341,19 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
           sx={{
             px: 2.5,
             py: 0.75,
-            borderRadius: 999,
-            borderColor: canSubmit ? 'primary.main' : 'divider',
+            borderRadius: '12px',
+            borderColor: canSubmit ? 'transparent' : 'divider',
             color: canSubmit ? '#FFFFFF' : 'text.secondary',
+            fontWeight: 700,
+            background: canSubmit
+              ? 'linear-gradient(110deg, #00B4FF 0%, #2563EB 54%, #9333EA 100%)'
+              : 'transparent',
+            boxShadow: canSubmit ? '0 4px 14px rgba(37, 99, 235, 0.32)' : 'none',
+            '&:hover': {
+              background: canSubmit
+                ? 'linear-gradient(110deg, #00C6FF 0%, #2F6DF6 54%, #A855F7 100%)'
+                : 'action.hover',
+            },
           }}
         >
           {createPostMutation.isPending ? 'Posting...' : 'Post'}

@@ -1,17 +1,21 @@
 :root {
-  /* Core Dark Theme Tokens (TaskPlanet-inspired) */
-  --app-bg: #0B101E;
-  --app-surface: #151B2B;
-  --app-surface-elevated: #1C2335;
-  --app-input-bg: #101624;
-  --app-border: #252D40;
-  --app-border-strong: #35405A;
-  --app-primary: #1683E8;
+  /* Core Dark Theme Tokens (derived from the 3W Socials logo palette) */
+  --app-bg: #070A16;
+  --app-surface: #111526;
+  --app-surface-elevated: #171C33;
+  --app-input-bg: #0C1020;
+  --app-border: #222A45;
+  --app-border-strong: #323D62;
+  --app-cyan: #00D4FF;
+  --app-primary: #1D9BF0;
   --app-primary-strong: #2563EB;
-  --app-primary-accent: #3482FF;
+  --app-primary-accent: #38BDF8;
+  --app-violet: #A855F7;
+  --app-spark: #D9F99D;
+  --brand-gradient: linear-gradient(115deg, #00D4FF 0%, #2563EB 52%, #A855F7 100%);
   --app-text: #F8FAFC;
-  --app-text-secondary: #9CA5B8;
-  --app-text-muted: #7D879C;
+  --app-text-secondary: #9CA6BE;
+  --app-text-muted: #74809E;
   --app-success: #10B981;
   --app-warning: #FFB800;
   --app-error: #EF4444;
@@ -157,26 +161,22 @@ img {
   display: none;
 }
 
-/* App Shell Layout */
+/* App Shell Layout — subtle cyan + violet ambient aura inspired by the 3W Socials logo */
 .app-shell {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--app-bg);
-  background-image: radial-gradient(
-    ellipse 80% 45% at 50% 0%,
-    rgba(22, 131, 232, 0.08) 0%,
-    transparent 70%
-  );
+  background-image:
+    radial-gradient(ellipse 55% 38% at 14% 0%, rgba(0, 212, 255, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 36% at 88% 0%, rgba(168, 85, 247, 0.08) 0%, transparent 70%);
   display: flex;
   justify-content: center;
 }
 
 [data-theme='light'] .app-shell {
-  background-image: radial-gradient(
-    ellipse 80% 40% at 50% 0%,
-    rgba(37, 99, 235, 0.05) 0%,
-    transparent 70%
-  );
+  background-image:
+    radial-gradient(ellipse 55% 34% at 14% 0%, rgba(0, 180, 255, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 34% at 88% 0%, rgba(147, 51, 234, 0.06) 0%, transparent 70%);
 }
 
 .app-shell-column {

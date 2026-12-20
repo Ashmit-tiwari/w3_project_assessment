@@ -1,5 +1,5 @@
 import { Box, Button, Divider, Paper, Stack, Typography } from '@mui/material';
-import { Compass, FileText, LogIn, LogOut, UserPlus } from 'lucide-react';
+import { Compass, FileText, LogIn, LogOut, Settings, UserPlus } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { APP_CONFIG, ROUTES } from '../../config/constants';
 import { useTour } from '../../features/tour/TourContext';
@@ -7,8 +7,8 @@ import { useAuth } from '../../providers/AuthContext';
 import { UserAvatar } from '../common/UserAvatar';
 
 /**
- * LinkedIn-inspired left profile summary rail for desktop (>= 900px).
- * Uses only real user data — zero fabricated follower or view numbers.
+ * Compact 3W Socials left rail accented with the logo's cyan -> blue -> violet ribbon.
+ * Displays real user data only — no fabricated counts.
  */
 export function DesktopLeftRail() {
   const navigate = useNavigate();
@@ -23,51 +23,86 @@ export function DesktopLeftRail() {
         display: { xs: 'none', md: 'flex' },
         flexDirection: 'column',
         gap: 1.5,
-        width: 228,
+        width: 236,
         flexShrink: 0,
         position: 'sticky',
-        top: 76,
+        top: 84,
       }}
     >
-      {/* Profile Card (LinkedIn-style banner + overlapping circular avatar) */}
-      <Paper sx={{ borderRadius: '16px', overflow: 'hidden' }}>
+      <Paper sx={{ borderRadius: '16px', overflow: 'hidden', position: 'relative' }}>
+        {/* Crisp 3px logo-ribbon accent bar instead of a corporate banner */}
         <Box
           sx={{
-            height: 58,
-            background:
-              'linear-gradient(125deg, #2563EB 0%, #1683E8 55%, #0B101E 100%)',
+            height: 3,
+            background: 'linear-gradient(90deg, #00D4FF 0%, #2563EB 52%, #A855F7 100%)',
           }}
         />
-        <Box sx={{ px: 2, pb: 2, textAlign: 'left' }}>
-          <Box sx={{ mt: -3.5, mb: 1.25, display: 'inline-block' }}>
-            <UserAvatar
-              username={isAuthenticated ? user.username : 'Guest'}
-              src={isAuthenticated ? user.avatarUrl : null}
-              isGuest={!isAuthenticated}
-              size={58}
-              onClick={isAuthenticated ? () => navigate(ROUTES.profile) : undefined}
-              sx={{
-                border: '3px solid',
-                borderColor: 'background.paper',
-              }}
-            />
-          </Box>
+        <Box sx={{ p: 2.25 }}>
+          <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.5 }}>
+            {isAuthenticated ? (
+              <Box
+                sx={{
+                  p: '2px',
+                  borderRadius: '50%',
+                  background: 'linear-gradient(135deg, #00D4FF 0%, #2563EB 55%, #A855F7 100%)',
+                  flexShrink: 0,
+                }}
+              >
+                <UserAvatar
+                  username={user.username}
+                  src={user.avatarUrl}
+                  size={44}
+                  onClick={() => navigate(ROUTES.profile)}
+                  sx={{ border: '2px solid', borderColor: 'background.paper' }}
+                />
+              </Box>
+            ) : (
+              <UserAvatar isGuest size={46} />
+            )}
+
+            <Box sx={{ minWidth: 0 }}>
+              <Typography
+                variant="subtitle2"
+                noWrap
+                onClick={isAuthenticated ? () => navigate(ROUTES.profile) : undefined}
+                sx={{
+                  fontWeight: 700,
+                  lineHeight: 1.25,
+                  cursor: isAuthenticated ? 'pointer' : 'default',
+                  '&:hover': isAuthenticated ? { color: 'primary.light' } : {},
+                }}
+              >
+                {isAuthenticated ? user.username : 'Guest Visitor'}
+              </Typography>
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                sx={{ display: 'flex', alignItems: 'center', gap: 0.6, mt: 0.15 }}
+              >
+                {isAuthenticated && (
+                  <Box
+                    component="span"
+                    sx={{
+                      width: 6,
+                      height: 6,
+                      borderRadius: '50%',
+                      bgcolor: '#10B981',
+                      display: 'inline-block',
+                    }}
+                  />
+                )}
+                {isAuthenticated ? 'Active now' : 'Read-only browsing'}
+              </Typography>
+            </Box>
+          </Stack>
 
           {isAuthenticated ? (
             <>
-              <Typography
-                variant="subtitle1"
-                noWrap
-                onClick={() => navigate(ROUTES.profile)}
-                sx={{ fontWeight: 700, lineHeight: 1.25, cursor: 'pointer', '&:hover': { textDecoration: 'underline' } }}
-              >
-                {user.username}
-              </Typography>
-              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.25 }}>
-                {user.bio || `Member on ${APP_CONFIG.name}`}
-              </Typography>
-
-              <Divider sx={{ my: 1.5 }} />
+              {user.bio && (
+                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5, lineHeight: 1.45 }}>
+                  {user.bio}
+                </Typography>
+              )}
 
               <Box
                 onClick={() => navigate(ROUTES.myPosts)}
@@ -75,35 +110,43 @@ export function DesktopLeftRail() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
+                  px: 1.5,
+                  py: 1,
+                  borderRadius: '12px',
+                  bgcolor: 'action.hover',
                   cursor: 'pointer',
-                  py: 0.35,
-                  '&:hover': { color: 'primary.main' },
+                  transition: 'background-color 160ms ease',
+                  '&:hover': { bgcolor: 'rgba(29, 155, 240, 0.12)' },
                 }}
               >
                 <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
                   Published posts
                 </Typography>
-                <Typography variant="caption" className="tabular-nums" sx={{ fontWeight: 800, color: 'primary.main' }}>
+                <Typography variant="subtitle2" className="tabular-nums" sx={{ fontWeight: 800, color: 'primary.light' }}>
                   {typeof user.postsCount === 'number' ? user.postsCount : '—'}
                 </Typography>
               </Box>
             </>
           ) : (
             <>
-              <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.25 }}>
-                Guest Visitor
+              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.75, lineHeight: 1.45 }}>
+                Join {APP_CONFIG.name} to publish text or image posts, like, and comment.
               </Typography>
-              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.35, mb: 1.5 }}>
-                Browse freely. Sign in to post, like & comment.
-              </Typography>
-              <Stack spacing={0.75}>
+              <Stack spacing={0.85}>
                 <Button
                   fullWidth
                   size="small"
                   variant="contained"
                   startIcon={<LogIn size={14} />}
                   onClick={() => navigate(ROUTES.login)}
-                  sx={{ borderRadius: '10px' }}
+                  sx={{
+                    borderRadius: '12px',
+                    fontWeight: 700,
+                    background: 'linear-gradient(110deg, #00B4FF 0%, #2563EB 54%, #9333EA 100%)',
+                    '&:hover': {
+                      background: 'linear-gradient(110deg, #00C6FF 0%, #2F6DF6 54%, #A855F7 100%)',
+                    },
+                  }}
                 >
                   Log in
                 </Button>
@@ -113,9 +156,9 @@ export function DesktopLeftRail() {
                   variant="outlined"
                   startIcon={<UserPlus size={14} />}
                   onClick={() => navigate(ROUTES.signup)}
-                  sx={{ borderRadius: '10px' }}
+                  sx={{ borderRadius: '12px' }}
                 >
-                  Sign up
+                  Create account
                 </Button>
               </Stack>
             </>
@@ -123,8 +166,7 @@ export function DesktopLeftRail() {
         </Box>
       </Paper>
 
-      {/* Quick Shortcuts Card */}
-      <Paper sx={{ p: 1.25, borderRadius: '16px' }}>
+      <Paper sx={{ p: 1, borderRadius: '16px' }}>
         <Stack spacing={0.25}>
           {isAuthenticated && (
             <Button
@@ -132,7 +174,7 @@ export function DesktopLeftRail() {
               size="small"
               startIcon={<FileText size={15} />}
               onClick={() => navigate(ROUTES.myPosts)}
-              sx={{ justifyContent: 'flex-start', borderRadius: '10px', color: 'text.secondary', px: 1.25 }}
+              sx={{ justifyContent: 'flex-start', borderRadius: '10px', color: 'text.secondary', px: 1.5 }}
             >
               My Posts
             </Button>
@@ -142,20 +184,32 @@ export function DesktopLeftRail() {
             size="small"
             startIcon={<Compass size={15} />}
             onClick={startTour}
-            sx={{ justifyContent: 'flex-start', borderRadius: '10px', color: 'text.secondary', px: 1.25 }}
+            sx={{ justifyContent: 'flex-start', borderRadius: '10px', color: 'text.secondary', px: 1.5 }}
           >
             Guided Tour
           </Button>
+          <Button
+            fullWidth
+            size="small"
+            startIcon={<Settings size={15} />}
+            onClick={() => navigate(ROUTES.settings)}
+            sx={{ justifyContent: 'flex-start', borderRadius: '10px', color: 'text.secondary', px: 1.5 }}
+          >
+            Settings
+          </Button>
           {isAuthenticated && (
-            <Button
-              fullWidth
-              size="small"
-              startIcon={<LogOut size={15} />}
-              onClick={logout}
-              sx={{ justifyContent: 'flex-start', borderRadius: '10px', color: 'error.main', px: 1.25 }}
-            >
-              Log out
-            </Button>
+            <>
+              <Divider sx={{ my: 0.5 }} />
+              <Button
+                fullWidth
+                size="small"
+                startIcon={<LogOut size={15} />}
+                onClick={logout}
+                sx={{ justifyContent: 'flex-start', borderRadius: '10px', color: 'error.main', px: 1.5 }}
+              >
+                Log out
+              </Button>
+            </>
           )}
         </Stack>
       </Paper>

@@ -89,7 +89,7 @@ export function FilterBar({ activeFilter, onChange }) {
                 fontSize: '0.84rem',
                 fontWeight: isActive ? 700 : 500,
                 whiteSpace: 'nowrap',
-                color: isActive ? 'primary.light' : 'text.secondary',
+                color: isActive ? '#FFFFFF' : 'text.secondary',
                 bgcolor: isActive ? 'transparent' : 'background.paper',
                 border: '1px solid',
                 borderColor: isActive ? 'transparent' : 'divider',
@@ -98,7 +98,7 @@ export function FilterBar({ activeFilter, onChange }) {
                 overflow: 'hidden',
                 '&:hover': {
                   borderColor: 'primary.main',
-                  color: 'text.primary',
+                  color: isActive ? '#FFFFFF' : 'text.primary',
                 },
               }}
             >
@@ -110,8 +110,8 @@ export function FilterBar({ activeFilter, onChange }) {
                     position: 'absolute',
                     inset: 0,
                     borderRadius: 999,
-                    background: 'rgba(22, 131, 232, 0.14)',
-                    border: '1px solid #1683E8',
+                    background: 'linear-gradient(110deg, #00B4FF 0%, #2563EB 54%, #9333EA 100%)',
+                    boxShadow: '0 4px 12px rgba(37, 99, 235, 0.32)',
                     pointerEvents: 'none',
                   }}
                 />

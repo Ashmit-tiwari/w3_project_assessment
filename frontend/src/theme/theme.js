@@ -42,30 +42,30 @@ export function createAppTheme(mode = 'dark') {
     ? {
         mode: 'dark',
         primary: {
-          main: '#1683E8',
-          light: '#3482FF',
+          main: '#1D9BF0',
+          light: '#38BDF8',
           dark: '#2563EB',
           contrastText: '#FFFFFF',
         },
         secondary: {
-          main: '#2563EB',
+          main: '#A855F7',
           contrastText: '#FFFFFF',
         },
         background: {
-          default: '#0B101E',
-          paper: '#151B2B',
+          default: '#070A16',
+          paper: '#111526',
         },
         surface: {
-          elevated: '#1C2335',
-          input: '#101624',
-          hover: '#1E273B',
+          elevated: '#171C33',
+          input: '#0C1020',
+          hover: '#1A2038',
         },
         text: {
           primary: '#F8FAFC',
-          secondary: '#9CA5B8',
-          disabled: '#7D879C',
+          secondary: '#9CA6BE',
+          disabled: '#74809E',
         },
-        divider: '#252D40',
+        divider: '#222A45',
         success: {
           main: '#10B981',
         },
@@ -85,17 +85,17 @@ export function createAppTheme(mode = 'dark') {
           contrastText: '#FFFFFF',
         },
         secondary: {
-          main: '#1683E8',
+          main: '#9333EA',
           contrastText: '#FFFFFF',
         },
         background: {
-          default: '#F3F6FB',
+          default: '#F4F6FB',
           paper: '#FFFFFF',
         },
         surface: {
-          elevated: '#EEF2F8',
-          input: '#F8FAFD',
-          hover: '#F1F5F9',
+          elevated: '#EEF2F9',
+          input: '#F7F9FD',
+          hover: '#F1F5FB',
         },
         text: {
           primary: '#0F172A',
