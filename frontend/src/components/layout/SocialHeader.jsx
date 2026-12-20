@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   Box,
   Button,
@@ -119,7 +120,18 @@ export function SocialHeader({
                 height: { xs: 42, sm: 40 },
               }}
             >
-              {isDark ? <Moon size={20} /> : <Sun size={20} />}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={isDark ? 'moon' : 'sun'}
+                  initial={{ opacity: 0, rotate: -45, scale: 0.7 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 45, scale: 0.7 }}
+                  transition={{ duration: 0.18, ease: 'easeOut' }}
+                  style={{ display: 'inline-flex' }}
+                >
+                  {isDark ? <Moon size={20} /> : <Sun size={20} />}
+                </motion.span>
+              </AnimatePresence>
             </IconButton>
           </Tooltip>
 
@@ -193,6 +205,7 @@ export function SocialHeader({
           sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}
         >
           <Box
+            className="focus-halo"
             sx={{
               flex: 1,
               minWidth: 0,
@@ -204,10 +217,6 @@ export function SocialHeader({
               borderRadius: 999,
               px: 2,
               height: 44,
-              transition: 'border-color 180ms ease',
-              '&:focus-within': {
-                borderColor: 'primary.main',
-              },
             }}
           >
             <InputBase

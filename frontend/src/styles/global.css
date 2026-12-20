@@ -30,9 +30,12 @@
   --radius-pill: 999px;
 
   /* Motion & Layers */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 140ms;
-  --duration-normal: 200ms;
+  --duration-normal: 210ms;
+  --duration-liquid: 440ms;
   --duration-sheet: 260ms;
+  --z-progress: 1300;
   --z-header: 1000;
   --z-fab: 1100;
   --z-bottom-nav: 1200;
@@ -77,9 +80,37 @@ body {
   font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
   scroll-behavior: smooth;
   transition: background-color var(--duration-normal) ease, color var(--duration-normal) ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: var(--app-primary);
+  color: #FFFFFF;
+}
+
+input,
+textarea {
+  caret-color: var(--app-primary-accent);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 #root {
@@ -233,6 +264,79 @@ img {
   border-radius: 999px;
   background-color: var(--app-border-strong);
   margin: 10px auto 2px;
+}
+
+/* Liquid-rise tactile hover fill for primary CTAs (adapted from Lifnex craft) */
+.btn-liquid {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-normal) ease,
+    border-color var(--duration-normal) ease,
+    background-color var(--duration-normal) ease;
+}
+
+.btn-liquid::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: -15%;
+  width: 130%;
+  height: 220%;
+  background: var(--app-primary-strong);
+  border-radius: 46% 54% 0 0 / 22% 26% 0 0;
+  z-index: -1;
+  transition:
+    transform var(--duration-liquid) var(--ease-out-expo),
+    border-radius var(--duration-liquid) var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.btn-liquid:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-liquid:not(:disabled):hover::before {
+    border-radius: 0;
+    transform: translateY(-62%);
+  }
+
+  .btn-liquid:not(:disabled):hover .icon-nudge {
+    transform: translateX(3px);
+  }
+}
+
+.icon-nudge {
+  display: inline-flex;
+  transition: transform 240ms var(--ease-out-expo);
+}
+
+/* Animated sweep underline for interactive links */
+.link-sweep {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1.5px no-repeat;
+  padding-bottom: 1px;
+  transition: background-size 280ms var(--ease-out-expo), color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link-sweep:hover {
+    background-size: 100% 1.5px;
+  }
+}
+
+/* Soft focus halo for composer & search containers */
+.focus-halo {
+  transition:
+    border-color var(--duration-normal) ease,
+    box-shadow var(--duration-normal) var(--ease-out-expo);
+}
+
+.focus-halo:focus-within {
+  border-color: var(--app-primary) !important;
+  box-shadow: 0 0 0 3px rgba(22, 131, 232, 0.18);
 }
 
 /* Respect reduced motion */

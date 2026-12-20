@@ -261,6 +261,7 @@ export function PostCard({ post, isTourTarget = false }) {
                 variant="caption"
                 component="button"
                 type="button"
+                className="tabular-nums"
                 onClick={() => setLikesOpen(true)}
                 sx={{
                   background: 'none',
@@ -280,6 +281,7 @@ export function PostCard({ post, isTourTarget = false }) {
                 variant="caption"
                 component="button"
                 type="button"
+                className="tabular-nums"
                 onClick={() => setCommentsOpen((prev) => !prev)}
                 sx={{
                   background: 'none',
@@ -304,6 +306,7 @@ export function PostCard({ post, isTourTarget = false }) {
           <Stack direction="row" justifyContent="space-around" alignItems="center" spacing={0.5}>
             <Button
               fullWidth
+              className="tabular-nums"
               onClick={handleLikeClick}
               aria-label={post.isLiked ? 'Unlike post' : 'Like post'}
               aria-pressed={Boolean(post.isLiked)}
@@ -330,6 +333,7 @@ export function PostCard({ post, isTourTarget = false }) {
 
             <Button
               fullWidth
+              className="tabular-nums"
               onClick={() => setCommentsOpen((prev) => !prev)}
               aria-label="Comments"
               startIcon={<MessageCircle size={18} />}

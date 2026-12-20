@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '../../config/constants';
 import { useAuth } from '../../providers/AuthContext';
+import { ScrollProgressBar } from '../common/ScrollProgressBar';
 import { DesktopSidebar } from '../navigation/DesktopSidebar';
 import { MobileBottomNav } from '../navigation/MobileBottomNav';
 import { RightSidebar } from './RightSidebar';
@@ -23,6 +24,7 @@ export function AppShell({ children, onCreateClick, loadedPostsCount = 0, showFa
 
   return (
     <div className="app-shell">
+      <ScrollProgressBar />
       <div className="app-container">
         <DesktopSidebar onCreateClick={handleCreate} />
         <main className="app-main">{children}</main>

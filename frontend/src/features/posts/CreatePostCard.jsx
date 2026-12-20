@@ -141,12 +141,11 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
       }}
       onDragLeave={() => setIsDragging(false)}
       onDrop={handleDrop}
-      className={isDragging ? 'composer-dropzone-active' : ''}
+      className={`focus-halo${isDragging ? ' composer-dropzone-active' : ''}`}
       sx={{
         p: { xs: 2, sm: 2.5 },
         borderRadius: 4,
         bgcolor: 'background.paper',
-        transition: 'border-color 180ms ease, box-shadow 180ms ease',
       }}
     >
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1.5 }}>
@@ -323,11 +322,14 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
           type="submit"
           variant={canSubmit ? 'contained' : 'outlined'}
           disabled={!canSubmit}
+          className={canSubmit ? 'btn-liquid' : undefined}
           startIcon={
             createPostMutation.isPending ? (
               <CircularProgress size={15} color="inherit" />
             ) : (
-              <Send size={15} />
+              <span className="icon-nudge">
+                <Send size={15} />
+              </span>
             )
           }
           sx={{

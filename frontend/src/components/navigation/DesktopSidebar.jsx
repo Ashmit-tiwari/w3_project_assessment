@@ -106,6 +106,7 @@ export function DesktopSidebar({ onCreateClick }) {
           fullWidth
           variant="contained"
           size="large"
+          className="btn-liquid"
           startIcon={<PlusSquare size={19} />}
           onClick={onCreateClick}
           sx={{ mt: 2, py: 1.25, borderRadius: 999 }}
