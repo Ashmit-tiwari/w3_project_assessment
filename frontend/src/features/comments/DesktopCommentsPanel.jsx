@@ -74,8 +74,10 @@ export function DesktopCommentsPanel({ post, onClose }) {
         display: { xs: 'none', lg: 'flex' },
         flexDirection: 'column',
         position: 'sticky',
-        top: 88,
-        height: 'calc(100dvh - 108px)',
+        top: 68,
+        pt: 2.5,
+        pb: 2,
+        height: 'calc(100dvh - 68px)',
         minHeight: 420,
       }}
     >

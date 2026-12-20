@@ -48,9 +48,9 @@ export function DesktopLeftRail({ onCreateClick }) {
         display: { xs: 'none', md: 'flex' },
         flexDirection: 'column',
         position: 'sticky',
-        top: 88,
-        gap: 2.5,
-        pr: 1,
+        top: 68,
+        pt: 2.5,
+        gap: 2,
       }}
     >
       {/* Top User Identity */}
@@ -110,7 +110,17 @@ export function DesktopLeftRail({ onCreateClick }) {
       )}
 
       {/* Navigation Links */}
-      <Stack component="nav" spacing={0.5}>
+      <Stack
+        component="nav"
+        spacing={0.5}
+        sx={{
+          pt: 1.5,
+          pb: 1.5,
+          borderTop: '1px solid',
+          borderBottom: '1px solid',
+          borderColor: isDark ? '#223047' : '#E2E8F0',
+        }}
+      >
         {navItems.map((item) => {
           const Icon = item.icon;
           const active =

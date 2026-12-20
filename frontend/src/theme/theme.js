@@ -52,13 +52,13 @@ export function createAppTheme(mode = 'dark') {
           contrastText: '#FFFFFF',
         },
         background: {
-          default: '#080F1D',
-          paper: '#111A29',
+          default: '#070D19',
+          paper: '#121C2E',
         },
         surface: {
-          elevated: '#151F30',
-          input: '#1C2739',
-          hover: '#1A2639',
+          elevated: '#172338',
+          input: '#1B283D',
+          hover: '#1A2840',
           selected: '#0C315C',
         },
         text: {
@@ -66,7 +66,7 @@ export function createAppTheme(mode = 'dark') {
           secondary: '#B7C2D5',
           disabled: '#69778D',
         },
-        divider: '#29364A',
+        divider: '#2B3A52',
         success: {
           main: '#22C58B',
         },

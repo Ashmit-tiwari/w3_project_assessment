@@ -499,11 +499,18 @@ export default function ProfilePage() {
                     </Stack>
                   )}
 
-                  <Divider sx={{ my: 1.75 }} />
-
-                  {/* Real backend statistics */}
-                  <Stack direction="row" spacing={{ xs: 3, sm: 5 }}>
-                    <Box>
+                  <Stack
+                    direction="row"
+                    spacing={0}
+                    divider={<Divider orientation="vertical" flexItem sx={{ borderColor: 'divider' }} />}
+                    sx={{
+                      mt: 1.75,
+                      borderTop: '1px solid',
+                      borderColor: 'divider',
+                      pt: 1.75,
+                    }}
+                  >
+                    <Box sx={{ pr: { xs: 2.5, sm: 4 } }}>
                       <Typography variant="h6" className="tabular-nums" sx={{ fontWeight: 800, lineHeight: 1.1 }}>
                         {formatCount(typeof profile.postsCount === 'number' ? profile.postsCount : 0)}
                       </Typography>
@@ -512,7 +519,7 @@ export default function ProfilePage() {
                       </Typography>
                     </Box>
                     {typeof profile.totalLikesReceived === 'number' && (
-                      <Box>
+                      <Box sx={{ px: { xs: 2.5, sm: 4 } }}>
                         <Typography variant="h6" className="tabular-nums" sx={{ fontWeight: 800, lineHeight: 1.1 }}>
                           {formatCount(profile.totalLikesReceived)}
                         </Typography>
@@ -522,7 +529,7 @@ export default function ProfilePage() {
                       </Box>
                     )}
                     {typeof profile.totalCommentsReceived === 'number' && (
-                      <Box>
+                      <Box sx={{ pl: { xs: 2.5, sm: 4 } }}>
                         <Typography variant="h6" className="tabular-nums" sx={{ fontWeight: 800, lineHeight: 1.1 }}>
                           {formatCount(profile.totalCommentsReceived)}
                         </Typography>

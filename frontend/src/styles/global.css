@@ -1,16 +1,16 @@
 :root {
-  /* Reference Dark Navy Palette */
-  --app-bg: #080F1D;
+  /* Reference Dark Navy Palette with clear surface separation */
+  --app-bg: #070D19;
   --app-header: #0A1220;
-  --app-sidebar: #09111F;
-  --app-surface: #111A29;
-  --app-surface-elevated: #151F30;
-  --app-input-bg: #1C2739;
-  --app-hover: #1A2639;
+  --app-sidebar: #0A1322;
+  --app-surface: #121C2E;
+  --app-surface-elevated: #172338;
+  --app-input-bg: #1B283D;
+  --app-hover: #1A2840;
   --app-selected-nav: #0C315C;
-  --app-border: #29364A;
-  --app-divider: #202C3E;
-  --app-border-strong: #3C4B61;
+  --app-border: #2B3A52;
+  --app-divider: #223047;
+  --app-border-strong: #3E506B;
   --app-border-focus: #168DFF;
 
   --app-primary: #007BFF;
@@ -197,32 +197,48 @@ textarea {
   padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + 28px);
 }
 
-/* Small laptop / tablet landscape: sidebar + feed */
+/* Small laptop / tablet landscape: sidebar | feed with vertical separator */
 @media (min-width: 900px) {
   .app-grid {
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 24px;
-    padding: 20px 20px 0;
+    grid-template-columns: 248px minmax(0, 1fr);
+    gap: 0;
+    padding: 0 20px;
   }
 
-  .app-grid--no-right .app-main {
-    max-width: 720px;
-    margin: 0 auto;
-    width: 100%;
+  .app-grid > aside:first-of-type {
+    padding-right: 20px;
+    border-right: 1px solid var(--app-divider);
+    min-height: calc(100dvh - var(--header-height));
   }
 
   .app-main {
-    padding-bottom: 48px;
+    padding: 20px 0 48px 24px;
+  }
+
+  .app-grid--no-right .app-main {
+    max-width: 740px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 20px 24px 48px;
   }
 }
 
-/* Standard laptop (1200px+): sidebar + feed + comments panel */
+/* Standard laptop (1200px+): sidebar | feed | comments with crisp vertical rules */
 @media (min-width: 1200px) {
   .app-grid--with-right {
-    grid-template-columns: 248px minmax(0, 680px) minmax(340px, 400px);
+    grid-template-columns: 256px minmax(0, 680px) minmax(340px, 400px);
     justify-content: center;
-    gap: 24px;
-    padding: 20px 24px 0;
+    gap: 0;
+    padding: 0 20px;
+  }
+
+  .app-grid--with-right .app-main {
+    padding: 20px 24px 48px;
+  }
+
+  .app-grid--with-right > aside:last-of-type {
+    padding-left: 20px;
+    border-left: 1px solid var(--app-divider);
   }
 }
 
@@ -230,8 +246,11 @@ textarea {
 @media (min-width: 1440px) {
   .app-grid--with-right {
     grid-template-columns: 280px minmax(0, 720px) minmax(380px, 450px);
-    gap: 24px;
-    padding: 24px 28px 0;
+    padding: 0 28px;
+  }
+
+  .app-grid--with-right .app-main {
+    padding: 24px 28px 56px;
   }
 }
 
