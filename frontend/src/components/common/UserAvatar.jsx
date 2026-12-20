@@ -1,8 +1,11 @@
+import { useEffect, useState } from 'react';
 import { Avatar } from '@mui/material';
 import { User } from 'lucide-react';
 import { getAvatarColor, getInitials } from '../../utils/formatters';
+import { readLocalProfileMeta, subscribeProfileMeta } from '../../utils/profileAvatarStore';
 
 export function UserAvatar({
+  userId = null,
   username = 'User',
   src = null,
   size = 40,
@@ -10,11 +13,29 @@ export function UserAvatar({
   sx = {},
   onClick,
 }) {
+  const [localAvatar, setLocalAvatar] = useState(() =>
+    userId ? readLocalProfileMeta(userId).avatarDataUrl || null : null
+  );
+
+  useEffect(() => {
+    if (!userId) {
+      setLocalAvatar(null);
+      return undefined;
+    }
+    setLocalAvatar(readLocalProfileMeta(userId).avatarDataUrl || null);
+    return subscribeProfileMeta((detail) => {
+      if (detail?.userId === userId) {
+        setLocalAvatar(detail.meta?.avatarDataUrl || null);
+      }
+    });
+  }, [userId]);
+
+  const effectiveSrc = isGuest ? undefined : src || localAvatar || undefined;
   const bg = isGuest ? 'rgba(148, 163, 184, 0.16)' : getAvatarColor(username);
 
   return (
     <Avatar
-      src={isGuest ? undefined : src || undefined}
+      src={effectiveSrc}
       alt={isGuest ? 'Guest user' : username}
       onClick={onClick}
       sx={{
@@ -23,7 +44,7 @@ export function UserAvatar({
         borderRadius: '50%',
         fontSize: Math.max(11, Math.round(size * 0.36)),
         fontWeight: 700,
-        bgcolor: src && !isGuest ? 'transparent' : bg,
+        bgcolor: effectiveSrc ? 'transparent' : bg,
         color: isGuest ? 'text.secondary' : '#FFFFFF',
         cursor: onClick ? 'pointer' : 'inherit',
         border: '1px solid',

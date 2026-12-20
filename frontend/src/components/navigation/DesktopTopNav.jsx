@@ -284,7 +284,7 @@ export function DesktopTopNav({ searchValue = '', onSearchChange, onSearchSubmit
                   '&:hover': { bgcolor: isDark ? '#1A2639' : '#E8EEF6' },
                 }}
               >
-                <UserAvatar username={user.username} src={user.avatarUrl} size={36} />
+                <UserAvatar userId={user.id} username={user.username} src={user.avatarUrl} size={36} />
                 <ChevronDown size={16} />
               </Box>
               <Menu

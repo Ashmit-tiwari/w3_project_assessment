@@ -133,6 +133,7 @@ export function PostCard({
           {/* Author Header */}
           <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.5 }}>
             <UserAvatar
+              userId={post.author?.id}
               username={post.author?.username}
               src={post.author?.avatarUrl}
               size={42}

@@ -175,6 +175,7 @@ export function DesktopCommentsPanel({ post, onClose }) {
               {comments.map((comment) => (
                 <Stack key={comment.id} direction="row" spacing={1.35} alignItems="flex-start">
                   <UserAvatar
+                    userId={comment.author?.id}
                     username={comment.author?.username}
                     src={comment.author?.avatarUrl}
                     size={34}

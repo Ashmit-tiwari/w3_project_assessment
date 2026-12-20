@@ -78,6 +78,7 @@ function CommentsContent({ postId, open, onCloseDrawer }) {
             {comments.map((comment) => (
               <Stack key={comment.id} direction="row" spacing={1.25} alignItems="flex-start">
                 <UserAvatar
+                  userId={comment.author?.id}
                   username={comment.author?.username}
                   src={comment.author?.avatarUrl}
                   size={34}
@@ -140,6 +141,7 @@ function CommentsContent({ postId, open, onCloseDrawer }) {
         }}
       >
         <UserAvatar
+          userId={isAuthenticated ? user.id : null}
           username={isAuthenticated ? user.username : 'Guest'}
           src={isAuthenticated ? user.avatarUrl : null}
           isGuest={!isAuthenticated}

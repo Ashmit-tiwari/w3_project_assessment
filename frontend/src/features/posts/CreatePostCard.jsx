@@ -150,6 +150,7 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
     >
       <Stack direction="row" spacing={1.5} alignItems="flex-start">
         <UserAvatar
+          userId={isAuthenticated ? user.id : null}
           username={isAuthenticated ? user.username : 'Guest'}
           src={isAuthenticated ? user.avatarUrl : null}
           isGuest={!isAuthenticated}
