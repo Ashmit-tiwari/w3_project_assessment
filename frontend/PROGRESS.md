@@ -1,8 +1,12 @@
 # 3W Social — Frontend Progress
 
 ## Latest Checkpoint
-- UI/UX polish pass completed: added smooth `motion/react` transitions (`MotionConfig reducedMotion="user"`), animated sliding filter pill, staggered feed card entrance, ambient navy depth, and a 5-step interactive **Guided Tour** with spotlight overlay, welcome banner, keyboard controls, and replay buttons (`?` header icon, desktop sidebar, and Settings).
-- All checks green: ESLint 0 errors/0 warnings, Vitest 6/6 files (11/11 tests), Vite production build succeeded.
+- Refinement passes 1–3 completed (without touching uncommitted `ImageViewerModal.jsx` / `ImageViewerModal.test.jsx`):
+  - Design tokens & typography aligned (`#F8FAFC`, `#9CA5B8`, `#7D879C`, `#35405A`, `#3482FF`), spacing/radii/z-index CSS variables, inline FOUC theme guard in `index.html`, and `100dvh` dynamic viewport CSS.
+  - Mobile-first polish: `42–44px` touch targets in `SocialHeader`, `"Search users and posts..."` placeholder, active top indicator bar in `MobileBottomNav`, and `overflowY: auto` + `100dvh` in `DesktopSidebar`.
+  - Composer & Card polish: clipboard image paste + replace image button in `CreatePostCard`, `decoding="async"` & inline engagement counts in `PostCard`, bottom-sheet drag handles + safe-area padding in `CommentsPanel` & `LikesModal`, and gradient header band in `ProfilePage`.
+- Vercel project `3w-social` (`prj_8FOWEAPPGhFArMJcK6uOGdvmejkM`) created with `rootDirectory: frontend`, `vite`, `npm ci`, `npm run build`, `dist`. See `frontend/DEPLOYMENT_STATUS.md` for the 1-click GitHub integration step required to trigger live auto-deployments.
+- All checks green: ESLint `0` errors/`0` warnings, Vitest **8/8 files (14/14 tests)**, Vite production build succeeded (`dist/`).
 
 ## Completed Features
 - [x] Analyzed all 6 TaskPlanet reference screenshots and the 3W assignment PDF.
