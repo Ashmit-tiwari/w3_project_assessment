@@ -233,6 +233,7 @@ export function PostCard({ post, isTourTarget = false }) {
                   src={post.imageUrl}
                   alt={`Post by ${post.author?.username || 'user'}`}
                   loading="lazy"
+                  decoding="async"
                   onLoad={() => setImgLoaded(true)}
                   onError={() => setImgError(true)}
                   sx={{
@@ -324,7 +325,7 @@ export function PostCard({ post, isTourTarget = false }) {
                 },
               }}
             >
-              Like
+              Like{post.likesCount > 0 ? ` (${formatCount(post.likesCount)})` : ''}
             </Button>
 
             <Button
@@ -340,7 +341,7 @@ export function PostCard({ post, isTourTarget = false }) {
                 '&:hover': { bgcolor: 'action.hover' },
               }}
             >
-              Comment
+              Comment{post.commentsCount > 0 ? ` (${formatCount(post.commentsCount)})` : ''}
             </Button>
 
             <Button

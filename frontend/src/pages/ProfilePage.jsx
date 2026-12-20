@@ -85,7 +85,17 @@ export default function ProfilePage() {
             />
           ) : (
             <Stack spacing={2.5}>
-              <Paper sx={{ p: { xs: 2.5, sm: 3 }, borderRadius: 4 }}>
+              <Paper sx={{ borderRadius: 4, overflow: 'hidden' }}>
+                <Box
+                  sx={{
+                    height: 64,
+                    background:
+                      'linear-gradient(120deg, rgba(37, 99, 235, 0.28) 0%, rgba(22, 131, 232, 0.12) 60%, transparent 100%)',
+                    borderBottom: '1px solid',
+                    borderColor: 'divider',
+                  }}
+                />
+                <Box sx={{ p: { xs: 2.5, sm: 3 }, pt: { xs: 2, sm: 2.5 } }}>
                 <Stack
                   direction={{ xs: 'column', sm: 'row' }}
                   spacing={2}
@@ -171,6 +181,7 @@ export default function ProfilePage() {
                     </Box>
                   )}
                 </Stack>
+                </Box>
               </Paper>
 
               <Box>

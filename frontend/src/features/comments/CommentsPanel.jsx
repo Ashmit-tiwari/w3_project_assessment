@@ -207,24 +207,26 @@ export function CommentsPanel({ postId, open, onClose }) {
         slotProps={{
           paper: {
             sx: {
-              borderTopLeftRadius: 20,
-              borderTopRightRadius: 20,
-              height: '74vh',
-              maxHeight: '74vh',
+              borderTopLeftRadius: 22,
+              borderTopRightRadius: 22,
+              height: '76dvh',
+              maxHeight: '76dvh',
               display: 'flex',
               flexDirection: 'column',
               bgcolor: 'background.paper',
+              pb: 'var(--safe-bottom)',
             },
           },
         }}
       >
+        <div className="sheet-handle" aria-hidden="true" />
         <Box
           sx={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             px: 2,
-            py: 1.5,
+            py: 1.25,
             borderBottom: '1px solid',
             borderColor: 'divider',
           }}

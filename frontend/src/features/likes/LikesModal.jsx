@@ -101,14 +101,16 @@ export function LikesModal({ postId, open, onClose }) {
         slotProps={{
           paper: {
             sx: {
-              borderTopLeftRadius: 20,
-              borderTopRightRadius: 20,
-              maxHeight: '70vh',
+              borderTopLeftRadius: 22,
+              borderTopRightRadius: 22,
+              maxHeight: '72dvh',
               bgcolor: 'background.paper',
+              pb: 'var(--safe-bottom)',
             },
           },
         }}
       >
+        <div className="sheet-handle" aria-hidden="true" />
         {header}
         <Box sx={{ p: 2, overflowY: 'auto' }}>
           <LikesBody postId={postId} open={open} onClose={onClose} />

@@ -13,7 +13,7 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import { Camera, Send, Smile, X } from 'lucide-react';
+import { Camera, RefreshCw, Send, Smile, X } from 'lucide-react';
 import { UserAvatar } from '../../components/common/UserAvatar';
 import { APP_CONFIG, QUICK_EMOJIS } from '../../config/constants';
 import { useAuth } from '../../providers/AuthContext';
@@ -78,6 +78,22 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
     }
     const dropped = e.dataTransfer.files?.[0];
     if (dropped) handleSelectFile(dropped);
+  };
+
+  const handlePaste = (e) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type?.startsWith('image/')) {
+        if (!isAuthenticated) {
+          openAuthPrompt('Log in to paste and upload images.');
+          return;
+        }
+        const file = item.getAsFile();
+        if (file) handleSelectFile(file);
+        break;
+      }
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -168,6 +184,7 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
               setValidationError('');
               setText(e.target.value.slice(0, APP_CONFIG.maxPostLength));
             }}
+            onPaste={handlePaste}
             onFocus={() => {
               if (!isAuthenticated) {
                 openAuthPrompt('Log in to share your thoughts with the community.');
@@ -205,21 +222,36 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
                   display: 'block',
                 }}
               />
-              <IconButton
-                size="small"
-                onClick={handleRemoveImage}
-                aria-label="Remove selected image"
-                sx={{
-                  position: 'absolute',
-                  top: 8,
-                  right: 8,
-                  bgcolor: 'rgba(11, 16, 30, 0.8)',
-                  color: '#FFFFFF',
-                  '&:hover': { bgcolor: 'error.main' },
-                }}
-              >
-                <X size={16} />
-              </IconButton>
+              <Stack direction="row" spacing={0.75} sx={{ position: 'absolute', top: 8, right: 8 }}>
+                <Tooltip title="Replace image">
+                  <IconButton
+                    size="small"
+                    onClick={() => fileInputRef.current?.click()}
+                    aria-label="Replace selected image"
+                    sx={{
+                      bgcolor: 'rgba(11, 16, 30, 0.82)',
+                      color: '#FFFFFF',
+                      '&:hover': { bgcolor: 'primary.main' },
+                    }}
+                  >
+                    <RefreshCw size={15} />
+                  </IconButton>
+                </Tooltip>
+                <Tooltip title="Remove image">
+                  <IconButton
+                    size="small"
+                    onClick={handleRemoveImage}
+                    aria-label="Remove selected image"
+                    sx={{
+                      bgcolor: 'rgba(11, 16, 30, 0.82)',
+                      color: '#FFFFFF',
+                      '&:hover': { bgcolor: 'error.main' },
+                    }}
+                  >
+                    <X size={16} />
+                  </IconButton>
+                </Tooltip>
+              </Stack>
             </Box>
           )}
         </Box>
