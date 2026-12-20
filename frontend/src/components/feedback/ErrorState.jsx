@@ -11,7 +11,7 @@ export function ErrorState({
       sx={{
         p: { xs: 3, sm: 4 },
         textAlign: 'center',
-        borderRadius: 4,
+        borderRadius: '16px',
         borderColor: 'rgba(239, 68, 68, 0.35)',
         bgcolor: 'background.paper',
       }}

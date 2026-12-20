@@ -70,7 +70,7 @@ export function SocialHeader({
         pt: { xs: 1.5, md: 0 },
         pb: 1.5,
         borderBottom: { xs: '1px solid', md: 'none' },
-        borderColor: 'divider',
+        borderColor: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(15, 23, 42, 0.08)',
       }}
     >
       <Box
@@ -79,20 +79,41 @@ export function SocialHeader({
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 1.5,
-          mb: showSearch ? 1.5 : 0,
+          mb: showSearch ? 1.25 : 0,
         }}
       >
-        <Typography
-          variant="h5"
-          component="h1"
-          sx={{
-            fontWeight: 800,
-            letterSpacing: '-0.02em',
-            color: 'text.primary',
-          }}
-        >
-          {title}
-        </Typography>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.15, minWidth: 0 }}>
+          <Box
+            component="img"
+            src="/logo-3w-socials.png"
+            alt="3W Socials"
+            width={30}
+            height={30}
+            onClick={() => navigate(ROUTES.home)}
+            sx={{
+              display: { xs: 'block', md: 'none' },
+              width: 30,
+              height: 30,
+              borderRadius: '8px',
+              objectFit: 'cover',
+              cursor: 'pointer',
+              flexShrink: 0,
+            }}
+          />
+          <Typography
+            variant="h5"
+            component="h1"
+            sx={{
+              fontWeight: 800,
+              fontSize: { xs: '1.35rem', sm: '1.5rem' },
+              letterSpacing: '-0.02em',
+              color: 'text.primary',
+              lineHeight: 1.15,
+            }}
+          >
+            {title}
+          </Typography>
+        </Box>
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
           <Tooltip title="Take a guided tour">

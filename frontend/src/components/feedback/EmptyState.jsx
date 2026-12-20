@@ -4,10 +4,10 @@ export function EmptyState({ icon, title, description, actionLabel, onAction }) 
   return (
     <Paper
       sx={{
-        p: { xs: 3.5, sm: 5 },
+        p: { xs: 3, sm: 4 },
         textAlign: 'center',
         overflowWrap: 'anywhere',
-        borderRadius: 4,
+        borderRadius: '16px',
         bgcolor: 'background.paper',
       }}
     >

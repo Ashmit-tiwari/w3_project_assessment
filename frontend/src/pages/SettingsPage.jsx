@@ -23,7 +23,7 @@ export default function SettingsPage() {
 
           <Box sx={{ px: { xs: 2, md: 0 } }}>
             <Stack spacing={2}>
-              <Paper sx={{ p: { xs: 2.5, sm: 3 }, borderRadius: 4 }}>
+              <Paper sx={{ p: { xs: 2.25, sm: 2.75 }, borderRadius: '16px' }}>
                 <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1.5 }}>
                   Appearance
                 </Typography>
@@ -47,7 +47,7 @@ export default function SettingsPage() {
                 </Stack>
               </Paper>
 
-              <Paper sx={{ p: { xs: 2.5, sm: 3 }, borderRadius: 4 }}>
+              <Paper sx={{ p: { xs: 2.25, sm: 2.75 }, borderRadius: '16px' }}>
                 <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>
                   Guided Tour
                 </Typography>

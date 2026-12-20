@@ -167,7 +167,7 @@ export function GuidedTour() {
             <Paper
               sx={{
                 p: 2.25,
-                borderRadius: 4,
+                borderRadius: '16px',
                 bgcolor: 'background.paper',
                 border: '1px solid',
                 borderColor: 'primary.main',

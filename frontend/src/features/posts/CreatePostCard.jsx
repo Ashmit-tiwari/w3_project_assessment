@@ -143,13 +143,13 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
       onDrop={handleDrop}
       className={`focus-halo${isDragging ? ' composer-dropzone-active' : ''}`}
       sx={{
-        p: { xs: 2, sm: 2.5 },
-        borderRadius: 4,
+        p: { xs: 1.75, sm: 2.25 },
+        borderRadius: '18px',
         bgcolor: 'background.paper',
       }}
     >
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1.5 }}>
-        <Typography variant="h6" sx={{ fontWeight: 700, fontSize: '1.1rem' }}>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: isAuthenticated ? 1.5 : 0.75 }}>
+        <Typography variant="h6" sx={{ fontWeight: 700, fontSize: '1.05rem' }}>
           Create Post
         </Typography>
         {text.length > 0 && (
@@ -163,10 +163,17 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
         )}
       </Stack>
 
+      {!isAuthenticated && (
+        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.25 }}>
+          Browsing as guest — log in to publish posts, like, and comment.
+        </Typography>
+      )}
+
       <Stack direction="row" spacing={1.5} alignItems="flex-start">
         <UserAvatar
           username={isAuthenticated ? user.username : 'Guest'}
           src={isAuthenticated ? user.avatarUrl : null}
+          isGuest={!isAuthenticated}
           size={40}
           sx={{ mt: 0.25 }}
         />

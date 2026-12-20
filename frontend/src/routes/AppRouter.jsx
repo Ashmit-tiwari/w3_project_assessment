@@ -15,8 +15,25 @@ const NotFoundPage = lazy(() => import('../pages/NotFoundPage'));
 
 function RouteLoader() {
   return (
-    <Box sx={{ minHeight: '60vh', display: 'grid', placeItems: 'center' }}>
-      <CircularProgress size={32} />
+    <Box
+      sx={{
+        minHeight: '60vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 2,
+      }}
+    >
+      <Box
+        component="img"
+        src="/logo-3w-socials.png"
+        alt="3W Socials loading"
+        width={48}
+        height={48}
+        sx={{ borderRadius: '14px', objectFit: 'cover', boxShadow: '0 6px 20px rgba(22, 131, 232, 0.25)' }}
+      />
+      <CircularProgress size={26} />
     </Box>
   );
 }

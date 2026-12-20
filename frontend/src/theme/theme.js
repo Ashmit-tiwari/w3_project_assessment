@@ -118,7 +118,7 @@ export function createAppTheme(mode = 'dark') {
     palette,
     typography: sharedTypography,
     shape: {
-      borderRadius: 16,
+      borderRadius: 4,
     },
     components: {
       MuiCssBaseline: {
@@ -137,6 +137,7 @@ export function createAppTheme(mode = 'dark') {
           root: {
             backgroundImage: 'none',
             border: `1px solid ${palette.divider}`,
+            borderRadius: '16px',
           },
         },
       },
@@ -146,7 +147,7 @@ export function createAppTheme(mode = 'dark') {
         },
         styleOverrides: {
           root: {
-            borderRadius: 999,
+            borderRadius: '12px',
             paddingLeft: 18,
             paddingRight: 18,
             transition: 'background-color 180ms ease, border-color 180ms ease, transform 150ms ease',
@@ -174,7 +175,7 @@ export function createAppTheme(mode = 'dark') {
       MuiDialog: {
         styleOverrides: {
           paper: {
-            borderRadius: 20,
+            borderRadius: '18px',
             border: `1px solid ${palette.divider}`,
             backgroundColor: palette.background.paper,
           },
@@ -183,7 +184,7 @@ export function createAppTheme(mode = 'dark') {
       MuiMenu: {
         styleOverrides: {
           paper: {
-            borderRadius: 14,
+            borderRadius: '14px',
             border: `1px solid ${palette.divider}`,
             backgroundColor: isDark ? '#1C2335' : '#FFFFFF',
             boxShadow: isDark
@@ -203,7 +204,7 @@ export function createAppTheme(mode = 'dark') {
         styleOverrides: {
           root: {
             '& .MuiOutlinedInput-root': {
-              borderRadius: 14,
+              borderRadius: '12px',
               backgroundColor: palette.surface.input,
               '& fieldset': {
                 borderColor: palette.divider,

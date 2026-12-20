@@ -85,7 +85,7 @@ export default function ProfilePage() {
             />
           ) : (
             <Stack spacing={2.5}>
-              <Paper sx={{ borderRadius: 4, overflow: 'hidden' }}>
+              <Paper sx={{ borderRadius: '16px', overflow: 'hidden' }}>
                 <Box
                   sx={{
                     height: 64,

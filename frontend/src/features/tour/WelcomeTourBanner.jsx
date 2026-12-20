@@ -4,8 +4,8 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useTour } from './TourContext';
 
 /**
- * Compact, dismissible welcome strip on first visit.
- * Strictly informational — no fake points, balances, or rewards.
+ * Compact, single-row dismissible onboarding strip on first visit.
+ * Remembers dismissal in localStorage and stays out of returning users' way.
  */
 export function WelcomeTourBanner() {
   const { hasSeenTour, isOpen, startTour, dismissWelcome } = useTour();
@@ -14,69 +14,74 @@ export function WelcomeTourBanner() {
     <AnimatePresence>
       {!hasSeenTour && !isOpen && (
         <motion.div
-          initial={{ opacity: 0, y: -10, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -8, scale: 0.97 }}
-          transition={{ duration: 0.24, ease: 'easeOut' }}
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
         >
           <Paper
             sx={{
-              p: { xs: 1.75, sm: 2 },
-              borderRadius: 4,
-              borderColor: 'rgba(22, 131, 232, 0.38)',
+              px: { xs: 1.5, sm: 2 },
+              py: { xs: 1, sm: 1.25 },
+              borderRadius: '16px',
+              borderColor: 'rgba(22, 131, 232, 0.34)',
               background: (theme) =>
                 theme.palette.mode === 'dark'
-                  ? 'linear-gradient(135deg, rgba(22, 131, 232, 0.14) 0%, rgba(21, 27, 43, 0.96) 70%)'
-                  : 'linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, #FFFFFF 75%)',
+                  ? 'linear-gradient(135deg, rgba(22, 131, 232, 0.12) 0%, rgba(21, 27, 43, 0.96) 75%)'
+                  : 'linear-gradient(135deg, rgba(37, 99, 235, 0.07) 0%, #FFFFFF 80%)',
             }}
           >
             <Stack
-              direction={{ xs: 'column', sm: 'row' }}
-              spacing={1.5}
-              alignItems={{ xs: 'flex-start', sm: 'center' }}
+              direction="row"
+              spacing={1.25}
+              alignItems="center"
               justifyContent="space-between"
             >
-              <Stack direction="row" spacing={1.5} alignItems="center" sx={{ minWidth: 0 }}>
+              <Stack direction="row" spacing={1.25} alignItems="center" sx={{ minWidth: 0, flex: 1 }}>
                 <Box
                   sx={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: 3,
+                    width: 32,
+                    height: 32,
+                    borderRadius: '10px',
                     display: 'grid',
                     placeItems: 'center',
-                    bgcolor: 'rgba(22, 131, 232, 0.18)',
+                    bgcolor: 'rgba(22, 131, 232, 0.16)',
                     color: 'primary.main',
                     flexShrink: 0,
                   }}
                 >
-                  <Compass size={20} />
+                  <Compass size={17} />
                 </Box>
                 <Box sx={{ minWidth: 0 }}>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.25 }}>
-                    New to 3W Social?
+                  <Typography variant="body2" noWrap sx={{ fontWeight: 700, lineHeight: 1.25 }}>
+                    Quick tour available
                   </Typography>
-                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.2 }}>
-                    Take a quick 5-step tour to explore posting, filters, likes, and comments.
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    sx={{ display: { xs: 'none', sm: 'block' }, lineHeight: 1.25 }}
+                  >
+                    Learn posting, filters, likes & comments in 5 short steps.
                   </Typography>
                 </Box>
               </Stack>
 
-              <Stack direction="row" spacing={0.75} alignItems="center" sx={{ alignSelf: { xs: 'flex-end', sm: 'center' } }}>
+              <Stack direction="row" spacing={0.5} alignItems="center" sx={{ flexShrink: 0 }}>
                 <Button
                   size="small"
                   variant="contained"
                   onClick={startTour}
-                  sx={{ px: 2, whiteSpace: 'nowrap' }}
+                  sx={{ px: 1.75, py: 0.5, borderRadius: '10px', whiteSpace: 'nowrap', fontSize: '0.8rem' }}
                 >
-                  Start tour
+                  Start
                 </Button>
                 <IconButton
                   size="small"
                   onClick={dismissWelcome}
                   aria-label="Dismiss welcome tour banner"
-                  sx={{ color: 'text.secondary' }}
+                  sx={{ color: 'text.secondary', width: 32, height: 32 }}
                 >
-                  <X size={16} />
+                  <X size={15} />
                 </IconButton>
               </Stack>
             </Stack>

@@ -140,8 +140,9 @@ function CommentsContent({ postId, open, onCloseDrawer }) {
         }}
       >
         <UserAvatar
-          username={isAuthenticated ? user.username : '?'}
+          username={isAuthenticated ? user.username : 'Guest'}
           src={isAuthenticated ? user.avatarUrl : null}
+          isGuest={!isAuthenticated}
           size={32}
         />
         <Box

@@ -113,7 +113,7 @@ export function PostCard({ post, isTourTarget = false }) {
         component="article"
         data-tour={isTourTarget ? 'post-card' : undefined}
         sx={{
-          borderRadius: 4,
+          borderRadius: '16px',
           bgcolor: 'background.paper',
           overflow: 'hidden',
           transition: 'border-color 180ms ease, box-shadow 200ms ease',

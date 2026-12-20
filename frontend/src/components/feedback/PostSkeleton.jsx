@@ -2,7 +2,7 @@ import { Box, Paper, Skeleton, Stack } from '@mui/material';
 
 export function PostSkeleton({ withImage = false }) {
   return (
-    <Paper sx={{ p: { xs: 2, sm: 2.5 }, borderRadius: 4 }}>
+    <Paper sx={{ p: { xs: 2, sm: 2.25 }, borderRadius: '16px' }}>
       <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.75 }}>
         <Skeleton variant="circular" width={42} height={42} />
         <Box sx={{ flex: 1 }}>

@@ -69,7 +69,7 @@ export function AuthLayout({ title, subtitle, children }) {
           sx={{
             width: '100%',
             p: { xs: 3, sm: 4 },
-            borderRadius: 4,
+            borderRadius: '18px',
             bgcolor: 'background.paper',
           }}
         >

@@ -36,7 +36,7 @@ export default function SearchPage() {
 
         <Box sx={{ px: { xs: 2, md: 0 } }}>
           {!debouncedSearch.trim() ? (
-            <Paper sx={{ p: 3, borderRadius: 4, textAlign: 'center', mb: 2 }}>
+            <Paper sx={{ p: 3, borderRadius: '16px', textAlign: 'center', mb: 2 }}>
               <SearchIcon size={24} style={{ opacity: 0.55, marginBottom: 8 }} />
               <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 0.25 }}>
                 Discover posts & people
