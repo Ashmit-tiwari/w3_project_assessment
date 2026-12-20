@@ -65,12 +65,12 @@ export function SocialHeader({
         position: 'sticky',
         top: 0,
         zIndex: 1000,
-        bgcolor: 'background.default',
+        bgcolor: isDark ? '#0A1220' : '#FFFFFF',
         px: 2,
-        pt: 1.5,
-        pb: 1.5,
+        pt: 1.25,
+        pb: 1.25,
         borderBottom: '1px solid',
-        borderColor: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(15, 23, 42, 0.08)',
+        borderColor: isDark ? '#202C3E' : '#E2E8F0',
       }}
     >
       <Box

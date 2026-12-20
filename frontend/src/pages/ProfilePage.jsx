@@ -1,14 +1,37 @@
+import { useMemo, useState } from 'react';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import {
+  Alert,
   Box,
   Button,
+  ButtonBase,
+  Chip,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   Divider,
+  Link,
   Paper,
   Skeleton,
   Stack,
+  TextField,
   Typography,
 } from '@mui/material';
-import { Calendar, LogOut, Settings, User as UserIcon } from 'lucide-react';
+import {
+  Calendar,
+  Edit3,
+  Globe,
+  Grid,
+  Info,
+  LogOut,
+  MapPin,
+  Settings,
+  Share2,
+  User as UserIcon,
+  FileText,
+} from 'lucide-react';
+import toast from 'react-hot-toast';
 import { useNavigate, useParams } from 'react-router-dom';
 import { UserAvatar } from '../components/common/UserAvatar';
 import { EmptyState } from '../components/feedback/EmptyState';
@@ -17,9 +40,31 @@ import { AppShell } from '../components/layout/AppShell';
 import { SocialHeader } from '../components/layout/SocialHeader';
 import { ROUTES } from '../config/constants';
 import { FeedList } from '../features/posts/FeedList';
+import { ImageViewerModal } from '../features/posts/ImageViewerModal';
 import { useAuth } from '../providers/AuthContext';
 import { userService } from '../services/userService';
-import { extractErrorMessage } from '../utils/formatters';
+import { extractErrorMessage, formatCount } from '../utils/formatters';
+
+const PROFILE_META_PREFIX = '3w-social-profile-meta:';
+
+function readLocalMeta(userId) {
+  if (!userId) return {};
+  try {
+    const raw = window.localStorage.getItem(`${PROFILE_META_PREFIX}${userId}`);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveLocalMeta(userId, meta) {
+  if (!userId) return;
+  try {
+    window.localStorage.setItem(`${PROFILE_META_PREFIX}${userId}`, JSON.stringify(meta));
+  } catch {
+    // ignore quota errors
+  }
+}
 
 export default function ProfilePage() {
   const { userId: routeUserId } = useParams();
@@ -30,6 +75,18 @@ export default function ProfilePage() {
   const isOwnProfile = Boolean(
     isAuthenticated && currentUser?.id && targetUserId === currentUser.id
   );
+
+  const [activeTab, setActiveTab] = useState('posts');
+  const [viewerSrc, setViewerSrc] = useState(null);
+  const [editOpen, setEditOpen] = useState(false);
+  const [localMeta, setLocalMeta] = useState(() => readLocalMeta(targetUserId));
+  const [draft, setDraft] = useState({
+    headline: '',
+    bio: '',
+    location: '',
+    website: '',
+    interests: '',
+  });
 
   const profileQuery = useQuery({
     queryKey: ['users', 'profile', targetUserId],
@@ -47,13 +104,88 @@ export default function ProfilePage() {
   });
 
   const profile = profileQuery.data;
+  const effectiveMeta = isOwnProfile ? { ...readLocalMeta(targetUserId), ...localMeta } : {};
+
+  const mediaPosts = useMemo(() => {
+    const list = [];
+    for (const page of postsQuery.data?.pages || []) {
+      for (const post of page.posts || []) {
+        if (post.imageUrl) list.push(post);
+      }
+    }
+    return list;
+  }, [postsQuery.data]);
 
   const joinedLabel = profile?.createdAt
     ? new Date(profile.createdAt).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })
     : null;
 
+  const displayBio = effectiveMeta.bio || profile?.bio || '';
+  const displayHeadline = effectiveMeta.headline || '';
+  const displayLocation = effectiveMeta.location || '';
+  const displayWebsite = effectiveMeta.website || '';
+  const interestTags = useMemo(() => {
+    if (!effectiveMeta.interests) return [];
+    return String(effectiveMeta.interests)
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 8);
+  }, [effectiveMeta.interests]);
+
+  const openEditor = () => {
+    setDraft({
+      headline: displayHeadline,
+      bio: displayBio,
+      location: displayLocation,
+      website: displayWebsite,
+      interests: interestTags.join(', '),
+    });
+    setEditOpen(true);
+  };
+
+  const handleSaveMeta = (e) => {
+    e.preventDefault();
+    const cleaned = {
+      headline: draft.headline.trim().slice(0, 80),
+      bio: draft.bio.trim().slice(0, 260),
+      location: draft.location.trim().slice(0, 60),
+      website: draft.website.trim().slice(0, 120),
+      interests: draft.interests.trim().slice(0, 160),
+    };
+    saveLocalMeta(targetUserId, cleaned);
+    setLocalMeta(cleaned);
+    setEditOpen(false);
+    toast.success('Profile details saved in this browser.');
+  };
+
+  const handleShareProfile = async () => {
+    const url = `${window.location.origin}/profile/${targetUserId}`;
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(url);
+        toast.success('Profile link copied!');
+      }
+    } catch {
+      toast.success('Profile link ready.');
+    }
+  };
+
+  const safeWebsiteUrl =
+    displayWebsite && /^https?:\/\//i.test(displayWebsite)
+      ? displayWebsite
+      : displayWebsite
+      ? `https://${displayWebsite}`
+      : '';
+
+  const tabs = [
+    { key: 'posts', label: 'Posts', icon: FileText },
+    { key: 'media', label: `Media (${mediaPosts.length})`, icon: Grid },
+    { key: 'about', label: 'About', icon: Info },
+  ];
+
   return (
-    <AppShell showFab={false}>
+    <AppShell>
       <Stack spacing={2}>
         <SocialHeader title={isOwnProfile ? 'Profile' : 'Member Profile'} showSearch={false} />
 
@@ -67,15 +199,13 @@ export default function ProfilePage() {
               onAction={() => navigate(ROUTES.login)}
             />
           ) : profileQuery.isLoading ? (
-            <Paper sx={{ p: 3, borderRadius: 4 }}>
-              <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
-                <Skeleton variant="circular" width={72} height={72} />
-                <Box sx={{ flex: 1 }}>
-                  <Skeleton variant="text" width="40%" height={28} />
-                  <Skeleton variant="text" width="28%" height={18} />
-                </Box>
-              </Stack>
-              <Skeleton variant="text" width="80%" height={18} />
+            <Paper sx={{ borderRadius: '16px', overflow: 'hidden' }}>
+              <Skeleton variant="rectangular" height={120} />
+              <Box sx={{ p: 3 }}>
+                <Skeleton variant="circular" width={84} height={84} sx={{ mt: -7, mb: 2 }} />
+                <Skeleton variant="text" width="38%" height={28} />
+                <Skeleton variant="text" width="24%" height={18} />
+              </Box>
             </Paper>
           ) : profileQuery.isError ? (
             <ErrorState
@@ -84,110 +214,227 @@ export default function ProfilePage() {
               onRetry={() => profileQuery.refetch()}
             />
           ) : (
-            <Stack spacing={2.5}>
+            <Stack spacing={2}>
+              {/* Main Profile Card */}
               <Paper sx={{ borderRadius: '16px', overflow: 'hidden' }}>
                 <Box
                   sx={{
-                    height: 64,
+                    height: { xs: 108, sm: 136 },
                     background:
-                      'linear-gradient(120deg, rgba(37, 99, 235, 0.28) 0%, rgba(22, 131, 232, 0.12) 60%, transparent 100%)',
+                      'linear-gradient(120deg, #0C315C 0%, #114485 45%, #1A2639 100%)',
                     borderBottom: '1px solid',
                     borderColor: 'divider',
                   }}
                 />
-                <Box sx={{ p: { xs: 2.5, sm: 3 }, pt: { xs: 2, sm: 2.5 } }}>
-                <Stack
-                  direction={{ xs: 'column', sm: 'row' }}
-                  spacing={2}
-                  alignItems={{ xs: 'flex-start', sm: 'center' }}
-                  justifyContent="space-between"
-                >
-                  <Stack direction="row" spacing={2} alignItems="center">
-                    <UserAvatar username={profile.username} src={profile.avatarUrl} size={72} />
-                    <Box>
-                      <Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.2 }}>
-                        {profile.username}
-                      </Typography>
-                      {joinedLabel && (
-                        <Stack direction="row" spacing={0.6} alignItems="center" sx={{ mt: 0.5, color: 'text.secondary' }}>
-                          <Calendar size={14} />
-                          <Typography variant="caption">Joined {joinedLabel}</Typography>
-                        </Stack>
+                <Box sx={{ px: { xs: 2, sm: 3 }, pb: 2.5 }}>
+                  <Stack
+                    direction="row"
+                    alignItems="flex-end"
+                    justifyContent="space-between"
+                    flexWrap="wrap"
+                    gap={1.5}
+                    sx={{ mt: { xs: -5, sm: -6 }, mb: 1.5 }}
+                  >
+                    <UserAvatar
+                      username={profile.username}
+                      src={profile.avatarUrl}
+                      size={88}
+                      sx={{
+                        border: '4px solid',
+                        borderColor: 'background.paper',
+                      }}
+                    />
+
+                    <Stack direction="row" spacing={1} flexWrap="wrap">
+                      {isOwnProfile && (
+                        <Button
+                          variant="contained"
+                          size="small"
+                          startIcon={<Edit3 size={15} />}
+                          onClick={openEditor}
+                          sx={{ borderRadius: '10px', bgcolor: '#007BFF', '&:hover': { bgcolor: '#0066D6' } }}
+                        >
+                          Edit profile
+                        </Button>
                       )}
-                    </Box>
+                      <Button
+                        variant="outlined"
+                        size="small"
+                        startIcon={<Share2 size={15} />}
+                        onClick={handleShareProfile}
+                        sx={{ borderRadius: '10px' }}
+                      >
+                        Share
+                      </Button>
+                      {isOwnProfile && (
+                        <Button
+                          variant="outlined"
+                          size="small"
+                          aria-label="Settings"
+                          onClick={() => navigate(ROUTES.settings)}
+                          sx={{ borderRadius: '10px', minWidth: 40, px: 1.25 }}
+                        >
+                          <Settings size={16} />
+                        </Button>
+                      )}
+                      {isOwnProfile && (
+                        <Button
+                          variant="outlined"
+                          color="error"
+                          size="small"
+                          aria-label="Logout"
+                          onClick={async () => {
+                            await logout();
+                            navigate(ROUTES.home);
+                          }}
+                          sx={{ borderRadius: '10px', minWidth: 40, px: 1.25 }}
+                        >
+                          <LogOut size={16} />
+                        </Button>
+                      )}
+                    </Stack>
                   </Stack>
 
-                  {isOwnProfile && (
-                    <Stack direction="row" spacing={1}>
-                      <Button
-                        variant="outlined"
-                        size="small"
-                        startIcon={<Settings size={15} />}
-                        onClick={() => navigate(ROUTES.settings)}
-                      >
-                        Settings
-                      </Button>
-                      <Button
-                        variant="outlined"
-                        color="error"
-                        size="small"
-                        startIcon={<LogOut size={15} />}
-                        onClick={async () => {
-                          await logout();
-                          navigate(ROUTES.home);
-                        }}
-                      >
-                        Logout
-                      </Button>
+                  <Typography variant="h5" sx={{ fontWeight: 800, lineHeight: 1.2 }}>
+                    {profile.username}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                    @{profile.username.toLowerCase()}
+                    {displayHeadline ? ` · ${displayHeadline}` : ''}
+                  </Typography>
+
+                  {displayBio && (
+                    <Typography variant="body2" sx={{ color: 'text.primary', mb: 1.5, maxWidth: '64ch', lineHeight: 1.55 }}>
+                      {displayBio}
+                    </Typography>
+                  )}
+
+                  <Stack direction="row" flexWrap="wrap" gap={2} sx={{ color: 'text.secondary', mb: 1.5 }}>
+                    {displayLocation && (
+                      <Stack direction="row" spacing={0.5} alignItems="center">
+                        <MapPin size={14} />
+                        <Typography variant="caption">{displayLocation}</Typography>
+                      </Stack>
+                    )}
+                    {safeWebsiteUrl && (
+                      <Stack direction="row" spacing={0.5} alignItems="center">
+                        <Globe size={14} />
+                        <Link
+                          href={safeWebsiteUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          variant="caption"
+                          underline="hover"
+                          sx={{ color: 'primary.light' }}
+                        >
+                          {displayWebsite.replace(/^https?:\/\//i, '')}
+                        </Link>
+                      </Stack>
+                    )}
+                    {joinedLabel && (
+                      <Stack direction="row" spacing={0.5} alignItems="center">
+                        <Calendar size={14} />
+                        <Typography variant="caption">Joined {joinedLabel}</Typography>
+                      </Stack>
+                    )}
+                  </Stack>
+
+                  {interestTags.length > 0 && (
+                    <Stack direction="row" flexWrap="wrap" gap={0.75} sx={{ mb: 1.75 }}>
+                      {interestTags.map((tag) => (
+                        <Chip
+                          key={tag}
+                          label={tag}
+                          size="small"
+                          sx={{
+                            borderRadius: '8px',
+                            bgcolor: 'rgba(21, 149, 255, 0.12)',
+                            color: 'primary.light',
+                            fontWeight: 600,
+                            fontSize: '0.74rem',
+                          }}
+                        />
+                      ))}
                     </Stack>
                   )}
-                </Stack>
 
-                {profile.bio && (
-                  <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
-                    {profile.bio}
-                  </Typography>
-                )}
+                  <Divider sx={{ my: 1.75 }} />
 
-                <Divider sx={{ my: 2 }} />
-
-                <Stack direction="row" spacing={4}>
-                  <Box>
-                    <Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.1 }}>
-                      {typeof profile.postsCount === 'number' ? profile.postsCount : 0}
-                    </Typography>
-                    <Typography variant="caption" color="text.secondary">
-                      Posts
-                    </Typography>
-                  </Box>
-                  {typeof profile.totalLikesReceived === 'number' && (
+                  {/* Real backend statistics */}
+                  <Stack direction="row" spacing={{ xs: 3, sm: 5 }}>
                     <Box>
-                      <Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.1 }}>
-                        {profile.totalLikesReceived}
+                      <Typography variant="h6" className="tabular-nums" sx={{ fontWeight: 800, lineHeight: 1.1 }}>
+                        {formatCount(typeof profile.postsCount === 'number' ? profile.postsCount : 0)}
                       </Typography>
                       <Typography variant="caption" color="text.secondary">
-                        Likes received
+                        Posts
                       </Typography>
                     </Box>
-                  )}
-                  {typeof profile.totalCommentsReceived === 'number' && (
-                    <Box>
-                      <Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.1 }}>
-                        {profile.totalCommentsReceived}
-                      </Typography>
-                      <Typography variant="caption" color="text.secondary">
-                        Comments
-                      </Typography>
-                    </Box>
-                  )}
-                </Stack>
+                    {typeof profile.totalLikesReceived === 'number' && (
+                      <Box>
+                        <Typography variant="h6" className="tabular-nums" sx={{ fontWeight: 800, lineHeight: 1.1 }}>
+                          {formatCount(profile.totalLikesReceived)}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          Likes received
+                        </Typography>
+                      </Box>
+                    )}
+                    {typeof profile.totalCommentsReceived === 'number' && (
+                      <Box>
+                        <Typography variant="h6" className="tabular-nums" sx={{ fontWeight: 800, lineHeight: 1.1 }}>
+                          {formatCount(profile.totalCommentsReceived)}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          Comments
+                        </Typography>
+                      </Box>
+                    )}
+                  </Stack>
+                </Box>
+
+                {/* Profile Tabs */}
+                <Box
+                  role="tablist"
+                  aria-label="Profile sections"
+                  sx={{
+                    display: 'flex',
+                    borderTop: '1px solid',
+                    borderColor: 'divider',
+                    px: { xs: 1.5, sm: 3 },
+                    gap: { xs: 2, sm: 3.5 },
+                  }}
+                >
+                  {tabs.map((tab) => {
+                    const Icon = tab.icon;
+                    const active = activeTab === tab.key;
+                    return (
+                      <ButtonBase
+                        key={tab.key}
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setActiveTab(tab.key)}
+                        sx={{
+                          position: 'relative',
+                          py: 1.5,
+                          gap: 0.75,
+                          color: active ? 'text.primary' : 'text.secondary',
+                          fontWeight: active ? 600 : 500,
+                          fontSize: '0.9rem',
+                          borderBottom: '2.5px solid',
+                          borderColor: active ? '#1595FF' : 'transparent',
+                        }}
+                      >
+                        <Icon size={16} />
+                        {tab.label}
+                      </ButtonBase>
+                    );
+                  })}
                 </Box>
               </Paper>
 
-              <Box>
-                <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1.5 }}>
-                  Posts
-                </Typography>
+              {/* Tab Content */}
+              {activeTab === 'posts' && (
                 <FeedList
                   query={postsQuery}
                   emptyTitle={isOwnProfile ? 'You have not posted yet' : 'No posts yet'}
@@ -201,11 +448,158 @@ export default function ProfilePage() {
                     isOwnProfile ? () => navigate(`${ROUTES.home}?compose=true`) : undefined
                   }
                 />
-              </Box>
+              )}
+
+              {activeTab === 'media' && (
+                mediaPosts.length === 0 ? (
+                  <EmptyState
+                    icon={<Grid size={26} />}
+                    title="No photos yet"
+                    description="Posts containing images will appear here in a clean gallery."
+                  />
+                ) : (
+                  <Box
+                    sx={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
+                      gap: 1.5,
+                    }}
+                  >
+                    {mediaPosts.map((post) => (
+                      <Box
+                        key={post.id}
+                        onClick={() => setViewerSrc(post.imageUrl)}
+                        sx={{
+                          aspectRatio: '1 / 1',
+                          borderRadius: '14px',
+                          overflow: 'hidden',
+                          border: '1px solid',
+                          borderColor: 'divider',
+                          cursor: 'zoom-in',
+                          bgcolor: 'background.paper',
+                        }}
+                      >
+                        <Box
+                          component="img"
+                          src={post.imageUrl}
+                          alt={`Media by ${profile.username}`}
+                          loading="lazy"
+                          sx={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                        />
+                      </Box>
+                    ))}
+                  </Box>
+                )
+              )}
+
+              {activeTab === 'about' && (
+                <Paper sx={{ p: { xs: 2.25, sm: 3 }, borderRadius: '16px' }}>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1.5 }}>
+                    About {profile.username}
+                  </Typography>
+                  <Stack spacing={1.25}>
+                    <Typography variant="body2" color="text.secondary">
+                      <strong style={{ color: 'var(--app-text)' }}>Bio:</strong>{' '}
+                      {displayBio || 'No bio added yet.'}
+                    </Typography>
+                    {displayHeadline && (
+                      <Typography variant="body2" color="text.secondary">
+                        <strong style={{ color: 'var(--app-text)' }}>Headline:</strong> {displayHeadline}
+                      </Typography>
+                    )}
+                    {displayLocation && (
+                      <Typography variant="body2" color="text.secondary">
+                        <strong style={{ color: 'var(--app-text)' }}>Location:</strong> {displayLocation}
+                      </Typography>
+                    )}
+                    {safeWebsiteUrl && (
+                      <Typography variant="body2" color="text.secondary">
+                        <strong style={{ color: 'var(--app-text)' }}>Website:</strong>{' '}
+                        <Link href={safeWebsiteUrl} target="_blank" rel="noopener noreferrer" underline="hover">
+                          {displayWebsite}
+                        </Link>
+                      </Typography>
+                    )}
+                    {joinedLabel && (
+                      <Typography variant="body2" color="text.secondary">
+                        <strong style={{ color: 'var(--app-text)' }}>Joined:</strong> {joinedLabel}
+                      </Typography>
+                    )}
+                  </Stack>
+                </Paper>
+              )}
             </Stack>
           )}
         </Box>
       </Stack>
+
+      {/* Edit Profile Dialog (local browser extension — does not modify backend contract) */}
+      <Dialog open={editOpen} onClose={() => setEditOpen(false)} maxWidth="sm" fullWidth>
+        <DialogTitle sx={{ fontWeight: 700 }}>Edit profile details</DialogTitle>
+        <Box component="form" onSubmit={handleSaveMeta}>
+          <DialogContent>
+            <Stack spacing={2}>
+              <Alert severity="info" sx={{ borderRadius: '10px', fontSize: '0.82rem' }}>
+                Extended profile details (headline, bio, location, website, interests) are saved in this browser until backend profile-edit endpoints are added.
+              </Alert>
+              <TextField
+                label="Headline / Role"
+                placeholder="e.g. Frontend Developer & Designer"
+                value={draft.headline}
+                onChange={(e) => setDraft((p) => ({ ...p, headline: e.target.value }))}
+                fullWidth
+              />
+              <TextField
+                label="Bio"
+                placeholder="Tell the community a little about yourself"
+                value={draft.bio}
+                onChange={(e) => setDraft((p) => ({ ...p, bio: e.target.value }))}
+                multiline
+                minRows={3}
+                fullWidth
+              />
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+                <TextField
+                  label="Location"
+                  placeholder="City, Country"
+                  value={draft.location}
+                  onChange={(e) => setDraft((p) => ({ ...p, location: e.target.value }))}
+                  fullWidth
+                />
+                <TextField
+                  label="Website"
+                  placeholder="https://yoursite.com"
+                  value={draft.website}
+                  onChange={(e) => setDraft((p) => ({ ...p, website: e.target.value }))}
+                  fullWidth
+                />
+              </Stack>
+              <TextField
+                label="Interests (comma-separated)"
+                placeholder="React, Photography, Travel, Design"
+                value={draft.interests}
+                onChange={(e) => setDraft((p) => ({ ...p, interests: e.target.value }))}
+                fullWidth
+              />
+            </Stack>
+          </DialogContent>
+          <DialogActions sx={{ px: 3, pb: 2.5 }}>
+            <Button variant="outlined" onClick={() => setEditOpen(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="contained" sx={{ bgcolor: '#007BFF', '&:hover': { bgcolor: '#0066D6' } }}>
+              Save changes
+            </Button>
+          </DialogActions>
+        </Box>
+      </Dialog>
+
+      <ImageViewerModal
+        open={Boolean(viewerSrc)}
+        src={viewerSrc}
+        alt="Profile gallery image"
+        onClose={() => setViewerSrc(null)}
+      />
     </AppShell>
   );
 }

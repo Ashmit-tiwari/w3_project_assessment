@@ -3,66 +3,58 @@ import { Box, ButtonBase } from '@mui/material';
 import { motion } from 'motion/react';
 import { FEED_FILTERS } from '../../config/constants';
 import { useAuth } from '../../providers/AuthContext';
+import { useAppTheme } from '../../providers/ThemeContext';
 
+const TAB_LABELS = {
+  all: 'Latest',
+  liked: 'Most liked',
+  commented: 'Most commented',
+  mine: 'My posts',
+};
+
+/**
+ * Clean underline feed sorting tabs matching the desktop reference.
+ * My Posts stays accessible from the sidebar; shown here only on mobile for quick access.
+ */
 export function FilterBar({ activeFilter, onChange }) {
   const { isAuthenticated, openAuthPrompt } = useAuth();
+  const { isDark } = useAppTheme();
   const scrollRef = useRef(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
-  const updateScrollIndicators = useCallback(() => {
+  const updateScroll = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 4);
     setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
   }, []);
 
   useEffect(() => {
-    updateScrollIndicators();
-    window.addEventListener('resize', updateScrollIndicators);
-    return () => window.removeEventListener('resize', updateScrollIndicators);
-  }, [updateScrollIndicators]);
+    updateScroll();
+    window.addEventListener('resize', updateScroll);
+    return () => window.removeEventListener('resize', updateScroll);
+  }, [updateScroll]);
 
   return (
     <Box
       data-tour="filters"
       sx={{
         position: 'relative',
-        width: '100%',
+        borderBottom: '1px solid',
+        borderColor: isDark ? '#202C3E' : '#E2E8F0',
       }}
     >
-      {/* Subtle left fade cue when scrolled right */}
-      <Box
-        aria-hidden="true"
-        sx={{
-          position: 'absolute',
-          top: 0,
-          bottom: 0,
-          left: 0,
-          width: 28,
-          background: (theme) =>
-            `linear-gradient(90deg, ${theme.palette.background.default} 10%, transparent 100%)`,
-          pointerEvents: 'none',
-          zIndex: 2,
-          opacity: canScrollLeft ? 1 : 0,
-          transition: 'opacity 180ms ease',
-        }}
-      />
-
       <Box
         ref={scrollRef}
-        onScroll={updateScrollIndicators}
+        onScroll={updateScroll}
         className="no-scrollbar"
         role="tablist"
-        aria-label="Feed filters"
+        aria-label="Feed sorting"
         sx={{
           display: 'flex',
           alignItems: 'center',
-          gap: 1,
+          gap: { xs: 2.25, sm: 3.5 },
           overflowX: 'auto',
-          py: 0.5,
-          px: { xs: 2, md: 0 },
-          pr: { xs: 4, md: 0 },
+          px: { xs: 2, md: 0.5 },
           WebkitOverflowScrolling: 'touch',
         }}
       >
@@ -83,62 +75,53 @@ export function FilterBar({ activeFilter, onChange }) {
               sx={{
                 position: 'relative',
                 flexShrink: 0,
-                px: 2.1,
-                py: 0.9,
-                borderRadius: '999px',
-                fontSize: '0.84rem',
-                fontWeight: isActive ? 700 : 500,
+                display: filter.key === 'mine' ? { xs: 'inline-flex', md: 'none' } : 'inline-flex',
+                py: 1.5,
+                px: 0.25,
+                fontSize: '0.96rem',
+                fontWeight: isActive ? 600 : 500,
                 whiteSpace: 'nowrap',
-                color: isActive ? '#FFFFFF' : 'text.secondary',
-                bgcolor: isActive ? 'transparent' : 'background.paper',
-                border: '1px solid',
-                borderColor: isActive ? 'transparent' : 'divider',
-                transition: 'color 180ms ease, border-color 180ms ease',
-                cursor: 'pointer',
-                overflow: 'hidden',
-                '&:hover': {
-                  borderColor: 'primary.main',
-                  color: isActive ? '#FFFFFF' : 'text.primary',
-                },
+                color: isActive ? 'text.primary' : 'text.secondary',
+                transition: 'color 150ms ease',
+                '&:hover': { color: 'text.primary' },
               }}
             >
+              {TAB_LABELS[filter.key] || filter.label}
               {isActive && (
                 <motion.span
-                  layoutId="active-filter-pill"
-                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  layoutId="feed-sort-underline"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   style={{
                     position: 'absolute',
-                    inset: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: 2.5,
                     borderRadius: 999,
-                    background: 'linear-gradient(110deg, #00B4FF 0%, #2563EB 54%, #9333EA 100%)',
-                    boxShadow: '0 4px 12px rgba(37, 99, 235, 0.32)',
-                    pointerEvents: 'none',
+                    background: '#1595FF',
                   }}
                 />
               )}
-              <Box component="span" sx={{ position: 'relative', zIndex: 1 }}>
-                {filter.label}
-              </Box>
             </ButtonBase>
           );
         })}
       </Box>
 
-      {/* Subtle right fade cue showing more scrollable filters */}
+      {/* Subtle right fade cue on narrow screens */}
       <Box
         aria-hidden="true"
         sx={{
+          display: { xs: 'block', md: 'none' },
           position: 'absolute',
           top: 0,
-          bottom: 0,
+          bottom: 1,
           right: 0,
-          width: 36,
+          width: 28,
           background: (theme) =>
-            `linear-gradient(270deg, ${theme.palette.background.default} 18%, transparent 100%)`,
+            `linear-gradient(270deg, ${theme.palette.background.default} 20%, transparent 100%)`,
           pointerEvents: 'none',
-          zIndex: 2,
           opacity: canScrollRight ? 1 : 0,
-          transition: 'opacity 180ms ease',
+          transition: 'opacity 160ms ease',
         }}
       />
     </Box>

@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Box,
   Button,
-  ButtonBase,
   Divider,
   IconButton,
   InputBase,
@@ -15,56 +14,53 @@ import {
 } from '@mui/material';
 import { AnimatePresence, motion } from 'motion/react';
 import {
+  ChevronDown,
   FileText,
   HelpCircle,
-  Home,
   LogOut,
   Moon,
-  Plus,
   Search,
   Settings,
   Sun,
   User,
   X,
 } from 'lucide-react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { APP_CONFIG, ROUTES } from '../../config/constants';
+import { useNavigate } from 'react-router-dom';
+import { ROUTES } from '../../config/constants';
 import { useTour } from '../../features/tour/TourContext';
 import { useAuth } from '../../providers/AuthContext';
 import { useAppTheme } from '../../providers/ThemeContext';
 import { UserAvatar } from '../common/UserAvatar';
 
 /**
- * Original 3W Socials sticky glass header with floating segmented pill nav
- * styled from the cyan -> blue -> violet logo palette.
+ * Full-width sticky desktop top header (72px height).
+ * Includes Ctrl+K / Cmd+K search focus, theme toggle, tour button, and user menu.
  */
-export function DesktopTopNav({ onCreateClick, searchValue = '', onSearchChange, onSearchSubmit }) {
-  const location = useLocation();
+export function DesktopTopNav({ searchValue = '', onSearchChange, onSearchSubmit }) {
   const navigate = useNavigate();
-  const { user, isAuthenticated, logout, openAuthPrompt } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
   const { isDark, toggleTheme } = useAppTheme();
   const { startTour } = useTour();
   const [anchorEl, setAnchorEl] = useState(null);
   const [localSearch, setLocalSearch] = useState('');
+  const searchInputRef = useRef(null);
 
   const controlled = typeof onSearchChange === 'function';
   const queryValue = controlled ? searchValue : localSearch;
   const setQueryValue = controlled ? onSearchChange : setLocalSearch;
 
-  const navItems = [
-    { label: 'Feed', icon: Home, path: ROUTES.home },
-    { label: 'Explore', icon: Search, path: ROUTES.search },
-    { label: 'My Posts', icon: FileText, path: ROUTES.myPosts, requiresAuth: true },
-    { label: 'Profile', icon: User, path: ROUTES.profile, requiresAuth: true },
-  ];
-
-  const handleNav = (item) => {
-    if (item.requiresAuth && !isAuthenticated) {
-      openAuthPrompt(`Log in to access ${item.label}.`);
-      return;
-    }
-    navigate(item.path);
-  };
+  useEffect(() => {
+    const handleKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        if (window.innerWidth >= 900) {
+          e.preventDefault();
+          searchInputRef.current?.focus();
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, []);
 
   const handleSearchFormSubmit = (e) => {
     e.preventDefault();
@@ -91,25 +87,24 @@ export function DesktopTopNav({ onCreateClick, searchValue = '', onSearchChange,
         position: 'sticky',
         top: 0,
         zIndex: 1100,
-        height: 66,
-        bgcolor: isDark ? 'rgba(7, 10, 22, 0.78)' : 'rgba(244, 246, 251, 0.84)',
-        backdropFilter: 'blur(14px)',
+        height: 68,
+        bgcolor: isDark ? '#0A1220' : '#FFFFFF',
         borderBottom: '1px solid',
-        borderColor: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(15, 23, 42, 0.07)',
+        borderColor: isDark ? '#202C3E' : '#E2E8F0',
       }}
     >
       <Box
         sx={{
           width: '100%',
-          maxWidth: 1200,
-          px: 3,
-          display: 'flex',
+          maxWidth: 1560,
+          px: { md: 2.5, lg: 3.5 },
+          display: 'grid',
+          gridTemplateColumns: 'minmax(180px, 280px) minmax(240px, 600px) minmax(180px, 1fr)',
           alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 2,
+          gap: 3,
         }}
       >
-        {/* Left: 3W Socials Brand Mark + Wordmark */}
+        {/* Left: Brand mark + Socials wordmark (never duplicated) */}
         <Box
           onClick={() => navigate(ROUTES.home)}
           sx={{
@@ -117,161 +112,126 @@ export function DesktopTopNav({ onCreateClick, searchValue = '', onSearchChange,
             alignItems: 'center',
             gap: 1.25,
             cursor: 'pointer',
-            flexShrink: 0,
+            width: 'fit-content',
           }}
         >
           <Box
             component="img"
             src="/logo-3w-socials.png"
-            alt={APP_CONFIG.name}
-            width={36}
-            height={36}
+            alt="3W Socials logo"
+            width={38}
+            height={38}
             sx={{
-              width: 36,
-              height: 36,
+              width: 38,
+              height: 38,
               borderRadius: '10px',
               objectFit: 'cover',
-              boxShadow: '0 4px 16px rgba(0, 212, 255, 0.22)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
+              flexShrink: 0,
             }}
           />
           <Typography
-            variant="subtitle1"
+            variant="h6"
             sx={{
               fontWeight: 800,
-              letterSpacing: '-0.025em',
-              fontSize: '1.05rem',
-              background: isDark
-                ? 'linear-gradient(95deg, #F8FAFC 35%, #38BDF8 78%, #C084FC 100%)'
-                : 'linear-gradient(95deg, #0F172A 30%, #2563EB 75%, #9333EA 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
+              fontSize: { md: '1.25rem', lg: '1.4rem' },
+              letterSpacing: '-0.03em',
+              lineHeight: 1,
               whiteSpace: 'nowrap',
             }}
           >
-            {APP_CONFIG.name}
+            <Box
+              component="span"
+              sx={{
+                background: 'linear-gradient(110deg, #00D4FF 0%, #2563EB 55%, #A855F7 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                mr: 0.45,
+              }}
+            >
+              3W
+            </Box>
+            <Box component="span" sx={{ color: 'text.primary' }}>
+              Socials
+            </Box>
           </Typography>
         </Box>
 
-        {/* Center: Floating Segmented Pill Nav */}
+        {/* Center: Search bar with Ctrl+K shortcut */}
         <Box
-          component="nav"
-          data-tour="nav"
-          aria-label="Primary navigation"
+          component="form"
+          onSubmit={handleSearchFormSubmit}
+          className="focus-halo"
           sx={{
+            width: '100%',
             display: 'flex',
             alignItems: 'center',
-            gap: 0.5,
-            p: 0.5,
-            borderRadius: '999px',
-            bgcolor: isDark ? 'rgba(17, 21, 38, 0.92)' : 'rgba(255, 255, 255, 0.92)',
+            gap: 1.25,
+            bgcolor: isDark ? '#1C2739' : '#F1F5F9',
             border: '1px solid',
-            borderColor: 'divider',
-            boxShadow: isDark
-              ? '0 6px 24px rgba(0, 0, 0, 0.28)'
-              : '0 6px 20px rgba(15, 23, 42, 0.06)',
+            borderColor: isDark ? '#29364A' : '#E2E8F0',
+            borderRadius: '12px',
+            px: 1.75,
+            height: 44,
           }}
         >
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active =
-              item.path === ROUTES.home
-                ? location.pathname === ROUTES.home
-                : location.pathname.startsWith(item.path);
-
-            return (
-              <ButtonBase
-                key={item.path}
-                onClick={() => handleNav(item)}
-                aria-current={active ? 'page' : undefined}
-                sx={{
-                  position: 'relative',
-                  px: 2,
-                  py: 0.8,
-                  borderRadius: '999px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 0.8,
-                  color: active ? '#FFFFFF' : 'text.secondary',
-                  transition: 'color 180ms ease',
-                  '&:hover': { color: active ? '#FFFFFF' : 'text.primary' },
-                }}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="brand-nav-pill"
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      borderRadius: 999,
-                      background: 'linear-gradient(110deg, #00B4FF 0%, #2563EB 54%, #9333EA 100%)',
-                      boxShadow: '0 4px 14px rgba(37, 99, 235, 0.36)',
-                      pointerEvents: 'none',
-                    }}
-                  />
-                )}
-                <Box component="span" sx={{ position: 'relative', zIndex: 1, display: 'inline-flex', alignItems: 'center', gap: 0.75 }}>
-                  <Icon size={16} strokeWidth={active ? 2.4 : 1.9} />
-                  <Typography
-                    variant="caption"
-                    sx={{ fontSize: '0.8rem', fontWeight: active ? 700 : 500, whiteSpace: 'nowrap' }}
-                  >
-                    {item.label}
-                  </Typography>
-                </Box>
-              </ButtonBase>
-            );
-          })}
+          <Search size={18} style={{ flexShrink: 0, color: isDark ? '#8D9AAF' : '#64748B' }} />
+          <InputBase
+            inputRef={searchInputRef}
+            fullWidth
+            placeholder="Search users and posts..."
+            value={queryValue}
+            onChange={(e) => setQueryValue(e.target.value)}
+            inputProps={{ 'aria-label': 'Search users and posts' }}
+            sx={{ fontSize: '0.92rem', color: 'text.primary' }}
+          />
+          {queryValue ? (
+            <IconButton
+              size="small"
+              aria-label="Clear search"
+              onClick={() => setQueryValue('')}
+              sx={{ p: 0.4, color: 'text.secondary' }}
+            >
+              <X size={15} />
+            </IconButton>
+          ) : (
+            <Box
+              component="kbd"
+              sx={{
+                display: { md: 'none', lg: 'inline-flex' },
+                alignItems: 'center',
+                px: 0.9,
+                py: 0.25,
+                borderRadius: '6px',
+                border: '1px solid',
+                borderColor: 'divider',
+                fontSize: '0.7rem',
+                fontFamily: 'inherit',
+                fontWeight: 600,
+                color: 'text.secondary',
+                bgcolor: isDark ? '#111A29' : '#FFFFFF',
+                flexShrink: 0,
+              }}
+            >
+              Ctrl K
+            </Box>
+          )}
         </Box>
 
-        {/* Right: Compact Search + Utilities + Brand CTA */}
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexShrink: 0 }}>
-          <Box
-            component="form"
-            onSubmit={handleSearchFormSubmit}
-            className="focus-halo"
-            sx={{
-              display: { md: 'none', lg: 'flex' },
-              alignItems: 'center',
-              gap: 0.75,
-              width: 196,
-              bgcolor: isDark ? '#0C1020' : '#FFFFFF',
-              border: '1px solid',
-              borderColor: 'divider',
-              borderRadius: '999px',
-              px: 1.5,
-              height: 36,
-            }}
-          >
-            <Search size={14} style={{ flexShrink: 0, opacity: 0.6 }} />
-            <InputBase
-              fullWidth
-              placeholder="Search..."
-              value={queryValue}
-              onChange={(e) => setQueryValue(e.target.value)}
-              inputProps={{ 'aria-label': 'Search users and posts' }}
-              sx={{ fontSize: '0.82rem', color: 'text.primary' }}
-            />
-            {queryValue && (
-              <IconButton
-                size="small"
-                aria-label="Clear search"
-                onClick={() => setQueryValue('')}
-                sx={{ p: 0.25, color: 'text.secondary' }}
-              >
-                <X size={13} />
-              </IconButton>
-            )}
-          </Box>
-
-          <Tooltip title="Take a guided tour">
+        {/* Right: Theme Toggle, Tour Help, Authenticated Avatar + Chevron */}
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 1 }}>
+          <Tooltip title="Guided tour">
             <IconButton
               onClick={startTour}
               aria-label="Take a guided tour"
-              sx={{ color: 'text.secondary', width: 36, height: 36, '&:hover': { color: 'primary.light' } }}
+              sx={{
+                color: 'text.secondary',
+                width: 40,
+                height: 40,
+                borderRadius: '10px',
+                '&:hover': { bgcolor: isDark ? '#1A2639' : '#E8EEF6', color: 'text.primary' },
+              }}
             >
-              <HelpCircle size={18} />
+              <HelpCircle size={20} strokeWidth={1.9} />
             </IconButton>
           </Tooltip>
 
@@ -279,87 +239,74 @@ export function DesktopTopNav({ onCreateClick, searchValue = '', onSearchChange,
             <IconButton
               onClick={toggleTheme}
               aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-              sx={{ color: isDark ? '#D9F99D' : 'primary.main', width: 36, height: 36 }}
+              sx={{
+                color: isDark ? '#B7C2D5' : '#0F172A',
+                width: 40,
+                height: 40,
+                borderRadius: '10px',
+                '&:hover': { bgcolor: isDark ? '#1A2639' : '#E8EEF6' },
+              }}
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={isDark ? 'moon' : 'sun'}
-                  initial={{ opacity: 0, rotate: -45, scale: 0.7 }}
+                  initial={{ opacity: 0, rotate: -40, scale: 0.75 }}
                   animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                  exit={{ opacity: 0, rotate: 45, scale: 0.7 }}
+                  exit={{ opacity: 0, rotate: 40, scale: 0.75 }}
                   transition={{ duration: 0.16, ease: 'easeOut' }}
                   style={{ display: 'inline-flex' }}
                 >
-                  {isDark ? <Moon size={18} /> : <Sun size={18} />}
+                  {isDark ? <Moon size={20} strokeWidth={1.9} /> : <Sun size={20} strokeWidth={1.9} />}
                 </motion.span>
               </AnimatePresence>
             </IconButton>
           </Tooltip>
 
-          <Button
-            variant="contained"
-            size="small"
-            startIcon={<Plus size={15} strokeWidth={2.5} />}
-            onClick={onCreateClick}
-            sx={{
-              px: 1.75,
-              py: 0.7,
-              borderRadius: '12px',
-              fontSize: '0.8rem',
-              fontWeight: 700,
-              whiteSpace: 'nowrap',
-              background: 'linear-gradient(110deg, #00B4FF 0%, #2563EB 54%, #9333EA 100%)',
-              boxShadow: '0 4px 14px rgba(37, 99, 235, 0.3)',
-              '&:hover': {
-                background: 'linear-gradient(110deg, #00C6FF 0%, #2F6DF6 54%, #A855F7 100%)',
-              },
-            }}
-          >
-            Post
-          </Button>
-
           {isAuthenticated ? (
             <>
-              <IconButton
+              <Box
+                component="button"
+                type="button"
                 onClick={(e) => setAnchorEl(e.currentTarget)}
                 aria-label="Open account menu"
-                sx={{ p: 0.25 }}
+                sx={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 0.75,
+                  p: 0.5,
+                  pl: 0.5,
+                  pr: 0.75,
+                  border: 'none',
+                  borderRadius: '999px',
+                  bgcolor: 'transparent',
+                  color: 'text.secondary',
+                  cursor: 'pointer',
+                  '&:hover': { bgcolor: isDark ? '#1A2639' : '#E8EEF6' },
+                }}
               >
-                <Box
-                  sx={{
-                    p: '2px',
-                    borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #00D4FF 0%, #2563EB 55%, #A855F7 100%)',
-                  }}
-                >
-                  <UserAvatar
-                    username={user.username}
-                    src={user.avatarUrl}
-                    size={30}
-                    sx={{ border: '2px solid', borderColor: 'background.default' }}
-                  />
-                </Box>
-              </IconButton>
+                <UserAvatar username={user.username} src={user.avatarUrl} size={36} />
+                <ChevronDown size={16} />
+              </Box>
               <Menu
                 anchorEl={anchorEl}
                 open={Boolean(anchorEl)}
                 onClose={() => setAnchorEl(null)}
                 anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
                 transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-                slotProps={{ paper: { sx: { minWidth: 190, mt: 1 } } }}
+                slotProps={{ paper: { sx: { minWidth: 196, mt: 1, borderRadius: '12px' } } }}
               >
                 <Box sx={{ px: 2, py: 1.25 }}>
                   <Typography variant="subtitle2" noWrap sx={{ fontWeight: 700 }}>
                     {user.username}
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
-                    Signed in
+                    @{user.username.toLowerCase()}
                   </Typography>
                 </Box>
                 <Divider />
                 <MenuItem onClick={() => { setAnchorEl(null); navigate(ROUTES.profile); }}>
                   <ListItemIcon><User size={16} /></ListItemIcon>
-                  <ListItemText>View Profile</ListItemText>
+                  <ListItemText>Profile</ListItemText>
                 </MenuItem>
                 <MenuItem onClick={() => { setAnchorEl(null); navigate(ROUTES.myPosts); }}>
                   <ListItemIcon><FileText size={16} /></ListItemIcon>
@@ -378,10 +325,17 @@ export function DesktopTopNav({ onCreateClick, searchValue = '', onSearchChange,
             </>
           ) : (
             <Button
-              variant="outlined"
+              variant="contained"
               size="small"
               onClick={() => navigate(ROUTES.login)}
-              sx={{ px: 1.6, py: 0.65, borderRadius: '12px', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
+              sx={{
+                px: 2.25,
+                py: 0.8,
+                borderRadius: '10px',
+                fontWeight: 600,
+                bgcolor: '#007BFF',
+                '&:hover': { bgcolor: '#0066D6' },
+              }}
             >
               Log in
             </Button>

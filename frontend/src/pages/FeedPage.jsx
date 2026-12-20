@@ -5,17 +5,19 @@ import { AppShell } from '../components/layout/AppShell';
 import { PageTransition } from '../components/common/PageTransition';
 import { SocialHeader } from '../components/layout/SocialHeader';
 import { FEED_FILTERS } from '../config/constants';
+import { DesktopCommentsPanel } from '../features/comments/DesktopCommentsPanel';
 import { CreatePostCard } from '../features/posts/CreatePostCard';
 import { FeedList } from '../features/posts/FeedList';
 import { FilterBar } from '../features/posts/FilterBar';
 import { useFeedQuery } from '../features/posts/usePostQueries';
-import { WelcomeTourBanner } from '../features/tour/WelcomeTourBanner';
 import { useDebounce } from '../hooks/useDebounce';
 
 export default function FeedPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchInput, setSearchInput] = useState('');
+  const [selectedPostId, setSelectedPostId] = useState(null);
+  const [panelDismissed, setPanelDismissed] = useState(false);
   const debouncedSearch = useDebounce(searchInput, 350);
   const composerRef = useRef(null);
 
@@ -29,31 +31,43 @@ export default function FeedPage() {
     search: debouncedSearch,
   });
 
-  const loadedPostsCount = useMemo(
-    () => feedQuery.data?.pages?.reduce((sum, page) => sum + (page.posts?.length || 0), 0) || 0,
-    [feedQuery.data]
-  );
-
-  const recentAuthors = useMemo(() => {
-    const map = new Map();
+  // Flatten loaded posts once for comment panel selection lookup
+  const loadedPosts = useMemo(() => {
+    const list = [];
+    const seen = new Set();
     for (const page of feedQuery.data?.pages || []) {
       for (const post of page.posts || []) {
-        if (!post.author?.id) continue;
-        const existing = map.get(post.author.id);
-        if (existing) {
-          existing.count += 1;
-        } else {
-          map.set(post.author.id, {
-            id: post.author.id,
-            username: post.author.username,
-            avatarUrl: post.author.avatarUrl || null,
-            count: 1,
-          });
+        if (!seen.has(post.id)) {
+          seen.add(post.id);
+          list.push(post);
         }
       }
     }
-    return Array.from(map.values()).sort((a, b) => b.count - a.count);
+    return list;
   }, [feedQuery.data]);
+
+  // Select the first visible post initially on desktop, unless the user closed the panel
+  useEffect(() => {
+    if (!panelDismissed && !selectedPostId && loadedPosts.length > 0 && window.innerWidth >= 1200) {
+      setSelectedPostId(loadedPosts[0].id);
+    }
+  }, [panelDismissed, selectedPostId, loadedPosts]);
+
+  // Always read the live post object from React Query cache so counts stay synced
+  const selectedPost = useMemo(
+    () => (selectedPostId ? loadedPosts.find((p) => p.id === selectedPostId) || null : null),
+    [selectedPostId, loadedPosts]
+  );
+
+  const handleSelectComments = (post) => {
+    setPanelDismissed(false);
+    setSelectedPostId(post.id);
+  };
+
+  const handleCloseComments = () => {
+    setPanelDismissed(true);
+    setSelectedPostId(null);
+  };
 
   const focusComposer = () => {
     composerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -72,25 +86,24 @@ export default function FeedPage() {
   return (
     <AppShell
       onCreateClick={focusComposer}
-      loadedPostsCount={loadedPostsCount}
-      recentAuthors={recentAuthors}
       searchValue={searchInput}
       onSearchChange={setSearchInput}
       onSearchSubmit={() => feedQuery.refetch()}
+      rightPanel={
+        selectedPost ? (
+          <DesktopCommentsPanel post={selectedPost} onClose={handleCloseComments} />
+        ) : null
+      }
     >
       <PageTransition>
         <Stack spacing={2}>
           <SocialHeader
-            title="Social"
+            title="3W Socials"
             showSearch
             searchValue={searchInput}
             onSearchChange={setSearchInput}
             onSearchSubmit={() => feedQuery.refetch()}
           />
-
-          <Box sx={{ px: { xs: 2, md: 0 } }}>
-            <WelcomeTourBanner />
-          </Box>
 
           <Box sx={{ px: { xs: 2, md: 0 } }}>
             <CreatePostCard inputRef={composerRef} />
@@ -102,11 +115,13 @@ export default function FeedPage() {
             <FeedList
               query={feedQuery}
               searchQuery={debouncedSearch}
+              selectedPostId={selectedPost?.id || null}
+              onSelectComments={handleSelectComments}
               emptyTitle={activeFilter === 'mine' ? 'You have not posted yet' : 'No posts yet'}
               emptyDescription={
                 activeFilter === 'mine'
                   ? 'Share your first text update or photo above!'
-                  : 'Be the first to start a conversation on 3W Social.'
+                  : 'Be the first to start a conversation on 3W Socials.'
               }
             />
           </Box>

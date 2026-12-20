@@ -35,7 +35,12 @@ import { useDeletePostMutation, useToggleLikeMutation } from './usePostQueries';
 
 const LONG_TEXT_LIMIT = 260;
 
-export function PostCard({ post, isTourTarget = false }) {
+export function PostCard({
+  post,
+  isTourTarget = false,
+  isSelected = false,
+  onSelectComments,
+}) {
   const navigate = useNavigate();
   const { user, isAuthenticated, openAuthPrompt } = useAuth();
 
@@ -115,15 +120,12 @@ export function PostCard({ post, isTourTarget = false }) {
         sx={{
           borderRadius: '16px',
           bgcolor: 'background.paper',
+          borderColor: isSelected ? '#1595FF' : 'divider',
           overflow: 'hidden',
-          transition: 'border-color 180ms ease, box-shadow 200ms ease',
+          transition: 'border-color 160ms ease',
           '&:hover': {
-            borderColor: (theme) =>
-              theme.palette.mode === 'dark' ? '#364361' : '#CBD5E1',
-            boxShadow: (theme) =>
-              theme.palette.mode === 'dark'
-                ? '0 8px 24px rgba(0, 0, 0, 0.22)'
-                : '0 8px 24px rgba(15, 23, 42, 0.06)',
+            borderColor: isSelected ? '#1595FF' : (theme) =>
+              theme.palette.mode === 'dark' ? '#3C4B61' : '#CBD5E1',
           },
         }}
       >
@@ -238,11 +240,11 @@ export function PostCard({ post, isTourTarget = false }) {
                   onError={() => setImgError(true)}
                   sx={{
                     width: '100%',
-                    maxHeight: 520,
-                    objectFit: 'cover',
+                    maxHeight: 560,
+                    objectFit: 'contain',
                     display: 'block',
                     opacity: imgLoaded ? 1 : 0,
-                    transition: 'opacity 240ms ease',
+                    transition: 'opacity 220ms ease',
                   }}
                 />
               )}
@@ -303,61 +305,76 @@ export function PostCard({ post, isTourTarget = false }) {
           <Divider sx={{ my: 1 }} />
 
           {/* Action Bar */}
-          <Stack direction="row" justifyContent="space-around" alignItems="center" spacing={0.5}>
+          <Stack direction="row" justifyContent="flex-start" alignItems="center" spacing={1.25}>
             <Button
-              fullWidth
               className="tabular-nums"
               onClick={handleLikeClick}
               aria-label={post.isLiked ? 'Unlike post' : 'Like post'}
               aria-pressed={Boolean(post.isLiked)}
               startIcon={
                 <Heart
-                  size={18}
-                  fill={post.isLiked ? '#EF4444' : 'none'}
-                  color={post.isLiked ? '#EF4444' : 'currentColor'}
+                  size={19}
+                  fill={post.isLiked ? '#FF5B9D' : 'none'}
+                  color={post.isLiked ? '#FF5B9D' : 'currentColor'}
                   className={popping ? 'like-pop' : ''}
                 />
               }
               sx={{
-                py: 0.75,
-                borderRadius: 2.5,
-                color: post.isLiked ? 'error.main' : 'text.secondary',
-                fontWeight: post.isLiked ? 700 : 600,
+                px: 1.5,
+                py: 0.7,
+                minWidth: 'auto',
+                borderRadius: '10px',
+                color: post.isLiked ? '#FF5B9D' : 'text.secondary',
+                fontWeight: post.isLiked ? 700 : 500,
                 '&:hover': {
-                  bgcolor: post.isLiked ? 'rgba(239, 68, 68, 0.1)' : 'action.hover',
+                  bgcolor: post.isLiked ? 'rgba(255, 91, 157, 0.12)' : 'action.hover',
                 },
               }}
             >
-              Like{post.likesCount > 0 ? ` (${formatCount(post.likesCount)})` : ''}
+              {formatCount(post.likesCount)}
             </Button>
 
             <Button
-              fullWidth
               className="tabular-nums"
-              onClick={() => setCommentsOpen((prev) => !prev)}
+              onClick={() => {
+                if (onSelectComments && window.innerWidth >= 1200) {
+                  onSelectComments(post);
+                } else {
+                  setCommentsOpen((prev) => !prev);
+                }
+              }}
               aria-label="Comments"
-              startIcon={<MessageCircle size={18} />}
+              startIcon={
+                <MessageCircle
+                  size={19}
+                  color={isSelected || commentsOpen ? '#1595FF' : 'currentColor'}
+                />
+              }
               sx={{
-                py: 0.75,
-                borderRadius: 2.5,
-                color: commentsOpen ? 'primary.main' : 'text.secondary',
-                fontWeight: commentsOpen ? 700 : 600,
+                px: 1.5,
+                py: 0.7,
+                minWidth: 'auto',
+                borderRadius: '10px',
+                color: isSelected || commentsOpen ? '#1595FF' : 'text.secondary',
+                fontWeight: isSelected || commentsOpen ? 700 : 500,
+                bgcolor: isSelected ? 'rgba(21, 149, 255, 0.12)' : 'transparent',
                 '&:hover': { bgcolor: 'action.hover' },
               }}
             >
-              Comment{post.commentsCount > 0 ? ` (${formatCount(post.commentsCount)})` : ''}
+              {formatCount(post.commentsCount)}
             </Button>
 
             <Button
-              fullWidth
               onClick={handleShare}
               aria-label="Share post"
-              startIcon={<Share2 size={17} />}
+              startIcon={<Share2 size={18} />}
               sx={{
-                py: 0.75,
-                borderRadius: 2.5,
+                px: 1.5,
+                py: 0.7,
+                minWidth: 'auto',
+                borderRadius: '10px',
                 color: 'text.secondary',
-                fontWeight: 600,
+                fontWeight: 500,
                 '&:hover': { bgcolor: 'action.hover' },
               }}
             >

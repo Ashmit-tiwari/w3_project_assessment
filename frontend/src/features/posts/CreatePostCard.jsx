@@ -144,37 +144,16 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
       className={`focus-halo${isDragging ? ' composer-dropzone-active' : ''}`}
       sx={{
         p: { xs: 1.75, sm: 2.25 },
-        borderRadius: '18px',
+        borderRadius: '16px',
         bgcolor: 'background.paper',
       }}
     >
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: isAuthenticated ? 1.5 : 0.75 }}>
-        <Typography variant="h6" sx={{ fontWeight: 700, fontSize: '1.05rem' }}>
-          Create Post
-        </Typography>
-        {text.length > 0 && (
-          <Typography
-            variant="caption"
-            color={text.length >= APP_CONFIG.maxPostLength ? 'error.main' : 'text.secondary'}
-            sx={{ fontWeight: 600 }}
-          >
-            {text.length}/{APP_CONFIG.maxPostLength}
-          </Typography>
-        )}
-      </Stack>
-
-      {!isAuthenticated && (
-        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.25 }}>
-          Browsing as guest — log in to publish posts, like, and comment.
-        </Typography>
-      )}
-
       <Stack direction="row" spacing={1.5} alignItems="flex-start">
         <UserAvatar
           username={isAuthenticated ? user.username : 'Guest'}
           src={isAuthenticated ? user.avatarUrl : null}
           isGuest={!isAuthenticated}
-          size={40}
+          size={42}
           sx={{ mt: 0.25 }}
         />
         <Box sx={{ flex: 1, minWidth: 0 }}>
@@ -182,7 +161,7 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
             inputRef={textRef}
             fullWidth
             multiline
-            minRows={2}
+            minRows={1}
             maxRows={8}
             placeholder="What's on your mind?"
             value={text}
@@ -201,9 +180,23 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
               fontSize: '0.96rem',
               lineHeight: 1.5,
               color: 'text.primary',
-              pb: 1.25,
+              bgcolor: (theme) => (theme.palette.mode === 'dark' ? '#1C2739' : '#F1F5F9'),
+              border: '1px solid',
+              borderColor: 'divider',
+              borderRadius: '12px',
+              px: 1.75,
+              py: 1.1,
             }}
           />
+          {text.length > 0 && (
+            <Typography
+              variant="caption"
+              color={text.length >= APP_CONFIG.maxPostLength ? 'error.main' : 'text.secondary'}
+              sx={{ display: 'block', textAlign: 'right', mt: 0.5, fontWeight: 600 }}
+            >
+              {text.length}/{APP_CONFIG.maxPostLength}
+            </Typography>
+          )}
 
           {previewUrl && (
             <Box
@@ -327,32 +320,27 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
 
         <Button
           type="submit"
-          variant={canSubmit ? 'contained' : 'outlined'}
+          variant="contained"
           disabled={!canSubmit}
           startIcon={
             createPostMutation.isPending ? (
               <CircularProgress size={15} color="inherit" />
             ) : (
-              <span className="icon-nudge">
-                <Send size={15} />
-              </span>
+              <Send size={15} />
             )
           }
           sx={{
-            px: 2.5,
-            py: 0.75,
-            borderRadius: '12px',
-            borderColor: canSubmit ? 'transparent' : 'divider',
-            color: canSubmit ? '#FFFFFF' : 'text.secondary',
-            fontWeight: 700,
-            background: canSubmit
-              ? 'linear-gradient(110deg, #00B4FF 0%, #2563EB 54%, #9333EA 100%)'
-              : 'transparent',
-            boxShadow: canSubmit ? '0 4px 14px rgba(37, 99, 235, 0.32)' : 'none',
-            '&:hover': {
-              background: canSubmit
-                ? 'linear-gradient(110deg, #00C6FF 0%, #2F6DF6 54%, #A855F7 100%)'
-                : 'action.hover',
+            minWidth: 100,
+            height: 40,
+            px: 2.25,
+            borderRadius: '10px',
+            fontWeight: 600,
+            bgcolor: '#007BFF',
+            color: '#FFFFFF',
+            '&:hover': { bgcolor: '#0066D6' },
+            '&.Mui-disabled': {
+              bgcolor: (theme) => (theme.palette.mode === 'dark' ? '#1C2739' : '#E2E8F0'),
+              color: 'text.disabled',
             },
           }}
         >

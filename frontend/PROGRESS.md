@@ -1,12 +1,13 @@
 # 3W Social — Frontend Progress
 
 ## Latest Checkpoint
-- Refinement passes 1–3 completed (without touching uncommitted `ImageViewerModal.jsx` / `ImageViewerModal.test.jsx`):
-  - Design tokens & typography aligned (`#F8FAFC`, `#9CA5B8`, `#7D879C`, `#35405A`, `#3482FF`), spacing/radii/z-index CSS variables, inline FOUC theme guard in `index.html`, and `100dvh` dynamic viewport CSS.
-  - Mobile-first polish: `42–44px` touch targets in `SocialHeader`, `"Search users and posts..."` placeholder, active top indicator bar in `MobileBottomNav`, and `overflowY: auto` + `100dvh` in `DesktopSidebar`.
-  - Composer & Card polish: clipboard image paste + replace image button in `CreatePostCard`, `decoding="async"` & inline engagement counts in `PostCard`, bottom-sheet drag handles + safe-area padding in `CommentsPanel` & `LikesModal`, and gradient header band in `ProfilePage`.
-- Vercel production deployment `dpl_HaAZkAdTeKg5CmcVNMGiJkVhFMB5` is **LIVE (`READY`)** at **https://3w-social-chi.vercel.app** with `/api/:path*` proxied to `https://threew-social-api.onrender.com/api/:path*`, `VITE_API_BASE_URL=/api`, and `VITE_USE_MOCKS=false`. Verified `200 OK` JSON on `/api/health`, `/api/ready`, and `/api/posts?limit=5`, plus `200 OK` HTML on `/login`.
-- All checks green: ESLint `0` errors/`0` warnings, Vitest **8/8 files (14/14 tests)**, Vite production build succeeded (`dist/`).
+- Final visual redesign completed on the presentation layer (`frontend/` only; zero backend/API/auth/env changes):
+  - Exact reference dark navy palette (`#080F1D` canvas, `#0A1220` header, `#111A29` cards, `#1C2739` inputs, `#0C315C` selected nav, `#007BFF`/`#1595FF` blue, **`#FF5B9D` pink liked heart**) and explicit radii (`16px` cards, `12px` inputs/buttons/nav, `14px` media, `50%` avatars).
+  - Full-width `68px` sticky desktop header (`3W Socials` wordmark, `Ctrl+K` search shortcut, theme toggle, `?` tour, user avatar + dropdown chevron; no fake bell).
+  - CSS Grid desktop shell: left sidebar (`Feed`, `Explore`, `My Posts`, `Profile`, `Settings`, `+ Create post`), centered feed (`CreatePostCard`, underline sorting tabs `Latest` / `Most liked` / `Most commented`, media-focused `PostCard` with aspect-ratio-preserving images), and live right-side `DesktopCommentsPanel` using existing React Query comment hooks.
+  - Full-featured `ProfilePage`: cover banner, avatar, `@handle`, headline, bio, location, website, interests, real backend totals, `Posts` / `Media` / `About` tabs, share link, and local-preview Edit Profile dialog.
+  - Mobile uncluttered: redundant floating `+` FAB removed (bottom nav already provides `Create`).
+- Verification: ESLint `0` errors/`0` warnings, Vitest **9/9 suites (16/16 tests)**, Vite production build passed (`18.72s`).
 
 ## Completed Features
 - [x] Analyzed all 6 TaskPlanet reference screenshots and the 3W assignment PDF.

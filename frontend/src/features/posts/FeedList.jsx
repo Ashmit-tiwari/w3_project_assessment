@@ -15,6 +15,8 @@ export function FeedList({
   emptyDescription = 'Be the first to share something with the community!',
   emptyActionLabel,
   onEmptyAction,
+  selectedPostId = null,
+  onSelectComments,
 }) {
   const sentinelRef = useRef(null);
   const {
@@ -113,7 +115,12 @@ export function FeedList({
             ease: 'easeOut',
           }}
         >
-          <PostCard post={post} isTourTarget={index === 0} />
+          <PostCard
+            post={post}
+            isTourTarget={index === 0}
+            isSelected={selectedPostId === post.id}
+            onSelectComments={onSelectComments}
+          />
         </motion.div>
       ))}
 

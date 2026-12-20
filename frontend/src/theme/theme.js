@@ -42,60 +42,63 @@ export function createAppTheme(mode = 'dark') {
     ? {
         mode: 'dark',
         primary: {
-          main: '#1D9BF0',
-          light: '#38BDF8',
-          dark: '#2563EB',
+          main: '#007BFF',
+          light: '#1595FF',
+          dark: '#0062CC',
           contrastText: '#FFFFFF',
         },
         secondary: {
-          main: '#A855F7',
+          main: '#35B5FF',
           contrastText: '#FFFFFF',
         },
         background: {
-          default: '#070A16',
-          paper: '#111526',
+          default: '#080F1D',
+          paper: '#111A29',
         },
         surface: {
-          elevated: '#171C33',
-          input: '#0C1020',
-          hover: '#1A2038',
+          elevated: '#151F30',
+          input: '#1C2739',
+          hover: '#1A2639',
+          selected: '#0C315C',
         },
         text: {
-          primary: '#F8FAFC',
-          secondary: '#9CA6BE',
-          disabled: '#74809E',
+          primary: '#F6F8FC',
+          secondary: '#B7C2D5',
+          disabled: '#69778D',
         },
-        divider: '#222A45',
+        divider: '#29364A',
         success: {
-          main: '#10B981',
+          main: '#22C58B',
         },
         warning: {
-          main: '#FFB800',
+          main: '#FFB547',
         },
         error: {
-          main: '#EF4444',
+          main: '#FF5C68',
         },
+        liked: '#FF5B9D',
       }
     : {
         mode: 'light',
         primary: {
-          main: '#2563EB',
-          light: '#3B82F6',
-          dark: '#1D4ED8',
+          main: '#007BFF',
+          light: '#1595FF',
+          dark: '#0062CC',
           contrastText: '#FFFFFF',
         },
         secondary: {
-          main: '#9333EA',
+          main: '#35B5FF',
           contrastText: '#FFFFFF',
         },
         background: {
-          default: '#F4F6FB',
+          default: '#F3F6FB',
           paper: '#FFFFFF',
         },
         surface: {
-          elevated: '#EEF2F9',
-          input: '#F7F9FD',
-          hover: '#F1F5FB',
+          elevated: '#EEF2F8',
+          input: '#F1F5F9',
+          hover: '#E8EEF6',
+          selected: '#DBEAFE',
         },
         text: {
           primary: '#0F172A',
@@ -112,6 +115,7 @@ export function createAppTheme(mode = 'dark') {
         error: {
           main: '#DC2626',
         },
+        liked: '#E11D74',
       };
 
   return createTheme({

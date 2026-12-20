@@ -1,68 +1,80 @@
 :root {
-  /* Core Dark Theme Tokens (derived from the 3W Socials logo palette) */
-  --app-bg: #070A16;
-  --app-surface: #111526;
-  --app-surface-elevated: #171C33;
-  --app-input-bg: #0C1020;
-  --app-border: #222A45;
-  --app-border-strong: #323D62;
-  --app-cyan: #00D4FF;
-  --app-primary: #1D9BF0;
-  --app-primary-strong: #2563EB;
-  --app-primary-accent: #38BDF8;
-  --app-violet: #A855F7;
-  --app-spark: #D9F99D;
-  --brand-gradient: linear-gradient(115deg, #00D4FF 0%, #2563EB 52%, #A855F7 100%);
-  --app-text: #F8FAFC;
-  --app-text-secondary: #9CA6BE;
-  --app-text-muted: #74809E;
-  --app-success: #10B981;
-  --app-warning: #FFB800;
-  --app-error: #EF4444;
+  /* Reference Dark Navy Palette */
+  --app-bg: #080F1D;
+  --app-header: #0A1220;
+  --app-sidebar: #09111F;
+  --app-surface: #111A29;
+  --app-surface-elevated: #151F30;
+  --app-input-bg: #1C2739;
+  --app-hover: #1A2639;
+  --app-selected-nav: #0C315C;
+  --app-border: #29364A;
+  --app-divider: #202C3E;
+  --app-border-strong: #3C4B61;
+  --app-border-focus: #168DFF;
 
-  /* Spacing & Radii Scale */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
+  --app-primary: #007BFF;
+  --app-primary-strong: #0066D6;
+  --app-primary-accent: #1595FF;
+  --app-cyan: #35B5FF;
+  --app-liked: #FF5B9D;
+  --app-text: #F6F8FC;
+  --app-text-secondary: #B7C2D5;
+  --app-text-muted: #8D9AAF;
+  --app-text-disabled: #69778D;
+  --app-success: #22C58B;
+  --app-warning: #FFB547;
+  --app-error: #FF5C68;
+
+  /* Brand logo gradient (reserved for logo/brand mark) */
+  --brand-gradient: linear-gradient(115deg, #00D4FF 0%, #2563EB 52%, #A855F7 100%);
+
+  /* Radii Scale */
   --radius-sm: 8px;
   --radius-btn: 12px;
-  --radius-input: 14px;
-  --radius-card: 18px;
+  --radius-input: 12px;
+  --radius-media: 14px;
+  --radius-card: 16px;
   --radius-pill: 999px;
 
   /* Motion & Layers */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 140ms;
-  --duration-normal: 210ms;
-  --duration-liquid: 440ms;
+  --duration-normal: 200ms;
   --duration-sheet: 260ms;
   --z-progress: 1300;
-  --z-header: 1000;
-  --z-fab: 1100;
+  --z-header: 1100;
   --z-bottom-nav: 1200;
   --z-tour: 1500;
 
   /* Layout Metrics */
-  --bottom-nav-height: 68px;
+  --header-height: 68px;
+  --bottom-nav-height: 64px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 [data-theme='light'] {
   --app-bg: #F3F6FB;
+  --app-header: #FFFFFF;
+  --app-sidebar: #FFFFFF;
   --app-surface: #FFFFFF;
   --app-surface-elevated: #EEF2F8;
-  --app-input-bg: #F8FAFD;
+  --app-input-bg: #F1F5F9;
+  --app-hover: #E8EEF6;
+  --app-selected-nav: #DBEAFE;
   --app-border: #E2E8F0;
+  --app-divider: #E6ECF4;
   --app-border-strong: #CBD5E1;
-  --app-primary: #2563EB;
-  --app-primary-strong: #1D4ED8;
-  --app-primary-accent: #2563EB;
+  --app-border-focus: #007BFF;
+
+  --app-primary: #007BFF;
+  --app-primary-strong: #0066D6;
+  --app-primary-accent: #1595FF;
+  --app-liked: #E11D74;
   --app-text: #0F172A;
   --app-text-secondary: #475569;
   --app-text-muted: #64748B;
+  --app-text-disabled: #94A3B8;
   --app-success: #059669;
   --app-warning: #D97706;
   --app-error: #DC2626;
@@ -90,6 +102,11 @@ body {
   transition: background-color var(--duration-normal) ease, color var(--duration-normal) ease;
 }
 
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
 h1,
 h2,
 h3,
@@ -101,6 +118,16 @@ h6 {
 
 p {
   text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
 }
 
 ::selection {
@@ -115,21 +142,6 @@ textarea {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-#root {
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  max-width: 100%;
-  display: block;
 }
 
 /* Custom subtle scrollbars */
@@ -148,10 +160,9 @@ img {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--app-text-muted);
+  background: var(--app-border-strong);
 }
 
-/* Hide horizontal scrollbar on filter pill rails */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -161,81 +172,80 @@ img {
   display: none;
 }
 
-/* App Shell Layout — subtle cyan + violet ambient aura inspired by the 3W Socials logo */
+/* App Shell — Clean CSS Grid Desktop Architecture */
 .app-shell {
   min-height: 100vh;
   min-height: 100dvh;
   background-color: var(--app-bg);
-  background-image:
-    radial-gradient(ellipse 55% 38% at 14% 0%, rgba(0, 212, 255, 0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 55% 36% at 88% 0%, rgba(168, 85, 247, 0.08) 0%, transparent 70%);
   display: flex;
-  justify-content: center;
-}
-
-[data-theme='light'] .app-shell {
-  background-image:
-    radial-gradient(ellipse 55% 34% at 14% 0%, rgba(0, 180, 255, 0.07) 0%, transparent 70%),
-    radial-gradient(ellipse 55% 34% at 88% 0%, rgba(147, 51, 234, 0.06) 0%, transparent 70%);
-}
-
-.app-shell-column {
   flex-direction: column;
-  align-items: stretch;
 }
 
-.app-container {
+.app-grid {
   width: 100%;
-  max-width: 1160px;
+  max-width: 1560px;
   margin: 0 auto;
-  display: flex;
-  gap: 20px;
-  padding: 0 16px;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
 }
 
 .app-main {
-  flex: 1;
   min-width: 0;
   width: 100%;
-  max-width: 620px;
-  margin: 0 auto;
-  padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + 40px);
+  padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + 28px);
 }
 
+/* Small laptop / tablet landscape: sidebar + feed */
 @media (min-width: 900px) {
-  .app-container {
-    padding: 18px 24px 0;
+  .app-grid {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+    padding: 20px 20px 0;
   }
+
+  .app-grid--no-right .app-main {
+    max-width: 720px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
   .app-main {
-    padding-top: 0;
-    padding-bottom: 56px;
+    padding-bottom: 48px;
   }
 }
 
-@media (max-width: 899px) {
-  .app-container {
-    padding: 0;
-    gap: 0;
-  }
-  .app-main {
-    max-width: 100%;
+/* Standard laptop (1200px+): sidebar + feed + comments panel */
+@media (min-width: 1200px) {
+  .app-grid--with-right {
+    grid-template-columns: 248px minmax(0, 680px) minmax(340px, 400px);
+    justify-content: center;
+    gap: 24px;
+    padding: 20px 24px 0;
   }
 }
 
-/* Smooth accessible focus visibility */
+/* Large desktop (1440px+): reference proportions */
+@media (min-width: 1440px) {
+  .app-grid--with-right {
+    grid-template-columns: 280px minmax(0, 720px) minmax(380px, 450px);
+    gap: 24px;
+    padding: 24px 28px 0;
+  }
+}
+
 :focus-visible {
-  outline: 2px solid var(--app-primary-accent);
+  outline: 2px solid var(--app-border-focus);
   outline-offset: 2px;
 }
 
-/* Like pulse animation */
 @keyframes like-pop {
   0% {
     transform: scale(1);
   }
   40% {
-    transform: scale(1.28);
+    transform: scale(1.26);
   }
   70% {
     transform: scale(0.92);
@@ -246,24 +256,21 @@ img {
 }
 
 .like-pop {
-  animation: like-pop 260ms ease;
+  animation: like-pop 220ms ease;
 }
 
-/* Dropzone active ring */
 .composer-dropzone-active {
-  border-color: var(--app-primary) !important;
-  box-shadow: 0 0 0 2px rgba(22, 131, 232, 0.28);
+  border-color: var(--app-border-focus) !important;
+  box-shadow: 0 0 0 2px rgba(22, 141, 255, 0.25);
 }
 
-/* Post card text wrapping (prevents long URLs causing horizontal scroll) */
 .post-text-content {
   white-space: pre-wrap;
   word-break: break-word;
   overflow-wrap: anywhere;
-  line-height: 1.6;
+  line-height: 1.58;
 }
 
-/* Bottom sheet drag indicator */
 .sheet-handle {
   width: 38px;
   height: 4px;
@@ -272,80 +279,28 @@ img {
   margin: 10px auto 2px;
 }
 
-/* Liquid-rise tactile hover fill for primary CTAs (adapted from Lifnex craft) */
-.btn-liquid {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
+.focus-halo {
   transition:
-    transform var(--duration-fast) var(--ease-out-expo),
-    color var(--duration-normal) ease,
-    border-color var(--duration-normal) ease,
-    background-color var(--duration-normal) ease;
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) var(--ease-out-expo);
 }
 
-.btn-liquid::before {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: -15%;
-  width: 130%;
-  height: 220%;
-  background: var(--app-primary-strong);
-  border-radius: 46% 54% 0 0 / 22% 26% 0 0;
-  z-index: -1;
-  transition:
-    transform var(--duration-liquid) var(--ease-out-expo),
-    border-radius var(--duration-liquid) var(--ease-out-expo);
-  pointer-events: none;
-}
-
-.btn-liquid:active:not(:disabled) {
-  transform: scale(0.965);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn-liquid:not(:disabled):hover::before {
-    border-radius: 0;
-    transform: translateY(-62%);
-  }
-
-  .btn-liquid:not(:disabled):hover .icon-nudge {
-    transform: translateX(3px);
-  }
+.focus-halo:focus-within {
+  border-color: var(--app-border-focus) !important;
+  box-shadow: 0 0 0 2px rgba(22, 141, 255, 0.2);
 }
 
 .icon-nudge {
   display: inline-flex;
-  transition: transform 240ms var(--ease-out-expo);
-}
-
-/* Animated sweep underline for interactive links */
-.link-sweep {
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1.5px no-repeat;
-  padding-bottom: 1px;
-  transition: background-size 280ms var(--ease-out-expo), color 180ms ease;
+  transition: transform 180ms var(--ease-out-expo);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .link-sweep:hover {
-    background-size: 100% 1.5px;
+  button:not(:disabled):hover .icon-nudge {
+    transform: translateX(2px);
   }
 }
 
-/* Soft focus halo for composer & search containers */
-.focus-halo {
-  transition:
-    border-color var(--duration-normal) ease,
-    box-shadow var(--duration-normal) var(--ease-out-expo);
-}
-
-.focus-halo:focus-within {
-  border-color: var(--app-primary) !important;
-  box-shadow: 0 0 0 3px rgba(22, 131, 232, 0.18);
-}
-
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

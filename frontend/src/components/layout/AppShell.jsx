@@ -5,24 +5,21 @@ import { ScrollProgressBar } from '../common/ScrollProgressBar';
 import { DesktopTopNav } from '../navigation/DesktopTopNav';
 import { MobileBottomNav } from '../navigation/MobileBottomNav';
 import { DesktopLeftRail } from './DesktopLeftRail';
-import { RightSidebar } from './RightSidebar';
 
 export function AppShell({
   children,
   onCreateClick,
-  loadedPostsCount = 0,
-  recentAuthors = [],
+  rightPanel = null,
   searchValue,
   onSearchChange,
   onSearchSubmit,
-  showFab = true,
 }) {
   const navigate = useNavigate();
   const { isAuthenticated, openAuthPrompt } = useAuth();
 
   const handleCreate = () => {
     if (!isAuthenticated) {
-      openAuthPrompt('Log in to publish a post on 3W Social.');
+      openAuthPrompt('Log in to publish a post on 3W Socials.');
       return;
     }
     if (onCreateClick) {
@@ -32,21 +29,23 @@ export function AppShell({
     }
   };
 
+  const hasRight = Boolean(rightPanel);
+
   return (
-    <div className="app-shell app-shell-column">
+    <div className="app-shell">
       <ScrollProgressBar />
       <DesktopTopNav
-        onCreateClick={handleCreate}
         searchValue={searchValue}
         onSearchChange={onSearchChange}
         onSearchSubmit={onSearchSubmit}
       />
-      <div className="app-container">
-        <DesktopLeftRail />
+      <div className={`app-grid ${hasRight ? 'app-grid--with-right' : 'app-grid--no-right'}`}>
+        <DesktopLeftRail onCreateClick={handleCreate} />
         <main className="app-main">{children}</main>
-        <RightSidebar loadedPostsCount={loadedPostsCount} recentAuthors={recentAuthors} />
+        {hasRight ? rightPanel : null}
       </div>
-      <MobileBottomNav onCreateClick={handleCreate} showFab={showFab} />
+      {/* Redundant floating + button removed: bottom nav already provides Create */}
+      <MobileBottomNav onCreateClick={handleCreate} showFab={false} />
     </div>
   );
 }
