@@ -1,25 +1,28 @@
 import { Box, Typography } from '@mui/material';
-import { Sparkles } from 'lucide-react';
 import { APP_CONFIG } from '../../config/constants';
 
 export function BrandLogo({ compact = false, showTagline = false }) {
+  const size = compact ? 34 : 42;
+
   return (
     <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1.25 }}>
       <Box
+        component="img"
+        src="/logo-3w-socials.png"
+        alt={`${APP_CONFIG.name} logo`}
+        width={size}
+        height={size}
         sx={{
-          width: compact ? 32 : 38,
-          height: compact ? 32 : 38,
-          borderRadius: '12px',
-          background: 'linear-gradient(135deg, #2563EB 0%, #1683E8 100%)',
-          display: 'grid',
-          placeItems: 'center',
-          color: '#FFFFFF',
+          width: size,
+          height: size,
+          borderRadius: compact ? '10px' : '12px',
+          objectFit: 'cover',
           flexShrink: 0,
-          boxShadow: '0 4px 14px rgba(22, 131, 232, 0.32)',
+          display: 'block',
+          boxShadow: '0 4px 16px rgba(22, 131, 232, 0.28)',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
         }}
-      >
-        <Sparkles size={compact ? 17 : 20} strokeWidth={2.2} />
-      </Box>
+      />
       <Box sx={{ minWidth: 0 }}>
         <Typography
           variant={compact ? 'subtitle1' : 'h6'}

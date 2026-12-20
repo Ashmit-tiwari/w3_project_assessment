@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="public/logo-3w-socials.png" alt="3W Socials Logo" width="108" />
   <h1>3W SOCIAL</h1>
   <p><strong>Share Ideas, Moments & Conversations — Fast.</strong></p>
   <p>
