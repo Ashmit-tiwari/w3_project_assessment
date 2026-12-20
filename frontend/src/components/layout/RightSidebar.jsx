@@ -1,120 +1,91 @@
-import { Box, Button, Paper, Stack, Typography } from '@mui/material';
-import { LogIn, UserPlus } from 'lucide-react';
+import { Box, Divider, Link, Paper, Stack, Typography } from '@mui/material';
+import { Users } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { APP_CONFIG, ROUTES } from '../../config/constants';
-import { useAuth } from '../../providers/AuthContext';
+import { useTour } from '../../features/tour/TourContext';
 import { UserAvatar } from '../common/UserAvatar';
 
-export function RightSidebar({ loadedPostsCount = 0 }) {
+/**
+ * LinkedIn-inspired compact right rail for desktop (>= 1200px).
+ * Displays only real community info derived from loaded feed posts — zero fake stats.
+ */
+export function RightSidebar({ loadedPostsCount = 0, recentAuthors = [] }) {
   const navigate = useNavigate();
-  const { user, isAuthenticated } = useAuth();
+  const { startTour } = useTour();
 
   return (
     <Box
       component="aside"
-      aria-label="Account summary"
+      aria-label="Community highlights"
       sx={{
         display: { xs: 'none', lg: 'flex' },
         flexDirection: 'column',
-        gap: 2,
-        width: 272,
+        gap: 1.5,
+        width: 268,
         flexShrink: 0,
         position: 'sticky',
-        top: 0,
-        py: 2.5,
+        top: 76,
       }}
     >
-      {isAuthenticated ? (
-        <Paper sx={{ p: 2.25, borderRadius: '16px' }}>
-          <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.75 }}>
-            <UserAvatar username={user.username} src={user.avatarUrl} size={44} />
-            <Box sx={{ minWidth: 0 }}>
-              <Typography variant="subtitle1" noWrap sx={{ fontWeight: 700, lineHeight: 1.2 }}>
-                {user.username}
-              </Typography>
-              <Typography variant="caption" color="text.secondary">
-                Signed in
-              </Typography>
-            </Box>
-          </Stack>
-
-          {user.bio && (
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 1.75 }}>
-              {user.bio}
-            </Typography>
-          )}
-
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              px: 1.5,
-              py: 1,
-              borderRadius: '12px',
-              bgcolor: 'action.hover',
-              mb: 1.75,
-            }}
-          >
-            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
-              Your posts
-            </Typography>
-            <Typography variant="subtitle2" className="tabular-nums" sx={{ fontWeight: 800, color: 'primary.main' }}>
-              {typeof user.postsCount === 'number' ? user.postsCount : '—'}
-            </Typography>
-          </Box>
-
-          <Button
-            fullWidth
-            variant="outlined"
-            size="small"
-            onClick={() => navigate(ROUTES.profile)}
-            sx={{ borderRadius: '12px' }}
-          >
-            View Profile
-          </Button>
-        </Paper>
-      ) : (
-        <Paper sx={{ p: 2.25, borderRadius: '16px' }}>
-          <Stack direction="row" spacing={1.25} alignItems="center" sx={{ mb: 1.25 }}>
-            <UserAvatar isGuest size={38} />
-            <Typography variant="subtitle2" sx={{ fontWeight: 700, lineHeight: 1.2 }}>
-              Join {APP_CONFIG.name}
-            </Typography>
-          </Stack>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-            Browse the public feed freely. Log in to publish posts, like, and comment.
+      <Paper sx={{ p: 2, borderRadius: '16px' }}>
+        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1.25 }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+            Community
           </Typography>
-          <Stack spacing={1}>
-            <Button
-              fullWidth
-              variant="contained"
-              startIcon={<LogIn size={16} />}
-              onClick={() => navigate(ROUTES.login)}
-              sx={{ borderRadius: '12px' }}
-            >
-              Log in
-            </Button>
-            <Button
-              fullWidth
-              variant="outlined"
-              startIcon={<UserPlus size={16} />}
-              onClick={() => navigate(ROUTES.signup)}
-              sx={{ borderRadius: '12px' }}
-            >
-              Sign up
-            </Button>
-          </Stack>
-        </Paper>
-      )}
+          <Users size={16} style={{ opacity: 0.65 }} />
+        </Stack>
 
-      {loadedPostsCount > 0 && (
-        <Paper sx={{ px: 2, py: 1.25, borderRadius: '14px' }}>
-          <Typography variant="caption" color="text.secondary" className="tabular-nums">
-            Showing <strong>{loadedPostsCount}</strong> loaded {loadedPostsCount === 1 ? 'post' : 'posts'}
+        {recentAuthors.length > 0 ? (
+          <Stack spacing={1.25}>
+            <Typography variant="caption" color="text.secondary">
+              Active in the feed
+            </Typography>
+            {recentAuthors.slice(0, 5).map((author) => (
+              <Stack
+                key={author.id}
+                direction="row"
+                spacing={1.25}
+                alignItems="center"
+                onClick={() => navigate(`/profile/${author.id}`)}
+                sx={{
+                  cursor: 'pointer',
+                  py: 0.25,
+                  borderRadius: '10px',
+                  '&:hover .author-name': { color: 'primary.main', textDecoration: 'underline' },
+                }}
+              >
+                <UserAvatar username={author.username} src={author.avatarUrl} size={32} />
+                <Box sx={{ minWidth: 0 }}>
+                  <Typography
+                    className="author-name"
+                    variant="body2"
+                    noWrap
+                    sx={{ fontWeight: 600, fontSize: '0.84rem', lineHeight: 1.2 }}
+                  >
+                    {author.username}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary" className="tabular-nums">
+                    {author.count} {author.count === 1 ? 'post' : 'posts'} shown
+                  </Typography>
+                </Box>
+              </Stack>
+            ))}
+          </Stack>
+        ) : (
+          <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.83rem' }}>
+            No posts loaded yet. Sign in to publish the first update and start the conversation.
           </Typography>
-        </Paper>
-      )}
+        )}
+
+        {loadedPostsCount > 0 && (
+          <>
+            <Divider sx={{ my: 1.5 }} />
+            <Typography variant="caption" color="text.secondary" className="tabular-nums">
+              Showing <strong>{loadedPostsCount}</strong> loaded {loadedPostsCount === 1 ? 'post' : 'posts'}
+            </Typography>
+          </>
+        )}
+      </Paper>
 
       {APP_CONFIG.useMocks && (
         <Paper
@@ -133,6 +104,33 @@ export function RightSidebar({ loadedPostsCount = 0 }) {
           </Typography>
         </Paper>
       )}
+
+      {/* Subtle LinkedIn-style compact footer links */}
+      <Box sx={{ px: 1, pt: 0.5, display: 'flex', flexWrap: 'wrap', gap: 1.25, alignItems: 'center' }}>
+        <Link
+          component="button"
+          type="button"
+          variant="caption"
+          color="text.secondary"
+          underline="hover"
+          onClick={startTour}
+        >
+          Guided Tour
+        </Link>
+        <Link
+          component="button"
+          type="button"
+          variant="caption"
+          color="text.secondary"
+          underline="hover"
+          onClick={() => navigate(ROUTES.settings)}
+        >
+          Settings
+        </Link>
+        <Typography variant="caption" color="text.secondary" sx={{ width: '100%', opacity: 0.7 }}>
+          {APP_CONFIG.name} · 3W Internship Build
+        </Typography>
+      </Box>
     </Box>
   );
 }

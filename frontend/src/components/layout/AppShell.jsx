@@ -2,11 +2,21 @@ import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '../../config/constants';
 import { useAuth } from '../../providers/AuthContext';
 import { ScrollProgressBar } from '../common/ScrollProgressBar';
-import { DesktopSidebar } from '../navigation/DesktopSidebar';
+import { DesktopTopNav } from '../navigation/DesktopTopNav';
 import { MobileBottomNav } from '../navigation/MobileBottomNav';
+import { DesktopLeftRail } from './DesktopLeftRail';
 import { RightSidebar } from './RightSidebar';
 
-export function AppShell({ children, onCreateClick, loadedPostsCount = 0, showFab = true }) {
+export function AppShell({
+  children,
+  onCreateClick,
+  loadedPostsCount = 0,
+  recentAuthors = [],
+  searchValue,
+  onSearchChange,
+  onSearchSubmit,
+  showFab = true,
+}) {
   const navigate = useNavigate();
   const { isAuthenticated, openAuthPrompt } = useAuth();
 
@@ -23,12 +33,18 @@ export function AppShell({ children, onCreateClick, loadedPostsCount = 0, showFa
   };
 
   return (
-    <div className="app-shell">
+    <div className="app-shell app-shell-column">
       <ScrollProgressBar />
+      <DesktopTopNav
+        onCreateClick={handleCreate}
+        searchValue={searchValue}
+        onSearchChange={onSearchChange}
+        onSearchSubmit={onSearchSubmit}
+      />
       <div className="app-container">
-        <DesktopSidebar onCreateClick={handleCreate} />
+        <DesktopLeftRail />
         <main className="app-main">{children}</main>
-        <RightSidebar loadedPostsCount={loadedPostsCount} />
+        <RightSidebar loadedPostsCount={loadedPostsCount} recentAuthors={recentAuthors} />
       </div>
       <MobileBottomNav onCreateClick={handleCreate} showFab={showFab} />
     </div>

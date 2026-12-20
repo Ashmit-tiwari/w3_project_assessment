@@ -34,6 +34,27 @@ export default function FeedPage() {
     [feedQuery.data]
   );
 
+  const recentAuthors = useMemo(() => {
+    const map = new Map();
+    for (const page of feedQuery.data?.pages || []) {
+      for (const post of page.posts || []) {
+        if (!post.author?.id) continue;
+        const existing = map.get(post.author.id);
+        if (existing) {
+          existing.count += 1;
+        } else {
+          map.set(post.author.id, {
+            id: post.author.id,
+            username: post.author.username,
+            avatarUrl: post.author.avatarUrl || null,
+            count: 1,
+          });
+        }
+      }
+    }
+    return Array.from(map.values()).sort((a, b) => b.count - a.count);
+  }, [feedQuery.data]);
+
   const focusComposer = () => {
     composerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     window.setTimeout(() => composerRef.current?.focus(), 220);
@@ -49,7 +70,14 @@ export default function FeedPage() {
   }, [searchParams, setSearchParams]);
 
   return (
-    <AppShell onCreateClick={focusComposer} loadedPostsCount={loadedPostsCount}>
+    <AppShell
+      onCreateClick={focusComposer}
+      loadedPostsCount={loadedPostsCount}
+      recentAuthors={recentAuthors}
+      searchValue={searchInput}
+      onSearchChange={setSearchInput}
+      onSearchSubmit={() => feedQuery.refetch()}
+    >
       <PageTransition>
         <Stack spacing={2}>
           <SocialHeader

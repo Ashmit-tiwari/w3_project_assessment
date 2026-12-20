@@ -60,16 +60,16 @@ export function SocialHeader({
   return (
     <Box
       component="header"
-      data-tour="header"
       sx={{
+        display: { xs: 'block', md: 'none' },
         position: 'sticky',
         top: 0,
         zIndex: 1000,
         bgcolor: 'background.default',
-        px: { xs: 2, md: 0 },
-        pt: { xs: 1.5, md: 0 },
+        px: 2,
+        pt: 1.5,
         pb: 1.5,
-        borderBottom: { xs: '1px solid', md: 'none' },
+        borderBottom: '1px solid',
         borderColor: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(15, 23, 42, 0.08)',
       }}
     >

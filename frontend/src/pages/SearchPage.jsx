@@ -22,7 +22,12 @@ export default function SearchPage() {
   });
 
   return (
-    <AppShell showFab={false}>
+    <AppShell
+      showFab={false}
+      searchValue={searchInput}
+      onSearchChange={setSearchInput}
+      onSearchSubmit={() => feedQuery.refetch()}
+    >
       <Stack spacing={2}>
         <SocialHeader
           title="Search"
