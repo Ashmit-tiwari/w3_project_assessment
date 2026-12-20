@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import {
   Alert,
@@ -11,15 +11,18 @@ import {
   DialogContent,
   DialogTitle,
   Divider,
+  IconButton,
   Link,
   Paper,
   Skeleton,
   Stack,
   TextField,
+  Tooltip,
   Typography,
 } from '@mui/material';
 import {
   Calendar,
+  Camera,
   Edit3,
   Globe,
   Grid,
@@ -28,6 +31,7 @@ import {
   MapPin,
   Settings,
   Share2,
+  Trash2,
   User as UserIcon,
   FileText,
 } from 'lucide-react';
@@ -58,12 +62,39 @@ function readLocalMeta(userId) {
 }
 
 function saveLocalMeta(userId, meta) {
-  if (!userId) return;
+  if (!userId) return false;
   try {
     window.localStorage.setItem(`${PROFILE_META_PREFIX}${userId}`, JSON.stringify(meta));
+    return true;
   } catch {
-    // ignore quota errors
+    return false;
   }
+}
+
+/**
+ * Downscale a selected avatar image to a compact square JPEG Data URL
+ * so it previews crisply and fits cleanly inside browser storage.
+ */
+function resizeAvatarToDataUrl(file, maxSize = 320) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read the selected image file.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Invalid image file.'));
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.86));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
 export default function ProfilePage() {
@@ -79,14 +110,18 @@ export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState('posts');
   const [viewerSrc, setViewerSrc] = useState(null);
   const [editOpen, setEditOpen] = useState(false);
+  const [avatarError, setAvatarError] = useState('');
   const [localMeta, setLocalMeta] = useState(() => readLocalMeta(targetUserId));
   const [draft, setDraft] = useState({
+    avatarDataUrl: '',
     headline: '',
     bio: '',
     location: '',
     website: '',
     interests: '',
   });
+  const avatarInputRef = useRef(null);
+  const modalAvatarInputRef = useRef(null);
 
   const profileQuery = useQuery({
     queryKey: ['users', 'profile', targetUserId],
@@ -120,6 +155,7 @@ export default function ProfilePage() {
     ? new Date(profile.createdAt).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })
     : null;
 
+  const displayAvatarUrl = effectiveMeta.avatarDataUrl || profile?.avatarUrl || null;
   const displayBio = effectiveMeta.bio || profile?.bio || '';
   const displayHeadline = effectiveMeta.headline || '';
   const displayLocation = effectiveMeta.location || '';
@@ -133,8 +169,46 @@ export default function ProfilePage() {
       .slice(0, 8);
   }, [effectiveMeta.interests]);
 
+  const handleAvatarFileSelected = async (file, saveImmediately = false) => {
+    if (!file) return;
+    setAvatarError('');
+    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+    if (!allowed.includes(file.type)) {
+      const msg = 'Please select a JPG, PNG, WebP, or GIF image.';
+      setAvatarError(msg);
+      toast.error(msg);
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      const msg = 'Profile photo must be 5 MB or smaller.';
+      setAvatarError(msg);
+      toast.error(msg);
+      return;
+    }
+    try {
+      const dataUrl = await resizeAvatarToDataUrl(file, 320);
+      if (saveImmediately) {
+        const nextMeta = { ...effectiveMeta, avatarDataUrl: dataUrl };
+        if (saveLocalMeta(targetUserId, nextMeta)) {
+          setLocalMeta(nextMeta);
+          toast.success('Profile photo updated in this browser.');
+        } else {
+          toast.error('Browser storage is full. Please try a smaller photo.');
+        }
+      } else {
+        setDraft((prev) => ({ ...prev, avatarDataUrl: dataUrl }));
+      }
+    } catch {
+      const msg = 'Could not process the selected image. Try another file.';
+      setAvatarError(msg);
+      toast.error(msg);
+    }
+  };
+
   const openEditor = () => {
+    setAvatarError('');
     setDraft({
+      avatarDataUrl: effectiveMeta.avatarDataUrl || '',
       headline: displayHeadline,
       bio: displayBio,
       location: displayLocation,
@@ -147,13 +221,17 @@ export default function ProfilePage() {
   const handleSaveMeta = (e) => {
     e.preventDefault();
     const cleaned = {
+      avatarDataUrl: draft.avatarDataUrl || '',
       headline: draft.headline.trim().slice(0, 80),
       bio: draft.bio.trim().slice(0, 260),
       location: draft.location.trim().slice(0, 60),
       website: draft.website.trim().slice(0, 120),
       interests: draft.interests.trim().slice(0, 160),
     };
-    saveLocalMeta(targetUserId, cleaned);
+    if (!saveLocalMeta(targetUserId, cleaned)) {
+      toast.error('Could not save profile details (browser storage full).');
+      return;
+    }
     setLocalMeta(cleaned);
     setEditOpen(false);
     toast.success('Profile details saved in this browser.');
@@ -235,15 +313,56 @@ export default function ProfilePage() {
                     gap={1.5}
                     sx={{ mt: { xs: -5, sm: -6 }, mb: 1.5 }}
                   >
-                    <UserAvatar
-                      username={profile.username}
-                      src={profile.avatarUrl}
-                      size={88}
-                      sx={{
-                        border: '4px solid',
-                        borderColor: 'background.paper',
-                      }}
-                    />
+                    <Box sx={{ position: 'relative', display: 'inline-block' }}>
+                      <UserAvatar
+                        username={profile.username}
+                        src={displayAvatarUrl}
+                        size={88}
+                        onClick={() => {
+                          if (displayAvatarUrl) setViewerSrc(displayAvatarUrl);
+                        }}
+                        sx={{
+                          border: '4px solid',
+                          borderColor: 'background.paper',
+                        }}
+                      />
+                      {isOwnProfile && (
+                        <>
+                          <input
+                            ref={avatarInputRef}
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp,image/gif"
+                            hidden
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              e.target.value = '';
+                              if (file) handleAvatarFileSelected(file, true);
+                            }}
+                          />
+                          <Tooltip title="Change profile photo">
+                            <IconButton
+                              size="small"
+                              aria-label="Change profile photo"
+                              onClick={() => avatarInputRef.current?.click()}
+                              sx={{
+                                position: 'absolute',
+                                right: 2,
+                                bottom: 2,
+                                width: 32,
+                                height: 32,
+                                bgcolor: '#007BFF',
+                                color: '#FFFFFF',
+                                border: '2px solid',
+                                borderColor: 'background.paper',
+                                '&:hover': { bgcolor: '#0066D6' },
+                              }}
+                            >
+                              <Camera size={15} />
+                            </IconButton>
+                          </Tooltip>
+                        </>
+                      )}
+                    </Box>
 
                     <Stack direction="row" spacing={1} flexWrap="wrap">
                       {isOwnProfile && (
@@ -540,8 +659,73 @@ export default function ProfilePage() {
           <DialogContent>
             <Stack spacing={2}>
               <Alert severity="info" sx={{ borderRadius: '10px', fontSize: '0.82rem' }}>
-                Extended profile details (headline, bio, location, website, interests) are saved in this browser until backend profile-edit endpoints are added.
+                Profile photo & extended details (headline, bio, location, website, interests) are saved in this browser until backend profile-edit endpoints are added.
               </Alert>
+
+              {/* Profile Photo Picker */}
+              <Stack
+                direction={{ xs: 'column', sm: 'row' }}
+                spacing={2}
+                alignItems={{ xs: 'flex-start', sm: 'center' }}
+                sx={{
+                  p: 1.75,
+                  borderRadius: '12px',
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  bgcolor: 'action.hover',
+                }}
+              >
+                <UserAvatar
+                  username={profile?.username || 'User'}
+                  src={draft.avatarDataUrl || profile?.avatarUrl || null}
+                  size={68}
+                />
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 0.25 }}>
+                    Profile photo
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
+                    JPG, PNG, WebP, or GIF up to 5 MB.
+                  </Typography>
+                  <Stack direction="row" spacing={1} flexWrap="wrap">
+                    <input
+                      ref={modalAvatarInputRef}
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif"
+                      hidden
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        e.target.value = '';
+                        if (file) handleAvatarFileSelected(file, false);
+                      }}
+                    />
+                    <Button
+                      size="small"
+                      variant="outlined"
+                      startIcon={<Camera size={14} />}
+                      onClick={() => modalAvatarInputRef.current?.click()}
+                    >
+                      {draft.avatarDataUrl ? 'Change photo' : 'Upload photo'}
+                    </Button>
+                    {draft.avatarDataUrl && (
+                      <Button
+                        size="small"
+                        color="error"
+                        variant="outlined"
+                        startIcon={<Trash2 size={14} />}
+                        onClick={() => setDraft((prev) => ({ ...prev, avatarDataUrl: '' }))}
+                      >
+                        Remove
+                      </Button>
+                    )}
+                  </Stack>
+                  {avatarError && (
+                    <Typography variant="caption" color="error.main" sx={{ display: 'block', mt: 0.75 }}>
+                      {avatarError}
+                    </Typography>
+                  )}
+                </Box>
+              </Stack>
               <TextField
                 label="Headline / Role"
                 placeholder="e.g. Frontend Developer & Designer"
