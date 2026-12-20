@@ -1,3 +1,9 @@
 # Frontend integration
 
 Keep the existing Axios client and credentialed requests. Local Vite uses http://localhost:5000/api. Production uses /api through a same-origin Vercel rewrite. No browser secrets or localStorage tokens. See [contract](API_CONTRACT.md) for response shapes. Gemini owns visual components.
+
+## Production handoff for Gemini
+
+Use the existing Vercel project only. Set VITE_API_BASE_URL=/api and VITE_USE_MOCKS=false. Add a rewrite from /api/:path* to the confirmed Render HTTPS origin followed by /api/:path* **before** the SPA fallback. Preserve Origin, Set-Cookie and Cookie. Do not cache API responses. Leave the cookie host-only. Publish the exact production HTTPS origin in frontend/DEPLOYMENT_STATUS.md so Render can allow it explicitly. Never use a wildcard for credentialed requests.
+
+During development, open http://localhost:5173 exactly. The API rejects mutations missing an approved Origin header. Login and signup set an HTTP-only cookie, and logout invalidates all sessions for the account.
