@@ -47,7 +47,8 @@ export function FeedList({
 
   useEffect(() => {
     const node = sentinelRef.current;
-    if (!node || !hasNextPage || isFetchingNextPage || isFetchNextPageError) return;
+    if (!node || !hasNextPage || isFetchingNextPage || isFetchNextPageError ||
+        typeof IntersectionObserver === 'undefined') return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -66,7 +67,7 @@ export function FeedList({
     return <FeedSkeletonList count={3} />;
   }
 
-  if (isError) {
+  if (isError && !posts.length) {
     return (
       <ErrorState
         title="Could not load feed"
@@ -94,7 +95,13 @@ export function FeedList({
   }
 
   return (
-    <Stack spacing={2}>
+    <Stack spacing={2} sx={{ minWidth: 0 }}>
+      {isError && !isFetchNextPageError && (
+        <Stack role="alert" direction="row" alignItems="center" spacing={1} sx={{ px: 2 }}>
+          <Typography variant="body2" sx={{ flex: 1 }}>Couldn’t refresh. Showing saved posts.</Typography>
+          <Button onClick={() => refetch()}>Retry</Button>
+        </Stack>
+      )}
       {posts.map((post, index) => (
         <motion.div
           key={post.id}
@@ -102,7 +109,7 @@ export function FeedList({
           animate={{ opacity: 1, y: 0 }}
           transition={{
             duration: 0.24,
-            delay: Math.min(index, 4) * 0.04,
+            delay: index < 5 ? index * 0.04 : 0,
             ease: 'easeOut',
           }}
         >
@@ -111,7 +118,12 @@ export function FeedList({
       ))}
 
       {/* Infinite scroll sentinel */}
-      <Box ref={sentinelRef} sx={{ py: 2, textAlign: 'center' }}>
+      <Box ref={sentinelRef} aria-live="polite" sx={{ py: 2, textAlign: 'center' }}>
+        {hasNextPage && !isFetchingNextPage && !isFetchNextPageError && (
+          <Button variant="outlined" sx={{ minHeight: 44 }} onClick={() => fetchNextPage()}>
+            Load more posts
+          </Button>
+        )}
         {isFetchingNextPage && (
           <Stack direction="row" spacing={1} alignItems="center" justifyContent="center">
             <CircularProgress size={20} />
@@ -126,13 +138,13 @@ export function FeedList({
             <Typography variant="body2" color="error.main">
               Failed to load more posts.
             </Typography>
-            <Button size="small" variant="outlined" onClick={() => fetchNextPage()}>
+            <Button sx={{ minHeight: 44 }} variant="outlined" onClick={() => fetchNextPage()}>
               Retry
             </Button>
           </Stack>
         )}
 
-        {!hasNextPage && posts.length > 0 && !isFetchingNextPage && (
+        {!hasNextPage && !isError && posts.length > 0 && !isFetchingNextPage && (
           <Stack direction="row" spacing={0.75} alignItems="center" justifyContent="center" sx={{ opacity: 0.7 }}>
             <CheckCircle2 size={15} />
             <Typography variant="caption" color="text.secondary">

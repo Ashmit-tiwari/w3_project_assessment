@@ -6,6 +6,7 @@ export function EmptyState({ icon, title, description, actionLabel, onAction }) 
       sx={{
         p: { xs: 3.5, sm: 5 },
         textAlign: 'center',
+        overflowWrap: 'anywhere',
         borderRadius: 4,
         bgcolor: 'background.paper',
       }}
