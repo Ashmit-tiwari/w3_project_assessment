@@ -117,6 +117,7 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
   return (
     <Paper
       component="form"
+      data-tour="composer"
       onSubmit={handleSubmit}
       onDragOver={(e) => {
         e.preventDefault();

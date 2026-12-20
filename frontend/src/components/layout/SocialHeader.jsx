@@ -14,6 +14,7 @@ import {
 } from '@mui/material';
 import {
   FileText,
+  HelpCircle,
   LogOut,
   Moon,
   Search,
@@ -24,6 +25,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '../../config/constants';
+import { useTour } from '../../features/tour/TourContext';
 import { useAuth } from '../../providers/AuthContext';
 import { useAppTheme } from '../../providers/ThemeContext';
 import { UserAvatar } from '../common/UserAvatar';
@@ -38,6 +40,7 @@ export function SocialHeader({
   const navigate = useNavigate();
   const { user, isAuthenticated, logout } = useAuth();
   const { isDark, toggleTheme } = useAppTheme();
+  const { startTour } = useTour();
   const [anchorEl, setAnchorEl] = useState(null);
 
   const handleMenuOpen = (event) => setAnchorEl(event.currentTarget);
@@ -56,6 +59,7 @@ export function SocialHeader({
   return (
     <Box
       component="header"
+      data-tour="header"
       sx={{
         position: 'sticky',
         top: 0,
@@ -89,7 +93,22 @@ export function SocialHeader({
           {title}
         </Typography>
 
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+          <Tooltip title="Take a guided tour">
+            <IconButton
+              onClick={startTour}
+              aria-label="Take a guided tour"
+              sx={{
+                color: 'text.secondary',
+                width: 38,
+                height: 38,
+                '&:hover': { color: 'primary.main', bgcolor: 'rgba(22, 131, 232, 0.1)' },
+              }}
+            >
+              <HelpCircle size={20} />
+            </IconButton>
+          </Tooltip>
+
           <Tooltip title={`Switch to ${isDark ? 'light' : 'dark'} mode`}>
             <IconButton
               onClick={toggleTheme}

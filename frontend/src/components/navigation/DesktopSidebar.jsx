@@ -1,6 +1,7 @@
 import { Box, Button, Divider, IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import {
   FileText,
+  HelpCircle,
   Home,
   LogIn,
   LogOut,
@@ -13,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ROUTES } from '../../config/constants';
+import { useTour } from '../../features/tour/TourContext';
 import { useAuth } from '../../providers/AuthContext';
 import { useAppTheme } from '../../providers/ThemeContext';
 import { BrandLogo } from '../common/BrandLogo';
@@ -23,6 +25,7 @@ export function DesktopSidebar({ onCreateClick }) {
   const navigate = useNavigate();
   const { user, isAuthenticated, logout, openAuthPrompt } = useAuth();
   const { isDark, toggleTheme } = useAppTheme();
+  const { startTour } = useTour();
 
   const navItems = [
     { label: 'Feed', icon: Home, path: ROUTES.home },
@@ -43,6 +46,7 @@ export function DesktopSidebar({ onCreateClick }) {
   return (
     <Box
       component="aside"
+      data-tour="nav"
       aria-label="Primary navigation"
       sx={{
         display: { xs: 'none', md: 'flex' },
@@ -106,6 +110,24 @@ export function DesktopSidebar({ onCreateClick }) {
           sx={{ mt: 2, py: 1.25, borderRadius: 999 }}
         >
           Create Post
+        </Button>
+
+        <Button
+          fullWidth
+          size="small"
+          startIcon={<HelpCircle size={17} />}
+          onClick={startTour}
+          sx={{
+            mt: 0.75,
+            justifyContent: 'flex-start',
+            px: 1.75,
+            py: 0.9,
+            borderRadius: 3,
+            color: 'text.secondary',
+            '&:hover': { color: 'primary.main', bgcolor: 'rgba(22, 131, 232, 0.08)' },
+          }}
+        >
+          Guided Tour
         </Button>
       </Stack>
 

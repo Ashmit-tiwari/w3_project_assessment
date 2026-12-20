@@ -1,8 +1,8 @@
 # 3W Social — Frontend Progress
 
 ## Latest Checkpoint
-- All core frontend phases (1–5, 7–8) implemented inside `frontend/` with clean path-scoped commits on `main`.
-- Fixed import path in `LoginPage.jsx` (`../config/constants`); re-running Vitest & Vite production build verification.
+- UI/UX polish pass completed: added smooth `motion/react` transitions (`MotionConfig reducedMotion="user"`), animated sliding filter pill, staggered feed card entrance, ambient navy depth, and a 5-step interactive **Guided Tour** with spotlight overlay, welcome banner, keyboard controls, and replay buttons (`?` header icon, desktop sidebar, and Settings).
+- All checks green: ESLint 0 errors/0 warnings, Vitest 6/6 files (11/11 tests), Vite production build succeeded.
 
 ## Completed Features
 - [x] Analyzed all 6 TaskPlanet reference screenshots and the 3W assignment PDF.

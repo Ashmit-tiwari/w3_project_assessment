@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
+import { motion } from 'motion/react';
 import { CheckCircle2, FileText, SearchX } from 'lucide-react';
 import { EmptyState } from '../../components/feedback/EmptyState';
 import { ErrorState } from '../../components/feedback/ErrorState';
@@ -94,8 +95,19 @@ export function FeedList({
 
   return (
     <Stack spacing={2}>
-      {posts.map((post) => (
-        <PostCard key={post.id} post={post} />
+      {posts.map((post, index) => (
+        <motion.div
+          key={post.id}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.24,
+            delay: Math.min(index, 4) * 0.04,
+            ease: 'easeOut',
+          }}
+        >
+          <PostCard post={post} isTourTarget={index === 0} />
+        </motion.div>
       ))}
 
       {/* Infinite scroll sentinel */}

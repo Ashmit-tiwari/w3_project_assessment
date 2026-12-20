@@ -1,9 +1,11 @@
 import { Box, Button, Divider, Paper, Stack, Switch, Typography } from '@mui/material';
-import { LogOut, Moon, Sun } from 'lucide-react';
+import { Compass, LogOut, Moon, Sun } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { AppShell } from '../components/layout/AppShell';
+import { PageTransition } from '../components/common/PageTransition';
 import { SocialHeader } from '../components/layout/SocialHeader';
 import { APP_CONFIG, ROUTES } from '../config/constants';
+import { useTour } from '../features/tour/TourContext';
 import { useAuth } from '../providers/AuthContext';
 import { useAppTheme } from '../providers/ThemeContext';
 
@@ -11,37 +13,58 @@ export default function SettingsPage() {
   const navigate = useNavigate();
   const { user, isAuthenticated, logout } = useAuth();
   const { isDark, toggleTheme } = useAppTheme();
+  const { startTour } = useTour();
 
   return (
     <AppShell showFab={false}>
-      <Stack spacing={2}>
-        <SocialHeader title="Settings" showSearch={false} />
+      <PageTransition>
+        <Stack spacing={2}>
+          <SocialHeader title="Settings" showSearch={false} />
 
-        <Box sx={{ px: { xs: 2, md: 0 } }}>
-          <Stack spacing={2}>
-            <Paper sx={{ p: { xs: 2.5, sm: 3 }, borderRadius: 4 }}>
-              <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1.5 }}>
-                Appearance
-              </Typography>
-              <Stack direction="row" alignItems="center" justifyContent="space-between">
-                <Stack direction="row" spacing={1.5} alignItems="center">
-                  {isDark ? <Moon size={20} color="#FFB800" /> : <Sun size={20} color="#2563EB" />}
-                  <Box>
-                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                      Dark theme
-                    </Typography>
-                    <Typography variant="caption" color="text.secondary">
-                      {isDark ? 'Enabled (TaskPlanet-inspired navy)' : 'Disabled (Light theme active)'}
-                    </Typography>
-                  </Box>
+          <Box sx={{ px: { xs: 2, md: 0 } }}>
+            <Stack spacing={2}>
+              <Paper sx={{ p: { xs: 2.5, sm: 3 }, borderRadius: 4 }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1.5 }}>
+                  Appearance
+                </Typography>
+                <Stack direction="row" alignItems="center" justifyContent="space-between">
+                  <Stack direction="row" spacing={1.5} alignItems="center">
+                    {isDark ? <Moon size={20} color="#FFB800" /> : <Sun size={20} color="#2563EB" />}
+                    <Box>
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                        Dark theme
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {isDark ? 'Enabled (TaskPlanet-inspired navy)' : 'Disabled (Light theme active)'}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                  <Switch
+                    checked={isDark}
+                    onChange={toggleTheme}
+                    inputProps={{ 'aria-label': 'Toggle dark theme' }}
+                  />
                 </Stack>
-                <Switch
-                  checked={isDark}
-                  onChange={toggleTheme}
-                  inputProps={{ 'aria-label': 'Toggle dark theme' }}
-                />
-              </Stack>
-            </Paper>
+              </Paper>
+
+              <Paper sx={{ p: { xs: 2.5, sm: 3 }, borderRadius: 4 }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>
+                  Guided Tour
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 1.75 }}>
+                  Want a quick walkthrough of posting, filters, likes, comments, and navigation?
+                </Typography>
+                <Button
+                  variant="outlined"
+                  startIcon={<Compass size={16} />}
+                  onClick={() => {
+                    navigate(ROUTES.home);
+                    window.setTimeout(startTour, 250);
+                  }}
+                >
+                  Replay guided tour
+                </Button>
+              </Paper>
 
             <Paper sx={{ p: { xs: 2.5, sm: 3 }, borderRadius: 4 }}>
               <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1.5 }}>
@@ -98,6 +121,7 @@ export default function SettingsPage() {
           </Stack>
         </Box>
       </Stack>
+      </PageTransition>
     </AppShell>
   );
 }

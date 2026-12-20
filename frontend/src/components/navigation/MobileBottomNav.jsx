@@ -61,6 +61,7 @@ export function MobileBottomNav({ onCreateClick, showFab = true }) {
 
       <Box
         component="nav"
+        data-tour="nav"
         aria-label="Mobile navigation"
         sx={{
           display: { xs: 'grid', md: 'none' },

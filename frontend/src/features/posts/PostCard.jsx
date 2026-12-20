@@ -35,7 +35,7 @@ import { useDeletePostMutation, useToggleLikeMutation } from './usePostQueries';
 
 const LONG_TEXT_LIMIT = 260;
 
-export function PostCard({ post }) {
+export function PostCard({ post, isTourTarget = false }) {
   const navigate = useNavigate();
   const { user, isAuthenticated, openAuthPrompt } = useAuth();
 
@@ -111,14 +111,19 @@ export function PostCard({ post }) {
     <>
       <Paper
         component="article"
+        data-tour={isTourTarget ? 'post-card' : undefined}
         sx={{
           borderRadius: 4,
           bgcolor: 'background.paper',
           overflow: 'hidden',
-          transition: 'border-color 180ms ease',
+          transition: 'border-color 180ms ease, box-shadow 200ms ease',
           '&:hover': {
             borderColor: (theme) =>
-              theme.palette.mode === 'dark' ? '#323C54' : '#CBD5E1',
+              theme.palette.mode === 'dark' ? '#364361' : '#CBD5E1',
+            boxShadow: (theme) =>
+              theme.palette.mode === 'dark'
+                ? '0 8px 24px rgba(0, 0, 0, 0.22)'
+                : '0 8px 24px rgba(15, 23, 42, 0.06)',
           },
         }}
       >

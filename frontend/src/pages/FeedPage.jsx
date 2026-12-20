@@ -2,12 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Box, Stack } from '@mui/material';
 import { useSearchParams } from 'react-router-dom';
 import { AppShell } from '../components/layout/AppShell';
+import { PageTransition } from '../components/common/PageTransition';
 import { SocialHeader } from '../components/layout/SocialHeader';
 import { FEED_FILTERS } from '../config/constants';
 import { CreatePostCard } from '../features/posts/CreatePostCard';
 import { FeedList } from '../features/posts/FeedList';
 import { FilterBar } from '../features/posts/FilterBar';
 import { useFeedQuery } from '../features/posts/usePostQueries';
+import { WelcomeTourBanner } from '../features/tour/WelcomeTourBanner';
 import { useDebounce } from '../hooks/useDebounce';
 
 export default function FeedPage() {
@@ -48,34 +50,40 @@ export default function FeedPage() {
 
   return (
     <AppShell onCreateClick={focusComposer} loadedPostsCount={loadedPostsCount}>
-      <Stack spacing={2}>
-        <SocialHeader
-          title="Social"
-          showSearch
-          searchValue={searchInput}
-          onSearchChange={setSearchInput}
-          onSearchSubmit={() => feedQuery.refetch()}
-        />
-
-        <Box sx={{ px: { xs: 2, md: 0 } }}>
-          <CreatePostCard inputRef={composerRef} />
-        </Box>
-
-        <FilterBar activeFilter={activeFilter} onChange={setActiveFilter} />
-
-        <Box sx={{ px: { xs: 2, md: 0 } }}>
-          <FeedList
-            query={feedQuery}
-            searchQuery={debouncedSearch}
-            emptyTitle={activeFilter === 'mine' ? 'You have not posted yet' : 'No posts yet'}
-            emptyDescription={
-              activeFilter === 'mine'
-                ? 'Share your first text update or photo above!'
-                : 'Be the first to start a conversation on 3W Social.'
-            }
+      <PageTransition>
+        <Stack spacing={2}>
+          <SocialHeader
+            title="Social"
+            showSearch
+            searchValue={searchInput}
+            onSearchChange={setSearchInput}
+            onSearchSubmit={() => feedQuery.refetch()}
           />
-        </Box>
-      </Stack>
+
+          <Box sx={{ px: { xs: 2, md: 0 } }}>
+            <WelcomeTourBanner />
+          </Box>
+
+          <Box sx={{ px: { xs: 2, md: 0 } }}>
+            <CreatePostCard inputRef={composerRef} />
+          </Box>
+
+          <FilterBar activeFilter={activeFilter} onChange={setActiveFilter} />
+
+          <Box sx={{ px: { xs: 2, md: 0 } }}>
+            <FeedList
+              query={feedQuery}
+              searchQuery={debouncedSearch}
+              emptyTitle={activeFilter === 'mine' ? 'You have not posted yet' : 'No posts yet'}
+              emptyDescription={
+                activeFilter === 'mine'
+                  ? 'Share your first text update or photo above!'
+                  : 'Be the first to start a conversation on 3W Social.'
+              }
+            />
+          </Box>
+        </Stack>
+      </PageTransition>
     </AppShell>
   );
 }
