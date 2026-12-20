@@ -20,3 +20,9 @@ Render assigned https://threew-social-api.onrender.com to service 3w-social-api.
 ```
 
 Production origins configured on Render are https://3w-social-chi.vercel.app and https://3w-social-true19.vercel.app. Check GET /api/ready for JSON before testing login.
+
+## Deployment verification update
+
+**Render is live. Gemini can deploy the proxy now.** GET https://threew-social-api.onrender.com/api/ready returns 200 JSON. The same path on https://3w-social-chi.vercel.app currently returns HTML from the SPA fallback. Use the confirmed rewrite above, then redeploy main including f454eb0 or later. Check the response content type as well as HTTP status. The frontend needs no Render secrets.
+
+The production API passed registration, login and logout, two-user reactions, comments, profile totals, search, sorting, pagination, text and both image variants. Local browser tests passed with real accounts on Atlas. Full production browser verification is pending the proxy.

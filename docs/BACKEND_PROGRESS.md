@@ -9,3 +9,5 @@ Auth routes implemented. Vercel owner notified through frontend integration note
 Express ready against Atlas. Isolated MongoDB tests passed including concurrency and multipart validation. Storage adapter tested with a test double. Live Cloudinary credentials pending.
 
 Local desktop and mobile Atlas browser round trip passed with two fictional accounts. Render created in Singapore on free plan. Gemini owns Vercel rewrites.
+
+Render health and readiness passed. Two-user live API flow passed with real Cloudinary storage. MongoDB MCP confirmed only posts and users. Vercel needs the documented proxy before production UI tests.
