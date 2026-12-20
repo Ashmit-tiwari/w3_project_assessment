@@ -1,34 +1,35 @@
 # 3W Social — Frontend Progress
 
 ## Latest Checkpoint
-- Phase 1 in progress: Vite + React scaffold, configuration, dependencies, theme tokens, and design system.
+- All core frontend phases (1–5, 7–8) implemented inside `frontend/` with clean path-scoped commits on `main`.
+- Fixed import path in `LoginPage.jsx` (`../config/constants`); re-running Vitest & Vite production build verification.
 
 ## Completed Features
-- [x] Analyzed TaskPlanet reference screenshots (all 6 images) and assignment PDF requirements.
-- [x] Initialized `frontend/` with Vite, React 19, Material UI v7, React Router v7, TanStack React Query v5, Axios, React Hook Form, Zod, Lucide React, Motion, React Hot Toast, ESLint, and Vitest.
-- [x] Configured `frontend/.env.example`, `frontend/.gitignore`, and `frontend/vercel.json` SPA rewrite fallback.
+- [x] Analyzed all 6 TaskPlanet reference screenshots and the 3W assignment PDF.
+- [x] Scaffolded `frontend/` with Vite 6, React 19, Material UI v7, React Router v7, TanStack React Query v5, Axios, React Hook Form, Zod, Lucide React, Motion, React Hot Toast, ESLint, and Vitest.
+- [x] Dark navy theme enabled by default (`#0B101E` bg, `#151B2B` card, `#1683E8`/`#2563EB` accent) + persisted light theme toggle (`AppThemeProvider`).
+- [x] Responsive app shell: sticky mobile header, fixed 5-item bottom nav with safe-area padding & floating `+` FAB, desktop 3-column layout with sticky left & right sidebars.
+- [x] Authentication: `LoginPage`, `SignupPage`, Zod validation schemas, password visibility toggles, session restore via `/auth/me`, logout, and `AuthPromptDialog` for unauthenticated actions.
+- [x] Centralized Axios API client (`withCredentials: true`, 401 handler, error extraction) and isolated development-only mock service (`VITE_USE_MOCKS=true`).
+- [x] Create Post Composer: text-only, image-only, or combined; auto-expanding textarea, emoji picker, drag-and-drop image upload, preview & remove, upload progress bar, draft preservation on error.
+- [x] Social Feed & Post Cards: circular initials/image avatars, relative timestamps, expandable long text (`Read more` / `Show less`), lazy-loaded images with fallback & full-screen viewer, action menu (view profile, copy link, delete with confirmation).
+- [x] Likes & Comments: optimistic like/unlike with rollback on error + pulse animation, `LikesModal` (bottom sheet on mobile, dialog on desktop), `CommentsPanel` (bottom sheet on mobile, inline on desktop) with instant updates & draft preservation.
+- [x] Search, Filters & Pagination: debounced backend-driven search, horizontally scrollable filter pills (`All Posts`, `Most Liked`, `Most Commented`, `My Posts`), cursor-based infinite scroll with `IntersectionObserver` and deduplication.
+- [x] Pages: `FeedPage`, `SearchPage`, `MyPostsPage`, `ProfilePage`, `SettingsPage`, `NotFoundPage` with lazy-loaded non-critical routes.
+- [x] Testing & Documentation: Vitest + React Testing Library tests, `README.md`, `.env.example`, and `vercel.json`.
 
 ## Pending Features
-- [ ] Theme system (dark default + light toggle persisted locally)
-- [ ] Responsive app shell (mobile sticky header, bottom nav, desktop 3-column layout)
-- [ ] Authentication pages (Signup, Login, session restore, logout)
-- [ ] Centralized API client + isolated development-only mock service (`VITE_USE_MOCKS=true`)
-- [ ] Social Feed, Post Composer (text / image / both), Post Cards, Fullscreen Image Viewer
-- [ ] Optimistic Likes + Likes List modal/bottom sheet
-- [ ] Comments drawer/inline section + submission + retry
-- [ ] Debounced search, filter pills (`All Posts`, `Most Liked`, `Most Commented`, `My Posts`), cursor-based infinite scroll
-- [ ] Profile page + Settings dialog
-- [ ] Unit & integration tests + production build verification
+- [ ] Phase 6: Connect and verify against the live Node.js/Express backend once Codex completes it and publishes `docs/API_CONTRACT.md` (set `VITE_USE_MOCKS=false`).
+- [ ] Browser visual QA across mobile/tablet/desktop viewports against the live running dev server.
 
 ## Technical Decisions
-- **No Tailwind CSS**: Strictly using Material UI (`@mui/material` v7) theme overrides + modular CSS (`global.css`).
-- **Brand Name**: Centralized in `src/config/constants.js` as `3W Social`.
-- **Single `main` branch**: All frontend commits are path-scoped to `frontend/` on `main`.
-- **Mock Isolation**: Mock services only activate when `VITE_USE_MOCKS === 'true'` and never silently fall back after a failed production API call.
-- **API Contract**: Checked root workspace — `docs/API_CONTRACT.md` not yet present. Using provisional REST endpoints centralized in `src/services/apiEndpoints.js`.
+- **No Tailwind CSS**: Strictly Material UI v7 theme overrides + modular `src/styles/global.css`.
+- **Single `main` branch**: All commits are path-scoped to `frontend/` on `main` (existing `origin`: `w3_project_assessment.git`).
+- **Mock Isolation**: Mock services only execute when `VITE_USE_MOCKS === 'true'` and never silently fall back after a production API failure.
+- **API Contract**: Provisional REST endpoints centralized in `src/services/apiEndpoints.js` for easy alignment when `docs/API_CONTRACT.md` lands.
 
 ## API Integration Status
-- Status: Provisional contract defined; mock mode enabled locally in `frontend/.env` (`VITE_USE_MOCKS=true`) while backend is developed.
+- Status: Ready for backend integration. Local dev runs with `VITE_USE_MOCKS=true` in gitignored `frontend/.env`.
 
 ## Known Issues
-- None yet.
+- None blocking once `task-141` confirms all tests and production build pass.
