@@ -5,7 +5,7 @@
   - Design tokens & typography aligned (`#F8FAFC`, `#9CA5B8`, `#7D879C`, `#35405A`, `#3482FF`), spacing/radii/z-index CSS variables, inline FOUC theme guard in `index.html`, and `100dvh` dynamic viewport CSS.
   - Mobile-first polish: `42–44px` touch targets in `SocialHeader`, `"Search users and posts..."` placeholder, active top indicator bar in `MobileBottomNav`, and `overflowY: auto` + `100dvh` in `DesktopSidebar`.
   - Composer & Card polish: clipboard image paste + replace image button in `CreatePostCard`, `decoding="async"` & inline engagement counts in `PostCard`, bottom-sheet drag handles + safe-area padding in `CommentsPanel` & `LikesModal`, and gradient header band in `ProfilePage`.
-- Vercel project `3w-social` (`prj_8FOWEAPPGhFArMJcK6uOGdvmejkM`) is **LIVE (`READY`)** at **https://3w-social-chi.vercel.app** (`dpl_AZ9hQJ9qehSAQ2DJGk28wzhtcYpH`). See `frontend/DEPLOYMENT_STATUS.md` for full details and Codex CORS origins.
+- Vercel production deployment `dpl_HaAZkAdTeKg5CmcVNMGiJkVhFMB5` is **LIVE (`READY`)** at **https://3w-social-chi.vercel.app** with `/api/:path*` proxied to `https://threew-social-api.onrender.com/api/:path*`, `VITE_API_BASE_URL=/api`, and `VITE_USE_MOCKS=false`. Verified `200 OK` JSON on `/api/health`, `/api/ready`, and `/api/posts?limit=5`, plus `200 OK` HTML on `/login`.
 - All checks green: ESLint `0` errors/`0` warnings, Vitest **8/8 files (14/14 tests)**, Vite production build succeeded (`dist/`).
 
 ## Completed Features
