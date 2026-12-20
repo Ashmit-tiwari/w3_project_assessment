@@ -20,8 +20,17 @@ Gemini owns the existing [production site](https://3w-social-chi.vercel.app) and
 | Local React desktop and mobile two-user browser flow | PASS |
 | Direct Render API registration, cookie validation, logout, login, owner checks | PASS |
 | Direct Render two-user likes, unlike, comments, profiles, ranking, search, 10 + 2 pagination | PASS |
-| Vercel proxy | BLOCKED. The live API paths returned HTML at last check |
-| Production browser sessions via Vercel | NOT RUN until proxy is live |
+| Vercel proxy | PASS. Health, readiness and posts returned HTTP 200 JSON |
+| Production browser sessions via Vercel | PASS. Two separate browser contexts retained secure HTTP-only sessions after refresh |
+
+## Production walkthrough
+
+Tested the [primary Vercel deployment](https://3w-social-chi.vercel.app) from commit `5ce793a` using Playwright. Both browser contexts used the production /api path. The checks ran in separate passes.
+
+- At a 1280 px desktop width, a new account published a text post. At a 390 px mobile width, a second account liked it and added a comment. Reloading confirmed the reaction, the liker’s username and the comment. Unlike succeeded. A non-owner deletion returned 403 and the owner deleted the post.
+- Logout invalidated the session. The current-user endpoint returned 401 and the login form restored access.
+- The composer published image-only and captioned posts. Cloudinary served the uploaded images over HTTPS. After a test-runner interruption and a cleanup request error, a separate captioned upload and deletion through the post menu returned 201 and 200 respectively.
+- A signed-out mobile visitor searched for a unique test term and scrolled from ten results to the last two. The author’s public profile loaded.
 
 Generated test records and images were scoped to dedicated fictional accounts and cleaned up. No internship submission was made.
 

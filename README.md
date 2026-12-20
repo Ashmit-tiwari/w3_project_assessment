@@ -4,7 +4,7 @@ A React and Express social feed built for the 3W internship assignment. Visitors
 
 [Frontend](https://3w-social-chi.vercel.app) · [API health](https://threew-social-api.onrender.com/api/health) · [Database readiness](https://threew-social-api.onrender.com/api/ready)
 
-The Render API is live. Production frontend integration requires the [Vercel proxy](docs/FRONTEND_INTEGRATION.md). Check the [deployment record](docs/DEPLOYMENT.md) before evaluating the hosted UI.
+The deployed frontend reaches Render through a [same-origin Vercel proxy](docs/FRONTEND_INTEGRATION.md). The [deployment record](docs/DEPLOYMENT.md) covers the two-account browser walkthrough and API checks.
 
 ## Run locally
 
