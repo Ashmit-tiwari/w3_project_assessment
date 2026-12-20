@@ -1,7 +1,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MotionConfig } from 'motion/react';
 import { Toaster } from 'react-hot-toast';
 import { BrowserRouter } from 'react-router-dom';
 import { AuthPromptDialog } from './components/feedback/AuthPromptDialog';
+import { GuidedTour } from './features/tour/GuidedTour';
+import { TourProvider } from './features/tour/TourContext';
 import { AuthProvider } from './providers/AuthContext';
 import { AppThemeProvider, useAppTheme } from './providers/ThemeContext';
 import { AppRouter } from './routes/AppRouter';
@@ -37,16 +40,21 @@ function ThemedToaster() {
 
 export default function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <AppThemeProvider>
-        <BrowserRouter>
-          <AuthProvider>
-            <AppRouter />
-            <AuthPromptDialog />
-            <ThemedToaster />
-          </AuthProvider>
-        </BrowserRouter>
-      </AppThemeProvider>
-    </QueryClientProvider>
+    <MotionConfig reducedMotion="user">
+      <QueryClientProvider client={queryClient}>
+        <AppThemeProvider>
+          <BrowserRouter>
+            <AuthProvider>
+              <TourProvider>
+                <AppRouter />
+                <AuthPromptDialog />
+                <GuidedTour />
+                <ThemedToaster />
+              </TourProvider>
+            </AuthProvider>
+          </BrowserRouter>
+        </AppThemeProvider>
+      </QueryClientProvider>
+    </MotionConfig>
   );
 }
