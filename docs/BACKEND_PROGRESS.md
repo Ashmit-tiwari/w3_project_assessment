@@ -13,3 +13,5 @@ Local desktop and mobile Atlas browser round trip passed with two fictional acco
 Render health and readiness passed. Two-user live API flow passed with real Cloudinary storage. MongoDB MCP confirmed only posts and users. Vercel needs the documented proxy before production UI tests.
 
 Local browser image-only and combined composer checks passed. API response guard and cookie tests passed. Frontend build and lint passed.
+
+Guest search, infinite scroll, public profile, and both image composer variants passed in Playwright. Test cleanup confirmed zero remaining users and posts. Direct API healthy, Vercel still serving SPA HTML for API paths.
