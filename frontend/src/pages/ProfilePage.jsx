@@ -332,11 +332,11 @@ export default function ProfilePage() {
                                   bottom: 0,
                                   width: 30,
                                   height: 30,
-                                  bgcolor: '#7040D8',
+                                  bgcolor: 'var(--app-primary)',
                                   color: '#FFFFFF',
                                   border: '2px solid',
                                   borderColor: 'background.paper',
-                                  '&:hover': { bgcolor: '#5E31BF' },
+                                  '&:hover': { bgcolor: 'var(--app-primary-strong)' },
                                 }}
                               >
                                 <Camera size={14} />
@@ -364,7 +364,7 @@ export default function ProfilePage() {
                           size="small"
                           startIcon={<Edit3 size={15} />}
                           onClick={openEditor}
-                          sx={{ borderRadius: '10px', bgcolor: '#7040D8', '&:hover': { bgcolor: '#5E31BF' } }}
+                          sx={{ borderRadius: '10px', bgcolor: 'var(--app-primary)', '&:hover': { bgcolor: 'var(--app-primary-strong)' } }}
                         >
                           Edit profile
                         </Button>
@@ -424,7 +424,7 @@ export default function ProfilePage() {
                             variant="contained"
                             startIcon={<Check size={14} />}
                             onClick={handleSavePendingAvatar}
-                            sx={{ borderRadius: '8px', bgcolor: '#7040D8', '&:hover': { bgcolor: '#5E31BF' } }}
+                            sx={{ borderRadius: '8px', bgcolor: 'var(--app-primary)', '&:hover': { bgcolor: 'var(--app-primary-strong)' } }}
                           >
                             Save photo
                           </Button>
@@ -800,7 +800,7 @@ export default function ProfilePage() {
             <Button variant="outlined" onClick={() => setEditOpen(false)}>
               Cancel
             </Button>
-            <Button type="submit" variant="contained" sx={{ bgcolor: '#7040D8', '&:hover': { bgcolor: '#5E31BF' } }}>
+            <Button type="submit" variant="contained" sx={{ bgcolor: 'var(--app-primary)', '&:hover': { bgcolor: 'var(--app-primary-strong)' } }}>
               Save changes
             </Button>
           </DialogActions>

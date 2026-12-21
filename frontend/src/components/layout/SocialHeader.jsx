@@ -29,6 +29,7 @@ import { ROUTES } from '../../config/constants';
 import { useTour } from '../../features/tour/TourContext';
 import { useAuth } from '../../providers/AuthContext';
 import { useAppTheme } from '../../providers/ThemeContext';
+import { ThemePicker } from '../common/ThemePicker';
 import { UserAvatar } from '../common/UserAvatar';
 
 export function SocialHeader({
@@ -130,6 +131,8 @@ export function SocialHeader({
               <HelpCircle size={20} />
             </IconButton>
           </Tooltip>
+
+          <ThemePicker size={40} />
 
           <Tooltip title={`Switch to ${isDark ? 'light' : 'dark'} mode`}>
             <IconButton

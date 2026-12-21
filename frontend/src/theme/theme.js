@@ -1,4 +1,5 @@
 import { createTheme } from '@mui/material/styles';
+import { DEFAULT_PALETTE_ID, getPalette } from './palettes';
 
 const sharedTypography = {
   fontFamily: '"Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
@@ -12,82 +13,47 @@ const sharedTypography = {
   button: { textTransform: 'none', fontWeight: 500, letterSpacing: '0' },
 };
 
-export function createAppTheme(mode = 'dark') {
+export function createAppTheme(mode = 'dark', paletteId = DEFAULT_PALETTE_ID) {
   const isDark = mode === 'dark';
+  const def = getPalette(paletteId);
+  const t = isDark ? def.dark : def.light;
 
-  const palette = isDark
-    ? {
-        mode: 'dark',
-        primary: {
-          main: '#7040D8',
-          light: '#A78BFA',
-          dark: '#5E31BF',
-          contrastText: '#FFFFFF',
-        },
-        secondary: {
-          main: '#22D3EE',
-          contrastText: '#101012',
-        },
-        background: {
-          default: '#101012',
-          paper: '#1C1C20',
-        },
-        surface: {
-          header: '#161618',
-          sidebar: '#141416',
-          elevated: '#222227',
-          input: '#26262B',
-          hover: '#242429',
-          selected: '#29233D',
-        },
-        text: {
-          primary: '#F5F5F7',
-          secondary: '#A1A1AA',
-          disabled: '#6B6B75',
-        },
-        divider: '#323238',
-        success: { main: '#34D399' },
-        warning: { main: '#FBBF24' },
-        error: { main: '#F87171' },
-        liked: '#FB7185',
-        link: '#22D3EE',
-      }
-    : {
-        mode: 'light',
-        primary: {
-          main: '#7040D8',
-          light: '#6D28D9',
-          dark: '#5E31BF',
-          contrastText: '#FFFFFF',
-        },
-        secondary: {
-          main: '#08758A',
-          contrastText: '#FFFFFF',
-        },
-        background: {
-          default: '#F3F2EF',
-          paper: '#FFFFFF',
-        },
-        surface: {
-          header: '#FFFEFC',
-          sidebar: '#F9F8F6',
-          elevated: '#F5F4F1',
-          input: '#EFEEEB',
-          hover: '#ECEBE7',
-          selected: '#EDE7FA',
-        },
-        text: {
-          primary: '#18181B',
-          secondary: '#64646E',
-          disabled: '#9A9AA3',
-        },
-        divider: '#E2E0DC',
-        success: { main: '#047857' },
-        warning: { main: '#B45309' },
-        error: { main: '#DC2626' },
-        liked: '#E11D48',
-        link: '#08758A',
-      };
+  const palette = {
+    mode: isDark ? 'dark' : 'light',
+    primary: {
+      main: t.primary,
+      light: t.accent,
+      dark: t.primaryStrong,
+      contrastText: '#FFFFFF',
+    },
+    secondary: {
+      main: t.link,
+      contrastText: isDark ? '#101012' : '#FFFFFF',
+    },
+    background: {
+      default: t.bg,
+      paper: t.surface,
+    },
+    surface: {
+      header: t.header,
+      sidebar: t.sidebar,
+      elevated: t.elevated,
+      input: t.input,
+      hover: t.hover,
+      selected: t.selectedNav,
+    },
+    text: {
+      primary: t.text,
+      secondary: t.textSecondary,
+      disabled: t.textDisabled,
+    },
+    divider: t.border,
+    success: { main: t.success },
+    warning: { main: isDark ? '#FBBF24' : '#B45309' },
+    error: { main: isDark ? '#F87171' : '#DC2626' },
+    liked: t.liked,
+    link: t.link,
+  };
 
   return createTheme({
     palette,
@@ -99,8 +65,8 @@ export function createAppTheme(mode = 'dark') {
       MuiCssBaseline: {
         styleOverrides: {
           body: {
-            backgroundColor: palette.background.default,
-            color: palette.text.primary,
+            backgroundColor: t.bg,
+            color: t.text,
           },
         },
       },
@@ -109,9 +75,10 @@ export function createAppTheme(mode = 'dark') {
         styleOverrides: {
           root: {
             backgroundImage: 'none',
-            border: `1px solid ${palette.divider}`,
+            border: `1px solid ${t.border}`,
             borderRadius: '14px',
             boxShadow: isDark ? 'none' : '0 1px 3px rgba(24, 24, 27, 0.04)',
+            transition: 'background-color 280ms ease, border-color 280ms ease, color 280ms ease',
           },
         },
       },
@@ -122,24 +89,24 @@ export function createAppTheme(mode = 'dark') {
             borderRadius: '12px',
             paddingLeft: 18,
             paddingRight: 18,
-            transition: 'background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease',
+            transition: 'background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 120ms ease',
             '&:active': { transform: 'scale(0.98)' },
             '&:focus-visible': {
-              outline: `2px solid ${palette.primary.light}`,
+              outline: `2px solid ${t.accent}`,
               outlineOffset: 2,
             },
           },
           containedPrimary: {
-            backgroundColor: '#7040D8',
+            backgroundColor: t.primary,
             color: '#FFFFFF',
-            '&:hover': { backgroundColor: '#5E31BF' },
+            '&:hover': { backgroundColor: t.primaryStrong },
           },
           outlined: {
-            borderColor: palette.divider,
-            color: palette.text.primary,
+            borderColor: t.border,
+            color: t.text,
             '&:hover': {
-              borderColor: palette.primary.light,
-              backgroundColor: palette.surface.hover,
+              borderColor: t.accent,
+              backgroundColor: t.hover,
             },
           },
         },
@@ -147,9 +114,9 @@ export function createAppTheme(mode = 'dark') {
       MuiIconButton: {
         styleOverrides: {
           root: {
-            transition: 'background-color 160ms ease, color 160ms ease',
+            transition: 'background-color 200ms ease, color 200ms ease',
             '&:focus-visible': {
-              outline: `2px solid ${palette.primary.light}`,
+              outline: `2px solid ${t.accent}`,
               outlineOffset: 2,
             },
           },
@@ -159,8 +126,8 @@ export function createAppTheme(mode = 'dark') {
         styleOverrides: {
           paper: {
             borderRadius: '16px',
-            border: `1px solid ${palette.divider}`,
-            backgroundColor: palette.background.paper,
+            border: `1px solid ${t.border}`,
+            backgroundColor: t.surface,
             boxShadow: isDark
               ? '0 20px 56px rgba(0, 0, 0, 0.55)'
               : '0 20px 48px rgba(24, 24, 27, 0.12)',
@@ -171,11 +138,23 @@ export function createAppTheme(mode = 'dark') {
         styleOverrides: {
           paper: {
             borderRadius: '12px',
-            border: `1px solid ${palette.divider}`,
-            backgroundColor: palette.surface.elevated,
+            border: `1px solid ${t.border}`,
+            backgroundColor: t.elevated,
             boxShadow: isDark
               ? '0 12px 32px rgba(0, 0, 0, 0.45)'
               : '0 8px 24px rgba(24, 24, 27, 0.08)',
+          },
+        },
+      },
+      MuiPopover: {
+        styleOverrides: {
+          paper: {
+            borderRadius: '16px',
+            border: `1px solid ${t.border}`,
+            backgroundColor: t.elevated,
+            boxShadow: isDark
+              ? '0 18px 48px rgba(0, 0, 0, 0.55)'
+              : '0 16px 40px rgba(24, 24, 27, 0.12)',
           },
         },
       },
@@ -189,13 +168,11 @@ export function createAppTheme(mode = 'dark') {
           root: {
             '& .MuiOutlinedInput-root': {
               borderRadius: '12px',
-              backgroundColor: palette.surface.input,
-              '& fieldset': { borderColor: palette.divider },
-              '&:hover fieldset': {
-                borderColor: isDark ? '#43434C' : '#CECBC4',
-              },
+              backgroundColor: t.input,
+              '& fieldset': { borderColor: t.border },
+              '&:hover fieldset': { borderColor: t.borderStrong },
               '&.Mui-focused fieldset': {
-                borderColor: palette.primary.light,
+                borderColor: t.accent,
                 borderWidth: 1.5,
               },
             },

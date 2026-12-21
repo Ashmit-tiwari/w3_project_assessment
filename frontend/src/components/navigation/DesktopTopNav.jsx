@@ -30,6 +30,7 @@ import { ROUTES } from '../../config/constants';
 import { useTour } from '../../features/tour/TourContext';
 import { useAuth } from '../../providers/AuthContext';
 import { useAppTheme } from '../../providers/ThemeContext';
+import { ThemePicker } from '../common/ThemePicker';
 import { UserAvatar } from '../common/UserAvatar';
 
 /**
@@ -235,6 +236,8 @@ export function DesktopTopNav({ searchValue = '', onSearchChange, onSearchSubmit
             </IconButton>
           </Tooltip>
 
+          <ThemePicker size={40} />
+
           <Tooltip title={`Switch to ${isDark ? 'light' : 'dark'} mode`}>
             <IconButton
               onClick={toggleTheme}
@@ -333,8 +336,8 @@ export function DesktopTopNav({ searchValue = '', onSearchChange, onSearchSubmit
                 py: 0.8,
                 borderRadius: '10px',
                 fontWeight: 500,
-                bgcolor: '#7040D8',
-                '&:hover': { bgcolor: '#5E31BF' },
+                bgcolor: 'var(--app-primary)',
+                '&:hover': { bgcolor: 'var(--app-primary-strong)' },
               }}
             >
               Log in

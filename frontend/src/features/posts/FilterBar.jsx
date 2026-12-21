@@ -3,7 +3,6 @@ import { Box, ButtonBase } from '@mui/material';
 import { motion } from 'motion/react';
 import { FEED_FILTERS } from '../../config/constants';
 import { useAuth } from '../../providers/AuthContext';
-import { useAppTheme } from '../../providers/ThemeContext';
 
 const TAB_LABELS = {
   all: 'Latest',
@@ -18,7 +17,6 @@ const TAB_LABELS = {
  */
 export function FilterBar({ activeFilter, onChange }) {
   const { isAuthenticated, openAuthPrompt } = useAuth();
-  const { isDark } = useAppTheme();
   const scrollRef = useRef(null);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
@@ -98,7 +96,7 @@ export function FilterBar({ activeFilter, onChange }) {
                     bottom: 0,
                     height: 2.5,
                     borderRadius: 999,
-                    background: isDark ? '#A78BFA' : '#6D28D9',
+                    background: 'var(--app-primary-accent)',
                   }}
                 />
               )}

@@ -274,9 +274,9 @@ export function DesktopCommentsPanel({ post, onClose }) {
               width: 40,
               height: 40,
               borderRadius: '12px',
-              bgcolor: text.trim() ? '#7040D8' : 'var(--app-input-bg)',
+              bgcolor: text.trim() ? 'var(--app-primary)' : 'var(--app-input-bg)',
               color: text.trim() ? '#FFFFFF' : 'text.disabled',
-              '&:hover': { bgcolor: text.trim() ? '#5E31BF' : undefined },
+              '&:hover': { bgcolor: text.trim() ? 'var(--app-primary-strong)' : undefined },
             }}
           >
             {createMutation.isPending ? <CircularProgress size={16} color="inherit" /> : <Send size={17} />}

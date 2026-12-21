@@ -141,8 +141,8 @@ export function GuestAuthGate() {
                     height: 46,
                     borderRadius: '12px',
                     fontWeight: 500,
-                    bgcolor: '#7040D8',
-                    '&:hover': { bgcolor: '#5E31BF' },
+                    bgcolor: 'var(--app-primary)',
+                    '&:hover': { bgcolor: 'var(--app-primary-strong)' },
                   }}
                 >
                   Log in

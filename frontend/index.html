@@ -22,7 +22,9 @@
         try {
           var mode = localStorage.getItem('3w-social-theme');
           var theme = mode === 'light' ? 'light' : 'dark';
+          var palette = localStorage.getItem('3w-social-palette') || 'graphite';
           document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.setAttribute('data-palette', palette);
           document.documentElement.style.backgroundColor = theme === 'light' ? '#F3F2EF' : '#101012';
         } catch (e) {}
       })();

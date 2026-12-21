@@ -336,9 +336,9 @@ export function CreatePostCard({ inputRef: externalRef, onPostCreated }) {
             px: 2.25,
             borderRadius: '10px',
             fontWeight: 500,
-            bgcolor: '#7040D8',
+            bgcolor: 'var(--app-primary)',
             color: '#FFFFFF',
-            '&:hover': { bgcolor: '#5E31BF' },
+            '&:hover': { bgcolor: 'var(--app-primary-strong)' },
             '&.Mui-disabled': {
               bgcolor: 'var(--app-input-bg)',
               color: 'text.disabled',

@@ -11,7 +11,6 @@ import {
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ROUTES } from '../../config/constants';
 import { useAuth } from '../../providers/AuthContext';
-import { useAppTheme } from '../../providers/ThemeContext';
 import { UserAvatar } from '../common/UserAvatar';
 
 /**
@@ -21,7 +20,6 @@ export function DesktopLeftRail({ onCreateClick }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, isAuthenticated, openAuthPrompt } = useAuth();
-  const { isDark } = useAppTheme();
 
   const navItems = [
     { label: 'Feed', icon: Home, path: ROUTES.home },
@@ -162,7 +160,7 @@ export function DesktopLeftRail({ onCreateClick }) {
                 size={20}
                 strokeWidth={active ? 2.1 : 1.8}
                 style={{
-                  color: active ? (isDark ? '#A78BFA' : '#6D28D9') : 'currentColor',
+                  color: active ? 'var(--app-primary-accent)' : 'currentColor',
                   flexShrink: 0,
                 }}
               />
@@ -190,9 +188,9 @@ export function DesktopLeftRail({ onCreateClick }) {
           borderRadius: '12px',
           fontSize: '0.94rem',
           fontWeight: 500,
-          bgcolor: '#7040D8',
+          bgcolor: 'var(--app-primary)',
           color: '#FFFFFF',
-          '&:hover': { bgcolor: '#5E31BF' },
+          '&:hover': { bgcolor: 'var(--app-primary-strong)' },
         }}
       >
         Create post
