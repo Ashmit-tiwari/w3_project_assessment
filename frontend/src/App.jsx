@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MotionConfig } from 'motion/react';
 import { Toaster } from 'react-hot-toast';
 import { BrowserRouter } from 'react-router-dom';
+import { StartupSplash } from './components/common/StartupSplash';
 import { AuthPromptDialog } from './components/feedback/AuthPromptDialog';
 import { GuidedTour } from './features/tour/GuidedTour';
 import { TourProvider } from './features/tour/TourContext';
@@ -50,6 +51,7 @@ export default function App() {
                 <AuthPromptDialog />
                 <GuidedTour />
                 <ThemedToaster />
+                <StartupSplash />
               </TourProvider>
             </AuthProvider>
           </BrowserRouter>
