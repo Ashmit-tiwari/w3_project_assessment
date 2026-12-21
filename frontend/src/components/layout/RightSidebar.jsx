@@ -24,7 +24,8 @@ export function RightSidebar({ loadedPostsCount = 0, recentAuthors = [] }) {
         width: 268,
         flexShrink: 0,
         position: 'sticky',
-        top: 76,
+        top: 68,
+        bgcolor: 'var(--app-sidebar)',
       }}
     >
       <Paper sx={{ p: 2, borderRadius: '16px' }}>

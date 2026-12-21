@@ -40,7 +40,7 @@ export function FilterBar({ activeFilter, onChange }) {
       sx={{
         position: 'relative',
         borderBottom: '1px solid',
-        borderColor: isDark ? '#202C3E' : '#E2E8F0',
+        borderColor: 'var(--app-divider)',
       }}
     >
       <Box
@@ -98,7 +98,7 @@ export function FilterBar({ activeFilter, onChange }) {
                     bottom: 0,
                     height: 2.5,
                     borderRadius: 999,
-                    background: '#1595FF',
+                    background: isDark ? '#A78BFA' : '#6D28D9',
                   }}
                 />
               )}

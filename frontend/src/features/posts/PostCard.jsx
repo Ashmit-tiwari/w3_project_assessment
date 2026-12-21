@@ -120,12 +120,11 @@ export function PostCard({
         sx={{
           borderRadius: '16px',
           bgcolor: 'background.paper',
-          borderColor: isSelected ? '#1595FF' : 'divider',
+          borderColor: isSelected ? 'var(--app-primary-accent)' : 'divider',
           overflow: 'hidden',
           transition: 'border-color 160ms ease',
           '&:hover': {
-            borderColor: isSelected ? '#1595FF' : (theme) =>
-              theme.palette.mode === 'dark' ? '#3C4B61' : '#CBD5E1',
+            borderColor: isSelected ? 'var(--app-primary-accent)' : 'var(--app-border-strong)',
           },
         }}
       >
@@ -315,8 +314,8 @@ export function PostCard({
               startIcon={
                 <Heart
                   size={19}
-                  fill={post.isLiked ? '#FF5B9D' : 'none'}
-                  color={post.isLiked ? '#FF5B9D' : 'currentColor'}
+                  fill={post.isLiked ? 'var(--app-liked)' : 'none'}
+                  color={post.isLiked ? 'var(--app-liked)' : 'currentColor'}
                   className={popping ? 'like-pop' : ''}
                 />
               }
@@ -325,10 +324,10 @@ export function PostCard({
                 py: 0.7,
                 minWidth: 'auto',
                 borderRadius: '10px',
-                color: post.isLiked ? '#FF5B9D' : 'text.secondary',
-                fontWeight: post.isLiked ? 700 : 500,
+                color: post.isLiked ? 'var(--app-liked)' : 'text.secondary',
+                fontWeight: post.isLiked ? 600 : 500,
                 '&:hover': {
-                  bgcolor: post.isLiked ? 'rgba(255, 91, 157, 0.12)' : 'action.hover',
+                  bgcolor: post.isLiked ? 'rgba(251, 113, 133, 0.12)' : 'action.hover',
                 },
               }}
             >
@@ -348,7 +347,7 @@ export function PostCard({
               startIcon={
                 <MessageCircle
                   size={19}
-                  color={isSelected || commentsOpen ? '#1595FF' : 'currentColor'}
+                  color={isSelected || commentsOpen ? 'var(--app-primary-accent)' : 'currentColor'}
                 />
               }
               sx={{
@@ -356,9 +355,9 @@ export function PostCard({
                 py: 0.7,
                 minWidth: 'auto',
                 borderRadius: '10px',
-                color: isSelected || commentsOpen ? '#1595FF' : 'text.secondary',
-                fontWeight: isSelected || commentsOpen ? 700 : 500,
-                bgcolor: isSelected ? 'rgba(21, 149, 255, 0.12)' : 'transparent',
+                color: isSelected || commentsOpen ? 'var(--app-primary-accent)' : 'text.secondary',
+                fontWeight: isSelected || commentsOpen ? 600 : 500,
+                bgcolor: isSelected ? 'var(--app-selected-nav)' : 'transparent',
                 '&:hover': { bgcolor: 'action.hover' },
               }}
             >

@@ -51,6 +51,7 @@ export function DesktopLeftRail({ onCreateClick }) {
         top: 68,
         pt: 2.5,
         gap: 2,
+        bgcolor: 'var(--app-sidebar)',
       }}
     >
       {/* Top User Identity */}
@@ -65,7 +66,7 @@ export function DesktopLeftRail({ onCreateClick }) {
             py: 0.75,
             borderRadius: '12px',
             cursor: 'pointer',
-            '&:hover': { bgcolor: isDark ? '#1A2639' : '#E8EEF6' },
+            '&:hover': { bgcolor: 'var(--app-hover)' },
           }}
         >
           <UserAvatar userId={user.id} username={user.username} src={user.avatarUrl} size={48} />
@@ -118,7 +119,7 @@ export function DesktopLeftRail({ onCreateClick }) {
           pb: 1.5,
           borderTop: '1px solid',
           borderBottom: '1px solid',
-          borderColor: isDark ? '#223047' : '#E2E8F0',
+          borderColor: 'var(--app-divider)',
         }}
       >
         {navItems.map((item) => {
@@ -143,33 +144,25 @@ export function DesktopLeftRail({ onCreateClick }) {
                 justifyContent: 'flex-start',
                 gap: 1.5,
                 bgcolor: active
-                  ? isDark
-                    ? '#0C315C'
-                    : '#DBEAFE'
+                  ? 'var(--app-selected-nav)'
                   : 'transparent',
                 color: active
-                  ? isDark
-                    ? '#F6F8FC'
-                    : '#0F172A'
+                  ? 'var(--app-text)'
                   : 'text.secondary',
                 transition: 'background-color 150ms ease, color 150ms ease',
                 '&:hover': {
                   bgcolor: active
-                    ? isDark
-                      ? '#0C315C'
-                      : '#DBEAFE'
-                    : isDark
-                    ? '#1A2639'
-                    : '#E8EEF6',
+                    ? 'var(--app-selected-nav)'
+                    : 'var(--app-hover)',
                   color: 'text.primary',
                 },
               }}
             >
               <Icon
                 size={20}
-                strokeWidth={active ? 2.2 : 1.85}
+                strokeWidth={active ? 2.1 : 1.8}
                 style={{
-                  color: active ? '#1595FF' : 'currentColor',
+                  color: active ? (isDark ? '#A78BFA' : '#6D28D9') : 'currentColor',
                   flexShrink: 0,
                 }}
               />
@@ -196,10 +189,10 @@ export function DesktopLeftRail({ onCreateClick }) {
           height: 46,
           borderRadius: '12px',
           fontSize: '0.94rem',
-          fontWeight: 600,
-          bgcolor: '#007BFF',
+          fontWeight: 500,
+          bgcolor: '#7040D8',
           color: '#FFFFFF',
-          '&:hover': { bgcolor: '#0066D6' },
+          '&:hover': { bgcolor: '#5E31BF' },
         }}
       >
         Create post

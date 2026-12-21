@@ -81,7 +81,7 @@ export function LikesModal({ postId, open, onClose }) {
   const header = (
     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 2.5, py: 1.75, borderBottom: '1px solid', borderColor: 'divider' }}>
       <Stack direction="row" spacing={1} alignItems="center">
-        <Heart size={18} color="#EF4444" fill="#EF4444" />
+        <Heart size={18} color="var(--app-liked)" fill="var(--app-liked)" />
         <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
           Liked by
         </Typography>

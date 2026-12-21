@@ -305,7 +305,7 @@ export default function ProfilePage() {
                           }}
                           sx={{
                             border: '2px solid',
-                            borderColor: pendingAvatar ? '#1595FF' : 'divider',
+                            borderColor: pendingAvatar ? 'var(--app-primary-accent)' : 'divider',
                           }}
                         />
                         {isOwnProfile && (
@@ -332,11 +332,11 @@ export default function ProfilePage() {
                                   bottom: 0,
                                   width: 30,
                                   height: 30,
-                                  bgcolor: '#007BFF',
+                                  bgcolor: '#7040D8',
                                   color: '#FFFFFF',
                                   border: '2px solid',
                                   borderColor: 'background.paper',
-                                  '&:hover': { bgcolor: '#0066D6' },
+                                  '&:hover': { bgcolor: '#5E31BF' },
                                 }}
                               >
                                 <Camera size={14} />
@@ -364,7 +364,7 @@ export default function ProfilePage() {
                           size="small"
                           startIcon={<Edit3 size={15} />}
                           onClick={openEditor}
-                          sx={{ borderRadius: '10px', bgcolor: '#007BFF', '&:hover': { bgcolor: '#0066D6' } }}
+                          sx={{ borderRadius: '10px', bgcolor: '#7040D8', '&:hover': { bgcolor: '#5E31BF' } }}
                         >
                           Edit profile
                         </Button>
@@ -424,7 +424,7 @@ export default function ProfilePage() {
                             variant="contained"
                             startIcon={<Check size={14} />}
                             onClick={handleSavePendingAvatar}
-                            sx={{ borderRadius: '8px', bgcolor: '#007BFF', '&:hover': { bgcolor: '#0066D6' } }}
+                            sx={{ borderRadius: '8px', bgcolor: '#7040D8', '&:hover': { bgcolor: '#5E31BF' } }}
                           >
                             Save photo
                           </Button>
@@ -570,7 +570,7 @@ export default function ProfilePage() {
                           fontWeight: active ? 600 : 500,
                           fontSize: '0.9rem',
                           borderBottom: '2.5px solid',
-                          borderColor: active ? '#1595FF' : 'transparent',
+                          borderColor: active ? 'var(--app-primary-accent)' : 'transparent',
                         }}
                       >
                         <Icon size={16} />
@@ -800,7 +800,7 @@ export default function ProfilePage() {
             <Button variant="outlined" onClick={() => setEditOpen(false)}>
               Cancel
             </Button>
-            <Button type="submit" variant="contained" sx={{ bgcolor: '#007BFF', '&:hover': { bgcolor: '#0066D6' } }}>
+            <Button type="submit" variant="contained" sx={{ bgcolor: '#7040D8', '&:hover': { bgcolor: '#5E31BF' } }}>
               Save changes
             </Button>
           </DialogActions>

@@ -142,9 +142,9 @@ export function GuidedTour() {
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
               style={{
                 position: 'fixed',
-                borderRadius: 16,
-                border: '2px solid #1683E8',
-                boxShadow: '0 0 0 9999px rgba(5, 8, 17, 0.72), 0 0 24px rgba(22, 131, 232, 0.45)',
+                borderRadius: 14,
+                border: '2px solid var(--app-primary-accent)',
+                boxShadow: '0 0 0 9999px rgba(16, 16, 18, 0.72)',
                 pointerEvents: 'none',
               }}
             />

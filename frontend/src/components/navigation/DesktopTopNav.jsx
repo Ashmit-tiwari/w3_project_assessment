@@ -88,9 +88,9 @@ export function DesktopTopNav({ searchValue = '', onSearchChange, onSearchSubmit
         top: 0,
         zIndex: 1100,
         height: 68,
-        bgcolor: isDark ? '#0A1220' : '#FFFFFF',
+        bgcolor: 'var(--app-header)',
         borderBottom: '1px solid',
-        borderColor: isDark ? '#202C3E' : '#E2E8F0',
+        borderColor: 'var(--app-divider)',
       }}
     >
       <Box
@@ -166,9 +166,9 @@ export function DesktopTopNav({ searchValue = '', onSearchChange, onSearchSubmit
             display: 'flex',
             alignItems: 'center',
             gap: 1.25,
-            bgcolor: isDark ? '#1C2739' : '#F1F5F9',
+            bgcolor: 'var(--app-input-bg)',
             border: '1px solid',
-            borderColor: isDark ? '#29364A' : '#E2E8F0',
+            borderColor: 'var(--app-border)',
             borderRadius: '12px',
             px: 1.75,
             height: 44,
@@ -208,7 +208,7 @@ export function DesktopTopNav({ searchValue = '', onSearchChange, onSearchSubmit
                 fontFamily: 'inherit',
                 fontWeight: 600,
                 color: 'text.secondary',
-                bgcolor: isDark ? '#111A29' : '#FFFFFF',
+                bgcolor: 'var(--app-surface)',
                 flexShrink: 0,
               }}
             >
@@ -228,7 +228,7 @@ export function DesktopTopNav({ searchValue = '', onSearchChange, onSearchSubmit
                 width: 40,
                 height: 40,
                 borderRadius: '10px',
-                '&:hover': { bgcolor: isDark ? '#1A2639' : '#E8EEF6', color: 'text.primary' },
+                '&:hover': { bgcolor: 'var(--app-hover)', color: 'text.primary' },
               }}
             >
               <HelpCircle size={20} strokeWidth={1.9} />
@@ -244,7 +244,7 @@ export function DesktopTopNav({ searchValue = '', onSearchChange, onSearchSubmit
                 width: 40,
                 height: 40,
                 borderRadius: '10px',
-                '&:hover': { bgcolor: isDark ? '#1A2639' : '#E8EEF6' },
+                '&:hover': { bgcolor: 'var(--app-hover)' },
               }}
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -281,7 +281,7 @@ export function DesktopTopNav({ searchValue = '', onSearchChange, onSearchSubmit
                   bgcolor: 'transparent',
                   color: 'text.secondary',
                   cursor: 'pointer',
-                  '&:hover': { bgcolor: isDark ? '#1A2639' : '#E8EEF6' },
+                  '&:hover': { bgcolor: 'var(--app-hover)' },
                 }}
               >
                 <UserAvatar userId={user.id} username={user.username} src={user.avatarUrl} size={36} />
@@ -332,9 +332,9 @@ export function DesktopTopNav({ searchValue = '', onSearchChange, onSearchSubmit
                 px: 2.25,
                 py: 0.8,
                 borderRadius: '10px',
-                fontWeight: 600,
-                bgcolor: '#007BFF',
-                '&:hover': { bgcolor: '#0066D6' },
+                fontWeight: 500,
+                bgcolor: '#7040D8',
+                '&:hover': { bgcolor: '#5E31BF' },
               }}
             >
               Log in

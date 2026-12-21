@@ -72,9 +72,9 @@ export function MobileBottomNav({ onCreateClick, showFab = true }) {
           bottom: 0,
           height: 'calc(var(--bottom-nav-height) + var(--safe-bottom))',
           pb: 'var(--safe-bottom)',
-          bgcolor: 'background.default',
+          bgcolor: 'var(--app-header)',
           borderTop: '1px solid',
-          borderColor: 'divider',
+          borderColor: 'var(--app-divider)',
           zIndex: 1200,
         }}
       >

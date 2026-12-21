@@ -65,12 +65,12 @@ export function SocialHeader({
         position: 'sticky',
         top: 0,
         zIndex: 1000,
-        bgcolor: isDark ? '#0A1220' : '#FFFFFF',
+        bgcolor: 'var(--app-header)',
         px: 2,
         pt: 1.25,
         pb: 1.25,
         borderBottom: '1px solid',
-        borderColor: isDark ? '#202C3E' : '#E2E8F0',
+        borderColor: 'var(--app-divider)',
       }}
     >
       <Box
@@ -232,7 +232,7 @@ export function SocialHeader({
               minWidth: 0,
               display: 'flex',
               alignItems: 'center',
-              bgcolor: isDark ? '#101624' : '#FFFFFF',
+              bgcolor: 'var(--app-input-bg)',
               border: '1px solid',
               borderColor: 'divider',
               borderRadius: 999,

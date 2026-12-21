@@ -29,7 +29,7 @@ export default function SettingsPage() {
                 </Typography>
                 <Stack direction="row" alignItems="center" justifyContent="space-between">
                   <Stack direction="row" spacing={1.5} alignItems="center">
-                    {isDark ? <Moon size={20} color="#FFB800" /> : <Sun size={20} color="#2563EB" />}
+                    {isDark ? <Moon size={20} color="#A78BFA" /> : <Sun size={20} color="#6D28D9" />}
                     <Box>
                       <Typography variant="body2" sx={{ fontWeight: 600 }}>
                         Dark theme

@@ -103,7 +103,7 @@ export function DesktopCommentsPanel({ post, onClose }) {
             alignItems: 'center',
             justifyContent: 'space-between',
             borderBottom: '1px solid',
-            borderColor: isDark ? '#202C3E' : '#E6ECF4',
+            borderColor: 'var(--app-divider)',
             flexShrink: 0,
           }}
         >
@@ -131,9 +131,9 @@ export function DesktopCommentsPanel({ post, onClose }) {
             sx={{
               px: 2.25,
               py: 1,
-              bgcolor: isDark ? 'rgba(28, 39, 57, 0.45)' : '#F8FAFC',
+              bgcolor: isDark ? 'rgba(255, 255, 255, 0.03)' : 'var(--app-sidebar)',
               borderBottom: '1px solid',
-              borderColor: isDark ? '#202C3E' : '#E6ECF4',
+              borderColor: 'var(--app-divider)',
               flexShrink: 0,
             }}
           >
@@ -173,7 +173,7 @@ export function DesktopCommentsPanel({ post, onClose }) {
               </Typography>
             </Box>
           ) : (
-            <Stack divider={<Divider sx={{ borderColor: isDark ? '#202C3E' : '#E6ECF4', my: 1.5 }} />}>
+            <Stack divider={<Divider sx={{ borderColor: 'var(--app-divider)', my: 1.5 }} />}>
               {comments.map((comment) => (
                 <Stack key={comment.id} direction="row" spacing={1.35} alignItems="flex-start">
                   <UserAvatar
@@ -223,7 +223,7 @@ export function DesktopCommentsPanel({ post, onClose }) {
             p: 1.5,
             px: 2,
             borderTop: '1px solid',
-            borderColor: isDark ? '#202C3E' : '#E6ECF4',
+            borderColor: 'var(--app-divider)',
             bgcolor: 'background.paper',
             display: 'flex',
             alignItems: 'center',
@@ -238,7 +238,7 @@ export function DesktopCommentsPanel({ post, onClose }) {
               minWidth: 0,
               display: 'flex',
               alignItems: 'center',
-              bgcolor: isDark ? '#1C2739' : '#F1F5F9',
+              bgcolor: 'var(--app-input-bg)',
               border: '1px solid',
               borderColor: 'divider',
               borderRadius: '12px',
@@ -274,9 +274,9 @@ export function DesktopCommentsPanel({ post, onClose }) {
               width: 40,
               height: 40,
               borderRadius: '12px',
-              bgcolor: text.trim() ? '#007BFF' : isDark ? '#1C2739' : '#E2E8F0',
+              bgcolor: text.trim() ? '#7040D8' : 'var(--app-input-bg)',
               color: text.trim() ? '#FFFFFF' : 'text.disabled',
-              '&:hover': { bgcolor: text.trim() ? '#0066D6' : undefined },
+              '&:hover': { bgcolor: text.trim() ? '#5E31BF' : undefined },
             }}
           >
             {createMutation.isPending ? <CircularProgress size={16} color="inherit" /> : <Send size={17} />}

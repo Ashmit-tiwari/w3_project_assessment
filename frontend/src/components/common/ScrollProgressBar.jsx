@@ -22,8 +22,8 @@ export function ScrollProgressBar() {
         top: 0,
         left: 0,
         right: 0,
-        height: 2.5,
-        background: 'linear-gradient(90deg, #00D4FF 0%, #2563EB 52%, #A855F7 100%)',
+        height: 2,
+        background: 'var(--app-primary-accent)',
         zIndex: 1300,
         pointerEvents: 'none',
       }}

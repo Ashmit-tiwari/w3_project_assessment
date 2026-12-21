@@ -70,8 +70,8 @@ export function GuestAuthGate() {
               position: 'fixed',
               inset: 0,
               background: isDark
-                ? 'radial-gradient(circle at 50% 42%, rgba(8, 15, 29, 0.58) 0%, rgba(7, 13, 25, 0.86) 100%)'
-                : 'radial-gradient(circle at 50% 42%, rgba(243, 246, 251, 0.62) 0%, rgba(243, 246, 251, 0.88) 100%)',
+                ? 'radial-gradient(circle at 50% 42%, rgba(16, 16, 18, 0.56) 0%, rgba(16, 16, 18, 0.86) 100%)'
+                : 'radial-gradient(circle at 50% 42%, rgba(243, 242, 239, 0.65) 0%, rgba(243, 242, 239, 0.88) 100%)',
               WebkitBackdropFilter: 'blur(12px)',
             }}
           />
@@ -89,7 +89,7 @@ export function GuestAuthGate() {
                 p: { xs: 3, sm: 4 },
                 borderRadius: '18px',
                 textAlign: 'center',
-                bgcolor: isDark ? 'rgba(18, 28, 46, 0.96)' : 'rgba(255, 255, 255, 0.98)',
+                bgcolor: isDark ? 'rgba(28, 28, 32, 0.96)' : 'rgba(255, 255, 255, 0.98)',
                 border: '1px solid',
                 borderColor: 'divider',
                 boxShadow: isDark
@@ -140,9 +140,9 @@ export function GuestAuthGate() {
                   sx={{
                     height: 46,
                     borderRadius: '12px',
-                    fontWeight: 600,
-                    bgcolor: '#007BFF',
-                    '&:hover': { bgcolor: '#0066D6' },
+                    fontWeight: 500,
+                    bgcolor: '#7040D8',
+                    '&:hover': { bgcolor: '#5E31BF' },
                   }}
                 >
                   Log in

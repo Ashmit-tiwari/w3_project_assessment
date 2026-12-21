@@ -1,35 +1,35 @@
 :root {
-  /* Reference Dark Navy Palette with clear surface separation */
-  --app-bg: #070D19;
-  --app-header: #0A1220;
-  --app-sidebar: #0A1322;
-  --app-surface: #121C2E;
-  --app-surface-elevated: #172338;
-  --app-input-bg: #1B283D;
-  --app-hover: #1A2840;
-  --app-selected-nav: #0C315C;
-  --app-border: #2B3A52;
-  --app-divider: #223047;
-  --app-border-strong: #3E506B;
-  --app-border-focus: #168DFF;
+  /* DARK MODE — GRAPHITE (60-30-10 neutral hierarchy) */
+  --app-bg: #101012;
+  --app-header: #161618;
+  --app-sidebar: #141416;
+  --app-surface: #1C1C20;
+  --app-surface-elevated: #222227;
+  --app-input-bg: #26262B;
+  --app-hover: #242429;
+  --app-selected-nav: #29233D;
+  --app-border: #323238;
+  --app-divider: #2A2A30;
+  --app-border-strong: #43434C;
+  --app-border-focus: #A78BFA;
 
-  --app-primary: #007BFF;
-  --app-primary-strong: #0066D6;
-  --app-primary-accent: #1595FF;
-  --app-cyan: #35B5FF;
-  --app-liked: #FF5B9D;
-  --app-text: #F6F8FC;
-  --app-text-secondary: #B7C2D5;
-  --app-text-muted: #8D9AAF;
-  --app-text-disabled: #69778D;
-  --app-success: #22C58B;
-  --app-warning: #FFB547;
-  --app-error: #FF5C68;
+  --app-primary: #7040D8;
+  --app-primary-strong: #5E31BF;
+  --app-primary-accent: #A78BFA;
+  --app-link: #22D3EE;
+  --app-liked: #FB7185;
+  --app-text: #F5F5F7;
+  --app-text-secondary: #A1A1AA;
+  --app-text-muted: #8E8E98;
+  --app-text-disabled: #6B6B75;
+  --app-success: #34D399;
+  --app-warning: #FBBF24;
+  --app-error: #F87171;
 
-  /* Brand logo gradient (reserved for logo/brand mark) */
+  /* Reserved exclusively for the 3W Socials brand mark */
   --brand-gradient: linear-gradient(115deg, #00D4FF 0%, #2563EB 52%, #A855F7 100%);
 
-  /* Radii Scale */
+  /* Radii Scale (consistent 12px–16px) */
   --radius-sm: 8px;
   --radius-btn: 12px;
   --radius-input: 12px;
@@ -54,29 +54,31 @@
 }
 
 [data-theme='light'] {
-  --app-bg: #F3F6FB;
-  --app-header: #FFFFFF;
-  --app-sidebar: #FFFFFF;
+  /* LIGHT MODE — WARM PORCELAIN */
+  --app-bg: #F3F2EF;
+  --app-header: #FFFEFC;
+  --app-sidebar: #F9F8F6;
   --app-surface: #FFFFFF;
-  --app-surface-elevated: #EEF2F8;
-  --app-input-bg: #F1F5F9;
-  --app-hover: #E8EEF6;
-  --app-selected-nav: #DBEAFE;
-  --app-border: #E2E8F0;
-  --app-divider: #E6ECF4;
-  --app-border-strong: #CBD5E1;
-  --app-border-focus: #007BFF;
+  --app-surface-elevated: #F5F4F1;
+  --app-input-bg: #EFEEEB;
+  --app-hover: #ECEBE7;
+  --app-selected-nav: #EDE7FA;
+  --app-border: #E2E0DC;
+  --app-divider: #E6E4E0;
+  --app-border-strong: #CECBC4;
+  --app-border-focus: #6D28D9;
 
-  --app-primary: #007BFF;
-  --app-primary-strong: #0066D6;
-  --app-primary-accent: #1595FF;
-  --app-liked: #E11D74;
-  --app-text: #0F172A;
-  --app-text-secondary: #475569;
-  --app-text-muted: #64748B;
-  --app-text-disabled: #94A3B8;
-  --app-success: #059669;
-  --app-warning: #D97706;
+  --app-primary: #7040D8;
+  --app-primary-strong: #5E31BF;
+  --app-primary-accent: #6D28D9;
+  --app-link: #08758A;
+  --app-liked: #E11D48;
+  --app-text: #18181B;
+  --app-text-secondary: #64646E;
+  --app-text-muted: #71717A;
+  --app-text-disabled: #9A9AA3;
+  --app-success: #047857;
+  --app-warning: #B45309;
   --app-error: #DC2626;
 }
 
@@ -144,7 +146,6 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -197,7 +198,6 @@ textarea {
   padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + 28px);
 }
 
-/* Small laptop / tablet landscape: sidebar | feed with vertical separator */
 @media (min-width: 900px) {
   .app-grid {
     grid-template-columns: 248px minmax(0, 1fr);
@@ -223,7 +223,6 @@ textarea {
   }
 }
 
-/* Standard laptop (1200px+): sidebar | feed | comments with crisp vertical rules */
 @media (min-width: 1200px) {
   .app-grid--with-right {
     grid-template-columns: 256px minmax(0, 680px) minmax(340px, 400px);
@@ -242,7 +241,6 @@ textarea {
   }
 }
 
-/* Large desktop (1440px+): reference proportions */
 @media (min-width: 1440px) {
   .app-grid--with-right {
     grid-template-columns: 280px minmax(0, 720px) minmax(380px, 450px);
@@ -264,10 +262,10 @@ textarea {
     transform: scale(1);
   }
   40% {
-    transform: scale(1.26);
+    transform: scale(1.24);
   }
   70% {
-    transform: scale(0.92);
+    transform: scale(0.94);
   }
   100% {
     transform: scale(1);
@@ -280,7 +278,7 @@ textarea {
 
 .composer-dropzone-active {
   border-color: var(--app-border-focus) !important;
-  box-shadow: 0 0 0 2px rgba(22, 141, 255, 0.25);
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.25);
 }
 
 .post-text-content {
@@ -299,25 +297,12 @@ textarea {
 }
 
 .focus-halo {
-  transition:
-    border-color var(--duration-fast) ease,
-    box-shadow var(--duration-fast) var(--ease-out-expo);
+  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
 }
 
 .focus-halo:focus-within {
   border-color: var(--app-border-focus) !important;
-  box-shadow: 0 0 0 2px rgba(22, 141, 255, 0.2);
-}
-
-.icon-nudge {
-  display: inline-flex;
-  transition: transform 180ms var(--ease-out-expo);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  button:not(:disabled):hover .icon-nudge {
-    transform: translateX(2px);
-  }
+  box-shadow: 0 0 0 2px rgba(112, 64, 216, 0.16);
 }
 
 @media (prefers-reduced-motion: reduce) {
