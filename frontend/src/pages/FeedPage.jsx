@@ -5,6 +5,7 @@ import { AppShell } from '../components/layout/AppShell';
 import { PageTransition } from '../components/common/PageTransition';
 import { SocialHeader } from '../components/layout/SocialHeader';
 import { FEED_FILTERS } from '../config/constants';
+import { GuestAuthGate } from '../features/auth/GuestAuthGate';
 import { DesktopCommentsPanel } from '../features/comments/DesktopCommentsPanel';
 import { CreatePostCard } from '../features/posts/CreatePostCard';
 import { FeedList } from '../features/posts/FeedList';
@@ -127,6 +128,7 @@ export default function FeedPage() {
           </Box>
         </Stack>
       </PageTransition>
+      <GuestAuthGate />
     </AppShell>
   );
 }
